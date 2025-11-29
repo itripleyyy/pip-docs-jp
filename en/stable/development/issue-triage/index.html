@@ -1,0 +1,813 @@
+<!DOCTYPE html><html class="" lang="en" data-content_root="../../" data-readthedocs-tool="sphinx" data-readthedocs-tool-theme="furo"><head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="search" title="Search" href="../../search/index.html"><link rel="copyright" title="Copyright" href="../../copyright/index.html"><link rel="next" title="Architecture of pip’s internals" href="../architecture/index.html"><link rel="prev" title="Continuous Integration" href="../ci/index.html">
+
+    <!-- Generated with Sphinx 7.4.7 and Furo 2025.09.25 -->
+        <title>Issue Triage - pip documentation v25.3</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css%253Fv=d111a655.css">
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/furo.css%253Fv=580074bf.css">
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css%253Fv=76b2166b.css">
+    <link rel="stylesheet" type="text/css" href="../../_static/tabs.css%253Fv=4c969af8.css">
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/furo-extensions.css%253Fv=8dab3a3b.css">
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #f2f2f2;
+  --color-code-foreground: #1e1e1e;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+      }
+    }
+  }
+</style><script async="" type="text/javascript" src="../../../../_/static/javascript/readthedocs-addons.js"></script><meta name="readthedocs-project-slug" content="pip"><meta name="readthedocs-version-slug" content="stable"><meta name="readthedocs-resolver-filename" content="/development/issue-triage/"><meta name="readthedocs-http-status" content="200"><style id="ai-toggle-style">
+                .original-text { transition: opacity 0.3s; }
+                body[data-view-mode="translation-only"] .original-text { display: none !important; }
+                
+                #ai-toggle-btn {
+                    position: fixed;
+                    bottom: 20px;
+                    right: 20px;
+                    z-index: 9999;
+                    background: #007bff;
+                    color: white;
+                    border: none;
+                    border-radius: 50px;
+                    padding: 10px 20px;
+                    font-family: sans-serif;
+                    font-size: 14px;
+                    cursor: pointer;
+                    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+                    transition: transform 0.2s, background 0.2s;
+                }
+                #ai-toggle-btn:hover { transform: scale(1.05); background: #0056b3; }
+                #ai-toggle-btn:active { transform: scale(0.95); }
+            </style></head>
+  <body data-theme="auto" data-view-mode="translation-only">
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"></path>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z"></path>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"></path>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"></line>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"></line>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"></line>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"></line>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"></line>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"></line>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"></line>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"></line>
+      <circle cx="14.5" cy="9.55" r="3.6"></circle>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"></path>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"></line>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"></line>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"></line>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"></line>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"></line>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"></line>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"></line>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"></line>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"></circle>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4"></path>
+      <path d="M13.5 6.5l4 4"></path>
+      <path d="M20 21l2 -2l-2 -2"></path>
+      <path d="M17 17l-2 2l2 2"></path>
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0"></path>
+      <path d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008"></path>
+      <path d="M20 21l2 -2l-2 -2"></path>
+      <path d="M17 17l-2 2l2 2"></path>
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="../../index.html"><div class="brand">pip documentation v25.3</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="../../index.html">
+  
+  <span class="sidebar-brand-text">pip documentation v25.3</span>
+  
+</a><form class="sidebar-search-container" method="get" action="../../search/index.html" role="search">
+  <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <ul>
+<li class="toctree-l1" data-translated="true"><span class="original-text"><a class="reference internal" href="../../getting-started/index.html">Getting Started</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../getting-started/index.html">はじめに</a></span></li>
+<li class="toctree-l1" data-translated="true"><span class="original-text"><a class="reference internal" href="../../installation/index.html">Installation</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../installation/index.html">インストール</a></span></li>
+<li class="toctree-l1" data-translated="true"><span class="original-text"><a class="reference internal" href="../../user_guide/index.html">User Guide</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../user_guide/index.html">ユーザーガイド</a></span></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../topics/index.html">Topic Guides</a><input aria-label="Toggle navigation of Topic Guides" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../topics/authentication/index.html">Authentication</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../topics/authentication/index.html">認証</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../topics/caching/index.html">Caching</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../topics/caching/index.html">キャッシング</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../topics/configuration/index.html">Configuration</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../topics/configuration/index.html">設定</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../topics/dependency-resolution/index.html">Dependency Resolution</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../topics/dependency-resolution/index.html">依存関係の解決</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../topics/more-dependency-resolution/index.html">More on Dependency Resolution</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../topics/more-dependency-resolution/index.html">依存関係の解決についての詳細</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../topics/https-certificates/index.html">HTTPS Certificates</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../topics/https-certificates/index.html">HTTPS証明書</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../topics/local-project-installs/index.html">Local project installs</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../topics/local-project-installs/index.html">ローカルプロジェクトのインストール</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../topics/repeatable-installs/index.html">Repeatable Installs</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../topics/repeatable-installs/index.html">再現可能なインストール</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../topics/secure-installs/index.html">Secure installs</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../topics/secure-installs/index.html">セキュアインストール</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../topics/vcs-support/index.html">VCS Support</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../topics/vcs-support/index.html">VCSサポート</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../topics/python-option/index.html">Managing a different Python interpreter</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../topics/python-option/index.html">異なるPythonインタプリタの管理</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../topics/workflow/index.html">Pip is not a workflow management tool</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../topics/workflow/index.html">Pipはワークフロー管理ツールではありません</a></span></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../reference/index.html">Reference</a><input aria-label="Toggle navigation of Reference" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"><label for="toctree-checkbox-2"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../reference/build-system/index.html">Build System Interface</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../reference/build-system/index.html">ビルドシステムインターフェース</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../reference/requirement-specifiers/index.html">Requirement Specifiers</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../reference/requirement-specifiers/index.html">要件指定子</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../reference/requirements-file-format/index.html">Requirements File Format</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../reference/requirements-file-format/index.html">要件ファイルフォーマット</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../reference/installation-report/index.html">Installation Report</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../reference/installation-report/index.html">インストールレポート</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../reference/inspect-report/index.html"><code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">inspect</span></code> JSON output specification</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../reference/inspect-report/index.html"><code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">inspect</span></code> JSON出力仕様</a></span></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../cli/index.html">Commands</a><input aria-label="Toggle navigation of Commands" class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" role="switch" type="checkbox"><label for="toctree-checkbox-3"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../cli/pip/index.html">pip</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../cli/pip/index.html">pip</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../cli/pip_install/index.html">pip install</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../cli/pip_install/index.html">pip install</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../cli/pip_uninstall/index.html">pip uninstall</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../cli/pip_uninstall/index.html">pip uninstall</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../cli/pip_inspect/index.html">pip inspect</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../cli/pip_inspect/index.html">pip inspect</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../cli/pip_list/index.html">pip list</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../cli/pip_list/index.html">pip list</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../cli/pip_show/index.html">pip show</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../cli/pip_show/index.html">pip show</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../cli/pip_freeze/index.html">pip freeze</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../cli/pip_freeze/index.html">pip freeze</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../cli/pip_check/index.html">pip check</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../cli/pip_check/index.html">pip check</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../cli/pip_lock/index.html">pip lock</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../cli/pip_lock/index.html">pip lock</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../cli/pip_download/index.html">pip download</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../cli/pip_download/index.html">pip download</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../cli/pip_wheel/index.html">pip wheel</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../cli/pip_wheel/index.html">pip wheel</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../cli/pip_hash/index.html">pip hash</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../cli/pip_hash/index.html">pip hash</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../cli/pip_search/index.html">pip search</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../cli/pip_search/index.html">pip search</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../cli/pip_index/index.html">pip index</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../cli/pip_index/index.html">pip index</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../cli/pip_cache/index.html">pip cache</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../cli/pip_cache/index.html">pip cache</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../cli/pip_config/index.html">pip config</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../cli/pip_config/index.html">pip config</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../cli/pip_debug/index.html">pip debug</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../cli/pip_debug/index.html">pip debug</a></span></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading" data-translated="true"><span class="original-text"><span class="caption-text">Project</span></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><span class="caption-text">プロジェクト</span></span></p>
+<ul class="current">
+<li class="toctree-l1 current has-children"><a class="reference internal" href="../index.html">Development</a><input aria-label="Toggle navigation of Development" checked="" class="toctree-checkbox" id="toctree-checkbox-4" name="toctree-checkbox-4" role="switch" type="checkbox"><label for="toctree-checkbox-4"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../getting-started/index.html">Getting Started</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../getting-started/index.html">はじめに</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../contributing/index.html">Contributing</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../contributing/index.html">貢献</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../ci/index.html">Continuous Integration</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../ci/index.html">継続的インテグレーション</a></span></li>
+<li class="toctree-l2 current current-page" data-translated="true"><span class="original-text"><a class="current reference internal" href="#">Issue Triage</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="current reference internal" href="#">課題トリアージ</a></span></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../architecture/index.html">Architecture of pip’s internals</a><input aria-label="Toggle navigation of Architecture of pip’s internals" class="toctree-checkbox" id="toctree-checkbox-5" name="toctree-checkbox-5" role="switch" type="checkbox"><label for="toctree-checkbox-5"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3" data-translated="true"><span class="original-text"><a class="reference internal" href="../architecture/overview/index.html">Broad functionality overview</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../architecture/overview/index.html">広範な機能の概要</a></span></li>
+<li class="toctree-l3" data-translated="true"><span class="original-text"><a class="reference internal" href="../architecture/anatomy/index.html">Repository anatomy &amp; directory structure</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../architecture/anatomy/index.html">リポジトリの構造とディレクトリ構造</a></span></li>
+<li class="toctree-l3" data-translated="true"><span class="original-text"><a class="reference internal" href="../architecture/configuration-files/index.html">Configuration File Handling</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../architecture/configuration-files/index.html">設定ファイルの取り扱い</a></span></li>
+<li class="toctree-l3" data-translated="true"><span class="original-text"><a class="reference internal" href="../architecture/package-finding/index.html">Finding and choosing files (<code class="docutils literal notranslate"><span class="pre">index</span></code> and <code class="docutils literal notranslate"><span class="pre">PackageFinder</span></code>)</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../architecture/package-finding/index.html">ファイルの検索と選択 (<code class="docutils literal notranslate"><span class="pre">index</span></code> と <code class="docutils literal notranslate"><span class="pre">PackageFinder</span></code>)</a></span></li>
+<li class="toctree-l3" data-translated="true"><span class="original-text"><a class="reference internal" href="../architecture/command-line-interface/index.html">Command Line Interface</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../architecture/command-line-interface/index.html">コマンドラインインターフェース</a></span></li>
+<li class="toctree-l3" data-translated="true"><span class="original-text"><a class="reference internal" href="../architecture/upgrade-options/index.html">Options that control the installation process</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../architecture/upgrade-options/index.html">インストールプロセスを制御するオプション</a></span></li>
+</ul>
+</li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../release-process/index.html">Release process</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../release-process/index.html">リリースプロセス</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../vendoring-policy/index.html">Vendoring Policy</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../vendoring-policy/index.html">ベンダリングポリシー</a></span></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../ux-research-design/index.html">UX Research &amp; Design</a><input aria-label="Toggle navigation of UX Research &amp; Design" class="toctree-checkbox" id="toctree-checkbox-6" name="toctree-checkbox-6" role="switch" type="checkbox"><label for="toctree-checkbox-6"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../ux-research-design/contribute/index.html">How to Contribute</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../ux-research-design/contribute/index.html">貢献する方法</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../ux-research-design/guidance/index.html">UX Guidance</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../ux-research-design/guidance/index.html">UX ガイダンス</a></span></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../ux-research-design/research-results/index.html">UX Research Results</a><input aria-label="Toggle navigation of UX Research Results" class="toctree-checkbox" id="toctree-checkbox-7" name="toctree-checkbox-7" role="switch" type="checkbox"><label for="toctree-checkbox-7"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3" data-translated="true"><span class="original-text"><a class="reference internal" href="../../ux-research-design/research-results/about-our-users/index.html">About pip’s Users</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../ux-research-design/research-results/about-our-users/index.html">pipのユーザーについて</a></span></li>
+<li class="toctree-l3" data-translated="true"><span class="original-text"><a class="reference internal" href="../../ux-research-design/research-results/mental-models/index.html">How Users Understand pip</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../ux-research-design/research-results/mental-models/index.html">ユーザーがpipを理解する方法</a></span></li>
+<li class="toctree-l3" data-translated="true"><span class="original-text"><a class="reference internal" href="../../ux-research-design/research-results/users-and-security/index.html">How pip users think about security</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../ux-research-design/research-results/users-and-security/index.html">pipユーザーのセキュリティに対する考え方</a></span></li>
+<li class="toctree-l3" data-translated="true"><span class="original-text"><a class="reference internal" href="../../ux-research-design/research-results/ci-cd/index.html">How pip is used in interactive environments (i.e. CI, CD)</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../ux-research-design/research-results/ci-cd/index.html">インタラクティブな環境（CI、CD）でのpipの使用方法</a></span></li>
+<li class="toctree-l3" data-translated="true"><span class="original-text"><a class="reference internal" href="../../ux-research-design/research-results/personas/index.html">pip Personas</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../ux-research-design/research-results/personas/index.html">pip ペルソナ</a></span></li>
+<li class="toctree-l3" data-translated="true"><span class="original-text"><a class="reference internal" href="../../ux-research-design/research-results/prioritizing-features/index.html">Prioritizing pip Features</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../ux-research-design/research-results/prioritizing-features/index.html">pip 機能の優先順位付け</a></span></li>
+<li class="toctree-l3" data-translated="true"><span class="original-text"><a class="reference internal" href="../../ux-research-design/research-results/override-conflicting-dependencies/index.html">Providing an override to install packages with conflicting dependencies</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../ux-research-design/research-results/override-conflicting-dependencies/index.html">依存関係の競合を解決するためのオーバーライドの提供</a></span></li>
+<li class="toctree-l3" data-translated="true"><span class="original-text"><a class="reference internal" href="../../ux-research-design/research-results/pip-force-reinstall/index.html">pip --force-reinstall</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../ux-research-design/research-results/pip-force-reinstall/index.html">pip --force-reinstall</a></span></li>
+<li class="toctree-l3" data-translated="true"><span class="original-text"><a class="reference internal" href="../../ux-research-design/research-results/pip-search/index.html">pip search</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../ux-research-design/research-results/pip-search/index.html">pip search</a></span></li>
+<li class="toctree-l3" data-translated="true"><span class="original-text"><a class="reference internal" href="../../ux-research-design/research-results/pip-upgrade-conflict/index.html">pip Upgrade Conflict</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../ux-research-design/research-results/pip-upgrade-conflict/index.html">pipアップグレードの競合</a></span></li>
+<li class="toctree-l3" data-translated="true"><span class="original-text"><a class="reference internal" href="../../ux-research-design/research-results/improving-pips-documentation/index.html">Improving pip’s Documentation</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../ux-research-design/research-results/improving-pips-documentation/index.html">pipのドキュメントの改善</a></span></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1" data-translated="true"><span class="original-text"><a class="reference internal" href="../../news/index.html">Changelog</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../news/index.html">変更履歴</a></span></li>
+<li class="toctree-l1" data-translated="true"><span class="original-text"><a class="reference external" href="https://github.com/pypa/.github/blob/main/CODE_OF_CONDUCT.md">Code of Conduct</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference external" href="https://github.com/pypa/.github/blob/main/CODE_OF_CONDUCT.md">行動規範</a></span></li>
+<li class="toctree-l1" data-translated="true"><span class="original-text"><a class="reference external" href="https://github.com/pypa/pip">GitHub</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference external" href="https://github.com/pypa/pip">GitHub</a></span></li>
+</ul>
+
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          <div class="view-this-page">
+  <a class="muted-link" href="../../_sources/development/issue-triage.md.txt" title="View this page">
+    <svg><use href="#svg-eye"></use></svg>
+    <span class="visually-hidden">View this page</span>
+  </a>
+</div>
+<div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <div class="admonition note">
+<p class="admonition-title" data-translated="true"><span class="original-text">Note</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">注意</span></p>
+<p data-translated="true"><span class="original-text">This section of the documentation is currently being written. pip
+developers welcome your help to complete this documentation. If
+you’re interested in helping out, please let us know in the
+<a class="reference external" href="https://github.com/pypa/pip/issues/6583">tracking issue</a>, or
+just submit a pull request and mention it in that tracking issue.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">このドキュメントのセクションは現在執筆中です。pip
+の開発者は、このドキュメントを完成させるためのあなたの助けを歓迎します。もし
+手伝っていただける場合は、<a class="reference external" href="https://github.com/pypa/pip/issues/6583">トラッキング課題</a>でお知らせいただくか、
+単にプルリクエストを提出し、そのトラッキング課題で言及してください。</span></p>
+</div>
+<section id="issue-triage">
+<h1 data-translated="true"><span class="original-text">Issue Triage<a class="headerlink" href="#issue-triage" title="Link to this heading">¶</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">課題トリアージ<a class="headerlink" href="#issue-triage" title="この見出しへのリンク">¶</a></span></h1>
+<p data-translated="true"><span class="original-text">This serves as an introduction to issue tracking in pip as well as
+how to help triage reported issues.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">これは、pipにおける課題追跡の紹介と、報告された課題のトリアージを手伝う方法について説明します。</span></p>
+<section id="issue-tracker">
+<h2 data-translated="true"><span class="original-text">Issue Tracker<a class="headerlink" href="#issue-tracker" title="Link to this heading">¶</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">課題トラッカー<a class="headerlink" href="#issue-tracker" title="この見出しへのリンク">¶</a></span></h2>
+<p data-translated="true"><span class="original-text">The <a class="reference external" href="https://github.com/pypa/pip/issues">pip issue tracker</a> is hosted on
+GitHub alongside the project.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference external" href="https://github.com/pypa/pip/issues">pipの課題トラッカー</a>は、プロジェクトとともにGitHubにホストされています。</span></p>
+<p data-translated="true"><span class="original-text">Currently, the issue tracker is used for bugs, feature requests, and general
+user support.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">現在、課題トラッカーはバグ、機能リクエスト、一般的な
+ユーザーサポートに使用されています。</span></p>
+<p data-translated="true"><span class="original-text">In the pip issue tracker, we make use of labels and milestones to organize and
+track work.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">pipの課題トラッカーでは、ラベルとマイルストーンを使用して作業を整理し、
+追跡します。</span></p>
+<section id="labels">
+<h3 data-translated="true"><span class="original-text">Labels<a class="headerlink" href="#labels" title="Link to this heading">¶</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">ラベル<a class="headerlink" href="#labels" title="この見出しへのリンク">¶</a></span></h3>
+<p data-translated="true"><span class="original-text">Issue labels are used to:</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">課題ラベルは以下の目的で使用されます:</span></p>
+<ol class="arabic simple">
+<li><p data-translated="true"><span class="original-text">Categorize issues</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">問題を分類する</span></p></li>
+<li><p data-translated="true"><span class="original-text">Provide status information for contributors and reporters</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">貢献者と報告者のためのステータス情報を提供する</span></p></li>
+<li><p data-translated="true"><span class="original-text">Help contributors find tasks to work on</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">貢献者が取り組むべきタスクを見つける手助けをする</span></p></li>
+</ol>
+<p data-translated="true"><span class="original-text">The current set of labels are divided into several categories identified by
+prefix:</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">現在のラベルセットは、以下のプレフィックスで識別されるいくつかのカテゴリに分かれています：</span></p>
+<dl class="simple myst">
+<dt data-translated="true"><span class="original-text"><strong>C - Category</strong></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><strong>C - カテゴリ</strong></span></dt><dd><p data-translated="true"><span class="original-text">which area of <code class="docutils literal notranslate"><span class="pre">pip</span></code> functionality a feature request or issue is related to</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><code class="docutils literal notranslate"><span class="pre">pip</span></code>の機能に関連するフィーチャーリクエストまたは問題の領域</span></p>
+</dd>
+</dl>
+<p data-translated="true"><span class="original-text"><strong>K - Kind</strong>
+<strong>O - Operating System</strong>
+: for issues that are OS-specific</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><strong>K - 種類</strong>
+<strong>O - オペレーティングシステム</strong>
+: OS固有の問題に対して</span></p>
+<dl class="simple myst">
+<dt data-translated="true"><span class="original-text"><strong>P - Project/Platform</strong></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><strong>P - プロジェクト/プラットフォーム</strong></span></dt><dd><p data-translated="true"><span class="original-text">related to something external to <code class="docutils literal notranslate"><span class="pre">pip</span></code></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><code class="docutils literal notranslate"><span class="pre">pip</span></code>の外部に関連するもの</span></p>
+</dd>
+<dt data-translated="true"><span class="original-text"><strong>R - Resolution</strong></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><strong>R - 解決策</strong></span></dt><dd><p data-translated="true"><span class="original-text">no more discussion is really needed, an action has been identified and the
+issue is waiting or closed</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">これ以上の議論は本当に必要ありません。アクションが特定され、問題は待機中または解決済みです。</span></p>
+</dd>
+<dt data-translated="true"><span class="original-text"><strong>S - State</strong></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><strong>S - 状態</strong></span></dt><dd><p data-translated="true"><span class="original-text">for some automatic labels and other indicators that work is needed</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">自動ラベルや作業が必要な他の指標のために</span></p>
+</dd>
+<dt data-translated="true"><span class="original-text"><strong>type</strong></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><strong>タイプ</strong></span></dt><dd><p data-translated="true"><span class="original-text">the role or flavor of an issue</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">問題の役割または種類</span></p>
+</dd>
+</dl>
+<p data-translated="true"><span class="original-text">The specific labels falling into each category have a description that can be
+seen on the <a class="reference external" href="https://github.com/pypa/pip/labels">Labels</a> page.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">各カテゴリに該当する特定のラベルには、<a class="reference external" href="https://github.com/pypa/pip/labels">ラベル</a>ページで見ることができる説明があります。</span></p>
+<p data-translated="true"><span class="original-text">In addition, there are several standalone labels:</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">さらに、いくつかのスタンドアロンラベルがあります：</span></p>
+<dl class="simple myst">
+<dt data-translated="true"><span class="original-text"><strong>good first issue</strong></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><strong>良い最初の問題</strong></span></dt><dd><p data-translated="true"><span class="original-text">this label marks an issue as beginner-friendly and shows up in banners that
+GitHub displays for first-time visitors to the repository</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">このラベルは問題を初心者向けとしてマークし、リポジトリに初めて訪れるユーザーに対してGitHubが表示するバナーに表示されます。</span></p>
+</dd>
+<dt data-translated="true"><span class="original-text"><strong>triage</strong></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><strong>トリアージ</strong></span></dt><dd><p data-translated="true"><span class="original-text">default label given to issues when they are created</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">作成されたときに問題に与えられるデフォルトのラベル</span></p>
+</dd>
+<dt data-translated="true"><span class="original-text"><strong>trivial</strong></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><strong>些細な</strong></span></dt><dd><p data-translated="true"><span class="original-text">special label for pull requests that removes the
+<a class="reference internal" href="../contributing/index.html#choosing-news-entry-type"><span class="std std-ref">news file requirement</span></a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">プルリクエストのための特別なラベルで、
+<a class="reference internal" href="../contributing/index.html#choosing-news-entry-type"><span class="std std-ref">ニュースファイルの要件を削除</span></a>します</span></p>
+</dd>
+<dt data-translated="true"><span class="original-text"><strong>needs rebase or merge</strong></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><strong>リベースまたはマージが必要</strong></span></dt><dd><p data-translated="true"><span class="original-text">this is a special label used by BrownTruck to mark PRs that have merge
+conflicts</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">これは、マージの
+競合があるPRをマークするためにBrownTruckによって使用される特別なラベルです</span></p>
+</dd>
+</dl>
+</section>
+<section id="automation">
+<h3 data-translated="true"><span class="original-text">Automation<a class="headerlink" href="#automation" title="Link to this heading">¶</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">自動化<a class="headerlink" href="#automation" title="この見出しへのリンク">¶</a></span></h3>
+<p data-translated="true"><span class="original-text">There are several helpers to manage issues and pull requests.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">問題やプルリクエストを管理するためのいくつかのヘルパーがあります。</span></p>
+<p data-translated="true"><span class="original-text">Issues created on the issue tracker are automatically given the
+<code class="docutils literal notranslate"><span class="pre">triage</span></code> label by the
+<a class="reference external" href="https://github.com/apps/triage-new-issues">triage-new-issues</a>
+bot. The label is automatically removed when another label is added.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">問題トラッカーで作成された問題には、自動的に
+<code class="docutils literal notranslate"><span class="pre">triage</span></code>ラベルが付けられます。
+<a class="reference external" href="https://github.com/apps/triage-new-issues">triage-new-issues</a>ボットによって。このラベルは、別のラベルが追加されると自動的に削除されます。</span></p>
+<p data-translated="true"><span class="original-text">When an issue needs feedback from the author we can label it with
+<code class="docutils literal notranslate"><span class="pre">S:</span> <span class="pre">awaiting</span> <span class="pre">response</span></code>. When the author responds, the
+<a class="reference external" href="https://github.com/apps/no-response">no-response</a> bot removes the label.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">著者からのフィードバックが必要な場合、
+<code class="docutils literal notranslate"><span class="pre">S:</span> <span class="pre">awaiting</span> <span class="pre">response</span></code>でラベルを付けることができます。著者が応答すると、
+<a class="reference external" href="https://github.com/apps/no-response">no-response</a>ボットがラベルを削除します。</span></p>
+<p data-translated="true"><span class="original-text">After an issue has been closed for 30 days, the
+<a class="reference external" href="https://github.com/apps/lock">lock</a> bot locks the issue and adds the
+<code class="docutils literal notranslate"><span class="pre">S:</span> <span class="pre">auto-locked</span></code> label. This allows us to avoid monitoring existing closed
+issues, but unfortunately prevents and references to issues from showing up as
+links on the closed issue.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">問題が30日間閉じられた後、
+<a class="reference external" href="https://github.com/apps/lock">lock</a>ボットが問題をロックし、
+<code class="docutils literal notranslate"><span class="pre">S:</span> <span class="pre">auto-locked</span></code>ラベルを追加します。これにより、既存の閉じた問題を監視することを避けることができますが、残念ながら、閉じた問題に対する参照がリンクとして表示されるのを防ぎます。</span></p>
+</section>
+</section>
+<section id="triage-issues">
+<h2 data-translated="true"><span class="original-text">Triage Issues<a class="headerlink" href="#triage-issues" title="Link to this heading">¶</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">問題のトリアージ<a class="headerlink" href="#triage-issues" title="この見出しへのリンク">¶</a></span></h2>
+<p data-translated="true"><span class="original-text">Users can make issues for a number of reasons:</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">ユーザーが問題を報告する理由はいくつかあります：</span></p>
+<ol class="arabic simple">
+<li><p data-translated="true"><span class="original-text">Suggestions about pip features that could be added or improved</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">追加または改善できるpip機能に関する提案</span></p></li>
+<li><p data-translated="true"><span class="original-text">Problems using pip</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">pipの使用に関する問題</span></p></li>
+<li><p data-translated="true"><span class="original-text">Concerns about pip usability</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">pipの使いやすさに関する懸念</span></p></li>
+<li><p data-translated="true"><span class="original-text">General packaging problems to be solved with pip</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">pipで解決すべき一般的なパッケージングの問題</span></p></li>
+<li><p data-translated="true"><span class="original-text">Problems installing or using Python packages</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">Pythonパッケージのインストールまたは使用に関する問題</span></p></li>
+<li><p data-translated="true"><span class="original-text">Problems managing virtual environments</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">仮想環境の管理に関する問題</span></p></li>
+<li><p data-translated="true"><span class="original-text">Problems managing Python installations</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">Pythonインストールの管理に関する問題</span></p></li>
+</ol>
+<p data-translated="true"><span class="original-text">To triage issues means to identify what kind of issue is happening and</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">問題のトリアージとは、どのような問題が発生しているのかを特定することを意味します。</span></p>
+<ul class="simple">
+<li><p data-translated="true"><span class="original-text">confirm bugs</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">バグを確認する</span></p></li>
+<li><p data-translated="true"><span class="original-text">provide support</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">サポートを提供する</span></p></li>
+<li><p data-translated="true"><span class="original-text">discuss and design around the uses of the tool</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">ツールの使用に関して議論し、設計する</span></p></li>
+</ul>
+<p data-translated="true"><span class="original-text">Specifically, to address an issue:</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">具体的には、問題に対処するために:</span></p>
+<ol class="arabic simple">
+<li><p data-translated="true"><span class="original-text">Read issue title</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">問題のタイトルを読む</span></p></li>
+<li><p data-translated="true"><span class="original-text">Scan issue description</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">問題の説明をスキャンする</span></p></li>
+<li><p data-translated="true"><span class="original-text">Ask questions</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">質問をする</span></p></li>
+<li><p data-translated="true"><span class="original-text">If time is available, try to reproduce</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">時間があれば、再現を試みる</span></p></li>
+<li><p data-translated="true"><span class="original-text">Search for or remember related issues and link to them</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">関連する問題を検索または思い出し、それにリンクする</span></p></li>
+<li><p data-translated="true"><span class="original-text">Identify an appropriate area of concern (if applicable)</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">適切な関心の領域を特定する（該当する場合）</span></p></li>
+</ol>
+<p data-translated="true"><span class="original-text">Keep in mind that all communication is happening with other people and
+should be done with respect per the
+<a class="reference external" href="https://www.pypa.io/en/latest/code-of-conduct/">Code of Conduct</a>.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">すべてのコミュニケーションは他の人々との間で行われており、
+<a class="reference external" href="https://www.pypa.io/en/latest/code-of-conduct/">行動規範</a>に従って敬意を持って行うべきです。</span></p>
+<p data-translated="true"><span class="original-text">The lifecycle of an issue (bug or support) generally looks like:</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">問題（バグまたはサポート）のライフサイクルは一般的に次のようになります：</span></p>
+<ol class="arabic simple">
+<li><p data-translated="true"><span class="original-text">waiting for triage (marked with label <code class="docutils literal notranslate"><span class="pre">triage</span></code>)</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">トリアージ待ち（ラベル <code class="docutils literal notranslate"><span class="pre">triage</span></code> でマークされている）</span></p></li>
+<li><p data-translated="true"><span class="original-text">confirming issue - some discussion with the user, gathering
+details, trying to reproduce the issue (may be marked with a specific
+category, <code class="docutils literal notranslate"><span class="pre">S:</span> <span class="pre">awaiting-response</span></code>, <code class="docutils literal notranslate"><span class="pre">S:</span> <span class="pre">discussion-needed</span></code>, or
+<code class="docutils literal notranslate"><span class="pre">S:</span> <span class="pre">need-repro</span></code>)</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">問題の確認 - ユーザーとのいくつかの議論、詳細の収集、問題の再現を試みる（特定のカテゴリでマークされることがあります、<code class="docutils literal notranslate"><span class="pre">S:</span> <span class="pre">awaiting-response</span></code>, <code class="docutils literal notranslate"><span class="pre">S:</span> <span class="pre">discussion-needed</span></code>, または <code class="docutils literal notranslate"><span class="pre">S:</span> <span class="pre">need-repro</span></code>）</span></p></li>
+<li><p data-translated="true"><span class="original-text">confirmed - the issue is pretty consistently reproducible in a
+straightforward way, or a mechanism that could be causing the issue has been
+identified</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">確認済み - 問題は比較的一貫して簡単な方法で再現可能であるか、問題を引き起こす可能性のあるメカニズムが特定されています。</span></p></li>
+<li><p data-translated="true"><span class="original-text">awaiting fix - the fix is identified and no real discussion on the issue
+is needed, should be marked <code class="docutils literal notranslate"><span class="pre">R:</span> <span class="pre">awaiting</span> <span class="pre">PR</span></code></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">修正待ち - 修正が特定されており、問題についての実際の議論は必要なく、<code class="docutils literal notranslate"><span class="pre">R:</span> <span class="pre">awaiting</span> <span class="pre">PR</span></code> とマークされるべきです。</span></p></li>
+<li><p data-translated="true"><span class="original-text">closed - can be for several reasons</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">クローズ - いくつかの理由が考えられます。</span></p>
+<ul class="simple">
+<li><p data-translated="true"><span class="original-text">fixed</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">修正済み</span></p></li>
+<li><p data-translated="true"><span class="original-text">could not be reproduced, no more details could be obtained, and no
+progress can be made</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">再現できなかった、詳細を取得できなかった、進展ができなかった</span></p></li>
+<li><p data-translated="true"><span class="original-text">actual issue was with another project or related to system
+configuration and pip cannot (or will not) be adapted for it</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">実際の問題は別のプロジェクトにあったか、システム構成に関連しており、pipはそれに適応できない（またはしない）</span></p></li>
+</ul>
+</li>
+</ol>
+<section id="requesting-information">
+<h3 data-translated="true"><span class="original-text">Requesting information<a class="headerlink" href="#requesting-information" title="Link to this heading">¶</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">情報の要求<a class="headerlink" href="#requesting-information" title="この見出しへのリンク">¶</a></span></h3>
+<p data-translated="true"><span class="original-text">Requesting more information to better understand the context and environment
+that led to the issue. Examples of specific information that may be useful
+depending on the situation:</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">問題を引き起こした状況や環境をよりよく理解するために、追加情報を要求します。状況に応じて役立つ可能性のある具体的な情報の例:</span></p>
+<ul class="simple">
+<li><p data-translated="true"><span class="original-text">pip debug: <code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">debug</span></code></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">pip debug: <code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">debug</span></code></span></p></li>
+<li><p data-translated="true"><span class="original-text">pip version: <code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">-V</span></code></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">pip バージョン: <code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">-V</span></code></span></p></li>
+<li><p data-translated="true"><span class="original-text">Python version: <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">-VV</span></code></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">Python バージョン: <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">-VV</span></code></span></p></li>
+<li><p data-translated="true"><span class="original-text">Python path: <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">-c</span> <span class="pre">'import</span> <span class="pre">sys;</span> <span class="pre">print(sys.executable)'</span></code></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">Python パス: <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">-c</span> <span class="pre">'import</span> <span class="pre">sys;</span> <span class="pre">print(sys.executable)'</span></code></span></p></li>
+<li><p data-translated="true"><span class="original-text"><code class="docutils literal notranslate"><span class="pre">python</span></code> on <code class="docutils literal notranslate"><span class="pre">PATH</span></code>: Unix: <code class="docutils literal notranslate"><span class="pre">which</span> <span class="pre">python</span></code>; Windows: <code class="docutils literal notranslate"><span class="pre">where</span> <span class="pre">python</span></code></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><code class="docutils literal notranslate"><span class="pre">python</span></code> の <code class="docutils literal notranslate"><span class="pre">PATH</span></code>: Unix: <code class="docutils literal notranslate"><span class="pre">which</span> <span class="pre">python</span></code>; Windows: <code class="docutils literal notranslate"><span class="pre">where</span> <span class="pre">python</span></code></span></p></li>
+<li><p data-translated="true"><span class="original-text">Python as resolved by the shell: <code class="docutils literal notranslate"><span class="pre">type</span> <span class="pre">python</span></code></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">シェルによって解決された Python: <code class="docutils literal notranslate"><span class="pre">type</span> <span class="pre">python</span></code></span></p></li>
+<li><p data-translated="true"><span class="original-text">Origin of pip (get-pip.py, OS-level package manager, ensurepip, manual
+installation)</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">pip の起源 (get-pip.py、OS レベルのパッケージマネージャ、ensurepip、手動インストール)</span></p></li>
+<li><p data-translated="true"><span class="original-text">Using a virtual environment (with <code class="docutils literal notranslate"><span class="pre">--system-site-packages</span></code>?)</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">仮想環境の使用 (with <code class="docutils literal notranslate"><span class="pre">--system-site-packages</span></code>?)</span></p></li>
+<li><p data-translated="true"><span class="original-text">Using a conda environment</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">conda環境の使用</span></p></li>
+<li><p data-translated="true"><span class="original-text"><code class="docutils literal notranslate"><span class="pre">PATH</span></code> environment variable</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><code class="docutils literal notranslate"><span class="pre">PATH</span></code> 環境変数</span></p></li>
+<li><p data-translated="true"><span class="original-text">Network situation (e.g. airgapped environment, firewalls)</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">ネットワーク状況（例：エアギャップ環境、ファイアウォール）</span></p></li>
+<li><p data-translated="true"><span class="original-text"><code class="docutils literal notranslate"><span class="pre">--verbose</span></code> output of a failing command</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><code class="docutils literal notranslate"><span class="pre">--verbose</span></code> 失敗したコマンドの出力</span></p></li>
+<li><p data-translated="true"><span class="original-text">(Unix) <code class="docutils literal notranslate"><span class="pre">strace</span></code> output from a failing command (be careful not to output
+into the same directory as a package that’s being installed, otherwise pip
+will loop forever copying the log file…)</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">(Unix) <code class="docutils literal notranslate"><span class="pre">strace</span></code> 失敗したコマンドの出力（インストール中のパッケージと同じディレクトリに出力しないように注意してください。そうしないと、pipがログファイルをコピーし続けて無限ループに陥ります…）</span></p></li>
+<li><p data-translated="true"><span class="original-text">(Windows)
+<a class="reference external" href="https://docs.microsoft.com/en-us/sysinternals/downloads/procmon">procmon</a>
+output during a failing command
+(<a class="reference external" href="https://github.com/pypa/pip/issues/6814#issuecomment-516611389#issuecomment-516611389">example request</a>)</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">(Windows)
+<a class="reference external" href="https://docs.microsoft.com/en-us/sysinternals/downloads/procmon">procmon</a>
+失敗したコマンド中の出力
+(<a class="reference external" href="https://github.com/pypa/pip/issues/6814#issuecomment-516611389#issuecomment-516611389">例のリクエスト</a>)</span></p></li>
+<li><p data-translated="true"><span class="original-text">Listing of files relevant to the issue (e.g. <code class="docutils literal notranslate"><span class="pre">ls</span> <span class="pre">-l</span> <span class="pre">venv/lib/pythonX.Y/problem-package.dist-info/</span></code>)</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">問題に関連するファイルのリスト（例：<code class="docutils literal notranslate"><span class="pre">ls</span> <span class="pre">-l</span> <span class="pre">venv/lib/pythonX.Y/problem-package.dist-info/</span></code>）</span></p></li>
+<li><p data-translated="true"><span class="original-text">whether the unexpected behavior ever worked as expected - if so then what
+were the details of the setup (same information as above)</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">予期しない動作が期待通りに動作したことがあるかどうか - もしそうなら、セットアップの詳細は何か（上記と同じ情報）</span></p></li>
+</ul>
+<p data-translated="true"><span class="original-text">Generally, information is good to request if it can help confirm or rule out
+possible sources of error. We shouldn’t request information that does not
+improve our understanding of the situation.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">一般的に、エラーの可能性のあるソースを確認または除外するのに役立つ情報をリクエストすることは良いことです。状況の理解を改善しない情報をリクエストすべきではありません。</span></p>
+</section>
+<section id="reproducing-issues">
+<h3 data-translated="true"><span class="original-text">Reproducing issues<a class="headerlink" href="#reproducing-issues" title="Link to this heading">¶</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">問題の再現<a class="headerlink" href="#reproducing-issues" title="Link to this heading">¶</a></span></h3>
+<p data-translated="true"><span class="original-text">Whenever an issue happens and the cause isn’t obvious, it is important
+that we be able to reproduce it independently. This serves several purposes:</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">問題が発生し、その原因が明らかでない場合、独立して再現できることが重要です。これはいくつかの目的に役立ちます：</span></p>
+<ol class="arabic simple">
+<li><p data-translated="true"><span class="original-text">If it is a pip bug, then any fix will need tests - a good reproducer
+is most of the way towards that.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">もしそれがpipのバグであれば、修正にはテストが必要です - 良い再現手順はそのための大部分を占めます。</span></p></li>
+<li><p data-translated="true"><span class="original-text">If it is not reproducible using the provided instructions, that helps
+rule out a lot of possible causes.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">提供された指示を使用して再現できない場合、それは多くの可能性のある原因を排除するのに役立ちます。</span></p></li>
+<li><p data-translated="true"><span class="original-text">A clear set of instructions is an easy way to get on the same page as
+someone reporting an issue.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">明確な指示セットは、問題を報告している誰かと同じページに立つための簡単な方法です。</span></p></li>
+</ol>
+<p data-translated="true"><span class="original-text">The best way to reproduce an issue is with a script.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">問題を再現する最良の方法はスクリプトを使用することです。</span></p>
+<p data-translated="true"><span class="original-text">A script can be copied into a file and executed, whereas shell output
+has to be manually copied a line at a time.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">スクリプトはファイルにコピーして実行できるのに対し、シェルの出力は手動で1行ずつコピーする必要があります。</span></p>
+<p data-translated="true"><span class="original-text">Scripts to reproduce issues should be:</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">問題を再現するためのスクリプトは次のようにするべきです：</span></p>
+<ul class="simple">
+<li><p data-translated="true"><span class="original-text">portable (few/no assumptions about the system, other that it being Unix or Windows as applicable)</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">ポータブル（システムに関する仮定が少ない/ない、UnixまたはWindowsであることを除く）</span></p></li>
+<li><p data-translated="true"><span class="original-text">non-destructive</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">非破壊的</span></p></li>
+<li><p data-translated="true"><span class="original-text">convenient</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">便利</span></p></li>
+<li><p data-translated="true"><span class="original-text">require little/no setup on the part of the runner</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">ランナー側でのセットアップはほとんど/全く必要ありません</span></p></li>
+</ul>
+<p data-translated="true"><span class="original-text">Examples:</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">例:</span></p>
+<ul class="simple">
+<li><p data-translated="true"><span class="original-text">creating and installing multiple wheels with different versions
+(<a class="reference external" href="https://github.com/pypa/pip/issues/4331#issuecomment-520156471#issuecomment-520156471">link</a>)</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">異なるバージョンの複数のホイールを作成およびインストールする
+(<a class="reference external" href="https://github.com/pypa/pip/issues/4331#issuecomment-520156471#issuecomment-520156471">リンク</a>)</span></p></li>
+<li><p data-translated="true"><span class="original-text">using a small web server for authentication errors
+(<a class="reference external" href="https://github.com/pypa/pip/issues/2920#issuecomment-508953118#issuecomment-508953118">link</a>)</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">認証エラー用の小さなウェブサーバーを使用する
+(<a class="reference external" href="https://github.com/pypa/pip/issues/2920#issuecomment-508953118#issuecomment-508953118">リンク</a>)</span></p></li>
+<li><p data-translated="true"><span class="original-text">using docker to test system or global configuration-related issues
+(<a class="reference external" href="https://github.com/pypa/pip/issues/5533#issuecomment-520159896#issuecomment-520159896">link</a>)</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">システムまたはグローバル設定関連の問題をテストするためにdockerを使用する
+(<a class="reference external" href="https://github.com/pypa/pip/issues/5533#issuecomment-520159896#issuecomment-520159896">リンク</a>)</span></p></li>
+<li><p data-translated="true"><span class="original-text">using docker to test special filesystem permission/configurations
+(<a class="reference external" href="https://github.com/pypa/pip/issues/6364#issuecomment-507074729#issuecomment-507074729">link</a>)</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">特別なファイルシステムの権限/設定をテストするためにdockerを使用する
+(<a class="reference external" href="https://github.com/pypa/pip/issues/6364#issuecomment-507074729#issuecomment-507074729">リンク</a>)</span></p></li>
+<li><p data-translated="true"><span class="original-text">using docker for global installation with get-pip
+(<a class="reference external" href="https://github.com/pypa/pip/issues/6498#issuecomment-513501112#issuecomment-513501112">link</a>)</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">get-pipを使用したグローバルインストールのためのdocker
+(<a class="reference external" href="https://github.com/pypa/pip/issues/6498#issuecomment-513501112#issuecomment-513501112">リンク</a>)</span></p></li>
+<li><p data-translated="true"><span class="original-text">get-pip on system with no <code class="docutils literal notranslate"><span class="pre">/usr/lib64</span></code>
+(<a class="reference external" href="https://github.com/pypa/pip/issues/5379#issuecomment-515270576#issuecomment-515270576">link</a>)</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><code class="docutils literal notranslate"><span class="pre">/usr/lib64</span></code>がないシステムでのget-pip
+(<a class="reference external" href="https://github.com/pypa/pip/issues/5379#issuecomment-515270576#issuecomment-515270576">リンク</a>)</span></p></li>
+<li><p data-translated="true"><span class="original-text">reproducing with <code class="docutils literal notranslate"><span class="pre">pip</span></code> from current development branch
+(<a class="reference external" href="https://github.com/pypa/pip/issues/6707#issue-467770959#issue-467770959">link</a>)</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">現在の開発ブランチからの<code class="docutils literal notranslate"><span class="pre">pip</span></code>を使用して再現する
+(<a class="reference external" href="https://github.com/pypa/pip/issues/6707#issue-467770959#issue-467770959">リンク</a>)</span></p></li>
+</ul>
+</section>
+<section id="reaching-resolution">
+<h3 data-translated="true"><span class="original-text">Reaching resolution<a class="headerlink" href="#reaching-resolution" title="Link to this heading">¶</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">解決に至る<a class="headerlink" href="#reaching-resolution" title="Link to this heading">¶</a></span></h3>
+<p data-translated="true"><span class="original-text">Some user support questions are more related to system configuration than pip.
+It’s important to treat these issues with the same care and attention as
+others, specifically:</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">一部のユーザーサポートの質問は、pipよりもシステム設定に関連しています。
+これらの問題を他の問題と同じ注意と配慮で扱うことが重要です。具体的には:</span></p>
+<ol class="arabic simple">
+<li><p data-translated="true"><span class="original-text">Unless the issue is very old and the user doesn’t seem active, wait for
+confirmation before closing the issue</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">問題が非常に古いものでなく、ユーザーがアクティブでないようであれば、問題を閉じる前に確認を待ってください。</span></p></li>
+<li><p data-translated="true"><span class="original-text">Direct the user to the most appropriate forum for their questions:</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">ユーザーの質問に最も適切なフォーラムに誘導してください：</span></p>
+<ul class="simple">
+<li><p data-translated="true"><span class="original-text">For Ubuntu, <a class="reference external" href="https://askubuntu.com/">askubuntu</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">Ubuntuの場合、<a class="reference external" href="https://askubuntu.com/">askubuntu</a></span></p></li>
+<li><p data-translated="true"><span class="original-text">For Other linuxes/unixes, <a class="reference external" href="https://serverfault.com/">serverfault</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">他のLinux/Unixの場合、<a class="reference external" href="https://serverfault.com/">serverfault</a></span></p></li>
+<li><p data-translated="true"><span class="original-text">For network connectivity issues,
+<a class="reference external" href="https://serverfault.com/">serverfault</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">ネットワーク接続の問題については、<a class="reference external" href="https://serverfault.com/">serverfault</a></span></p></li>
+</ul>
+</li>
+<li><p data-translated="true"><span class="original-text">Just because a user support question is best solved using some other forum
+doesn’t mean that we can’t make things easier. Try to extract and
+understand from the user query how things could have been made easier for
+them or you, for example with better warning or error messages. If an issue
+does not exist covering that case then create one. If an issue does exist then
+make sure to reference that issue before closing this one.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">ユーザーサポートの質問が他のフォーラムで解決されるのが最適だからといって、私たちが物事を簡単にすることができないわけではありません。ユーザーの問い合わせから、どのようにすれば彼らやあなたにとって物事が簡単になったかを抽出し、理解しようとしてください。たとえば、より良い警告やエラーメッセージを使うことです。そのケースをカバーする問題が存在しない場合は、新しい問題を作成してください。問題が存在する場合は、この問題を閉じる前にその問題を参照してください。</span></p></li>
+<li><p data-translated="true"><span class="original-text">A user may be having trouble installing a package, where the package
+<code class="docutils literal notranslate"><span class="pre">setup.py</span></code> or build-backend configuration is non-trivial. In these cases we
+can help to troubleshoot but the best advice is going to be to direct them
+to the support channels for the related projects.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">ユーザーがパッケージをインストールする際に問題を抱えている場合、パッケージの<code class="docutils literal notranslate"><span class="pre">setup.py</span></code>やビルドバックエンドの設定が複雑であることがあります。このような場合、トラブルシューティングを手伝うことはできますが、最良のアドバイスは関連プロジェクトのサポートチャネルに誘導することです。</span></p></li>
+<li><p data-translated="true"><span class="original-text">Do not be hasty to assume it is one cause or another. What looks like
+someone else’s problem may still be an issue in pip or at least something
+that could be improved.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">一つの原因だと急いで仮定しないでください。他の誰かの問題のように見えるものでも、pipの問題であるか、少なくとも改善できる何かである可能性があります。</span></p></li>
+<li><p data-translated="true"><span class="original-text">For general discussion on Python packaging:</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">Pythonパッケージングに関する一般的な議論について：</span></p>
+<ul class="simple">
+<li><p data-translated="true"><span class="original-text"><a class="reference external" href="https://github.com/pypa/packaging-problems">pypa/packaging</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference external" href="https://github.com/pypa/packaging-problems">pypa/packaging</a></span></p></li>
+<li><p data-translated="true"><span class="original-text"><a class="reference external" href="https://discuss.python.org/c/packaging">discuss.python.org/packaging</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference external" href="https://discuss.python.org/c/packaging">discuss.python.org/packaging</a></span></p></li>
+</ul>
+</li>
+</ol>
+</section>
+<section id="closing-issues">
+<h3 data-translated="true"><span class="original-text">Closing issues<a class="headerlink" href="#closing-issues" title="Link to this heading">¶</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">問題のクローズ<a class="headerlink" href="#closing-issues" title="この見出しへのリンク">¶</a></span></h3>
+<p data-translated="true"><span class="original-text">An issue may be considered resolved and closed when:</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">問題は次の条件を満たすときに解決され、クローズされたと見なされます:</span></p>
+<ul class="simple">
+<li><p data-translated="true"><span class="original-text">for each possible improvement or problem represented in the issue
+discussion:</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">問題の議論に表現された各改善または問題について:</span></p>
+<ul>
+<li><p data-translated="true"><span class="original-text">Consensus has been reached on a specific action and the actions
+appear to be external to the project, with no follow up needed
+in the project afterwards.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">特定のアクションに合意が得られ、そのアクションがプロジェクト外に見える場合、プロジェクト内でのフォローアップは必要ありません。</span></p>
+<ul>
+<li><p data-translated="true"><span class="original-text">PEP updates (with a corresponding issue in
+<a class="reference external" href="https://github.com/python/peps">python/peps</a>)</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">PEPの更新（対応する問題が
+<a class="reference external" href="https://github.com/python/peps">python/peps</a>にあります）</span></p></li>
+<li><p data-translated="true"><span class="original-text">already tracked by another issue</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">別の問題ですでに追跡されています</span></p></li>
+</ul>
+</li>
+<li><p data-translated="true"><span class="original-text">A project-specific issue has been identified and the issue no
+longer occurs as of the latest commit on the main branch.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">プロジェクト固有の問題が特定され、最新のメインブランチのコミット以降、その問題は発生しなくなりました。</span></p></li>
+</ul>
+</li>
+<li><p data-translated="true"><span class="original-text">An enhancement or feature request no longer has a proponent and the maintainers
+don’t think it’s worth keeping open.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">改善または機能リクエストに支持者がいなくなり、メンテナはそれをオープンにしておく価値がないと考えています。</span></p></li>
+<li><p data-translated="true"><span class="original-text">An issue has been identified as a duplicate, and it is clearly a duplicate (i.e. the
+original report was very good and points directly to the issue)</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">問題が重複していると特定され、明らかに重複しています（つまり、元の報告が非常に良く、問題に直接指摘しています）</span></p></li>
+<li><p data-translated="true"><span class="original-text">The issue has been fixed, and can be independently validated as no longer being an
+issue. If this is with code then the specific change/PR that led to it should be
+identified and posted for tracking.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">問題は修正され、もはや問題ではないことが独立して検証できます。これがコードに関連している場合は、それに至った特定の変更/PRを特定し、追跡のために投稿する必要があります。</span></p></li>
+</ul>
+</section>
+</section>
+<section id="common-issues">
+<h2 data-translated="true"><span class="original-text">Common issues<a class="headerlink" href="#common-issues" title="Link to this heading">¶</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">一般的な問題<a class="headerlink" href="#common-issues" title="この見出しへのリンク">¶</a></span></h2>
+<ol class="arabic simple">
+<li><p data-translated="true"><span class="original-text">network-related issues - any issue involving retries, address lookup, or
+anything like that are typically network issues.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">ネットワーク関連の問題 - リトライ、アドレスルックアップ、またはそれに類似する問題は通常ネットワークの問題です。</span></p></li>
+<li><p data-translated="true"><span class="original-text">issues related to having multiple Python versions, or an OS package
+manager-managed pip/python installation (specifically with Debian/Ubuntu).
+These typically present themselves as:</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">複数のPythonバージョンやOSパッケージマネージャー管理のpip/pythonインストール（特にDebian/Ubuntu）に関連する問題です。これらは通常次のように現れます：</span></p>
+<ol class="arabic simple">
+<li><p data-translated="true"><span class="original-text">Not being able to find installed packages</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">インストールされたパッケージが見つからない</span></p></li>
+<li><p data-translated="true"><span class="original-text">basic libraries not able to be found, fundamental OS components missing</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">基本ライブラリが見つからない、基本的なOSコンポーネントが欠けている</span></p></li>
+<li><p data-translated="true"><span class="original-text">In these situations you will want to make sure that we know how they got
+their Python and pip. Knowing the relevant package manager commands can
+help, e.g. <code class="docutils literal notranslate"><span class="pre">dpkg</span> <span class="pre">-S</span></code>.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">これらの状況では、彼らがどのようにPythonとpipを入手したかを確認する必要があります。関連するパッケージマネージャーコマンドを知っていると役立ちます。例えば、<code class="docutils literal notranslate"><span class="pre">dpkg</span> <span class="pre">-S</span></code>。</span></p></li>
+</ol>
+</li>
+</ol>
+</section>
+<section id="for-issues-caused-by-changes-by-redistributors">
+<h2 data-translated="true"><span class="original-text">For issues caused by changes by redistributors<a class="headerlink" href="#for-issues-caused-by-changes-by-redistributors" title="Link to this heading">¶</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">再配布者による変更によって引き起こされた問題<a class="headerlink" href="#for-issues-caused-by-changes-by-redistributors" title="この見出しへのリンク">¶</a></span></h2>
+<p data-translated="true"><span class="original-text">Certain issues are caused by patches that redistributors of Python/pip
+make to Python/pip.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">特定の問題は、Python/pipの再配布者がPython/pipに対して行うパッチによって引き起こされます。</span></p>
+<p data-translated="true"><span class="original-text">Certain redistributors have shared preferred wording to redirect users
+to their issue trackers.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">特定の再配布者は、ユーザーを彼らの問題追跡システムにリダイレクトするための好ましい表現を共有しています。</span></p>
+<p data-translated="true"><span class="original-text">Fedora, RHEL, CentOS (and probably other derivatives – Rocky, Scientific, CloudLinux):</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">Fedora、RHEL、CentOS（おそらく他の派生版 – Rocky、Scientific、CloudLinux）：</span></p>
+<div class="highlight-default notranslate"><div class="highlight"><pre id="codecell0"><span></span>This issue looks like it's caused by changes that Fedora or Red Hat
+made in their pip packaging. Please file a Fedora bug at
+https://bugzilla.redhat.com/enter_bug.cgi?product=Fedora&amp;component=python-pip
+
+cc @encukou @hroncok
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell0">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+<p data-translated="true"><span class="original-text">Debian:</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">Debian：</span></p>
+<div class="highlight-default notranslate"><div class="highlight"><pre id="codecell1"><span></span>This issue looks like it's caused by changes that Debian made in
+their pip packaging. Please file a bug with Debian, with
+`reportbug python3-pip` [Docs](https://www.debian.org/Bugs/Reporting).
+You can link to this issue in your bug report.
+
+In the meantime, you may be able to work-around your issue by upgrading
+pip inside your virtualenv: `python -m pip install -U pip`
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell1">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+<p data-translated="true"><span class="original-text">Ubuntu:</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">Ubuntu：</span></p>
+<div class="highlight-default notranslate"><div class="highlight"><pre id="codecell2"><span></span>This issue looks like it's caused by changes that Ubuntu made in
+their pip packaging. Please file a bug with Ubuntu, with
+`ubuntu-bug python3-pip` [Docs](https://help.ubuntu.com/community/ReportingBugs).
+You can link to this issue in your bug report.
+
+In the meantime, you may be able to work-around your issue by upgrading
+pip inside your virtualenv: `python -m pip install -U pip`
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell2">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+</section>
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          <a class="next-page" href="../architecture/index.html">
+              <div class="page-info">
+                <div class="context">
+                  <span>Next</span>
+                </div>
+                <div class="title">Architecture of pip’s internals</div>
+              </div>
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+            </a>
+          <a class="prev-page" href="../ci/index.html">
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+              <div class="page-info">
+                <div class="context">
+                  <span>Previous</span>
+                </div>
+                
+                <div class="title">Continuous Integration</div>
+                
+              </div>
+            </a>
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">
+                <a href="../../copyright/index.html">Copyright</a> © The pip developers
+            </div>
+            Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
+            
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">Issue Triage</a><ul>
+<li><a class="reference internal" href="#issue-tracker">Issue Tracker</a><ul>
+<li data-translated="true"><span class="original-text"><a class="reference internal" href="#labels">Labels</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="#labels">ラベル</a></span></li>
+<li data-translated="true"><span class="original-text"><a class="reference internal" href="#automation">Automation</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="#automation">自動化</a></span></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#triage-issues">Triage Issues</a><ul>
+<li data-translated="true"><span class="original-text"><a class="reference internal" href="#requesting-information">Requesting information</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="#requesting-information">情報のリクエスト</a></span></li>
+<li data-translated="true"><span class="original-text"><a class="reference internal" href="#reproducing-issues">Reproducing issues</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="#reproducing-issues">問題の再現</a></span></li>
+<li data-translated="true"><span class="original-text"><a class="reference internal" href="#reaching-resolution">Reaching resolution</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="#reaching-resolution">解決への到達</a></span></li>
+<li data-translated="true"><span class="original-text"><a class="reference internal" href="#closing-issues">Closing issues</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="#closing-issues">問題のクローズ</a></span></li>
+</ul>
+</li>
+<li data-translated="true"><span class="original-text"><a class="reference internal" href="#common-issues">Common issues</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="#common-issues">一般的な問題</a></span></li>
+<li data-translated="true"><span class="original-text"><a class="reference internal" href="#for-issues-caused-by-changes-by-redistributors">For issues caused by changes by redistributors</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="#for-issues-caused-by-changes-by-redistributors">再配布者による変更によって引き起こされる問題について</a></span></li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div><script src="../../_static/documentation_options.js%253Fv=9365a088"></script>
+    <script src="../../_static/doctools.js%253Fv=9a2dae69"></script>
+    <script src="../../_static/sphinx_highlight.js%253Fv=dc90522c"></script>
+    <script src="../../_static/scripts/furo.js%253Fv=46bd48cc"></script>
+    <script src="../../_static/clipboard.min.js%253Fv=a7894cd8"></script>
+    <script src="../../_static/copybutton.js%253Fv=80126f2a"></script>
+    <script src="../../_static/tabs.js%253Fv=3ee01567"></script>
+    
+<button id="ai-toggle-btn">原文を表示</button><script>
+                document.getElementById('ai-toggle-btn').onclick = function() {
+                    const body = document.body;
+                    const btn = document.getElementById('ai-toggle-btn');
+                    const currentMode = body.getAttribute('data-view-mode');
+                    if (currentMode === 'translation-only') {
+                        body.removeAttribute('data-view-mode');
+                        btn.textContent = '原文を非表示';
+                    } else {
+                        body.setAttribute('data-view-mode', 'translation-only');
+                        btn.textContent = '原文を表示';
+                    }
+                };
+            </script></body></html>

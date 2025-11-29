@@ -1,0 +1,890 @@
+<!DOCTYPE html><html class="" lang="en" data-content_root="../../" data-readthedocs-tool="sphinx" data-readthedocs-tool-theme="furo"><head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="search" title="Search" href="../../search/index.html"><link rel="copyright" title="Copyright" href="../../copyright/index.html"><link rel="next" title="UX Research Results" href="../research-results/index.html"><link rel="prev" title="How to Contribute" href="../contribute/index.html">
+
+    <!-- Generated with Sphinx 7.4.7 and Furo 2025.09.25 -->
+        <title>UX Guidance - pip documentation v25.3</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css%253Fv=d111a655.css">
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/furo.css%253Fv=580074bf.css">
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css%253Fv=76b2166b.css">
+    <link rel="stylesheet" type="text/css" href="../../_static/tabs.css%253Fv=4c969af8.css">
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/furo-extensions.css%253Fv=8dab3a3b.css">
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #f2f2f2;
+  --color-code-foreground: #1e1e1e;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+      }
+    }
+  }
+</style><script async="" type="text/javascript" src="../../../../_/static/javascript/readthedocs-addons.js"></script><meta name="readthedocs-project-slug" content="pip"><meta name="readthedocs-version-slug" content="stable"><meta name="readthedocs-resolver-filename" content="/ux-research-design/guidance/"><meta name="readthedocs-http-status" content="200"><style id="ai-toggle-style">
+                .original-text { transition: opacity 0.3s; }
+                body[data-view-mode="translation-only"] .original-text { display: none !important; }
+                
+                #ai-toggle-btn {
+                    position: fixed;
+                    bottom: 20px;
+                    right: 20px;
+                    z-index: 9999;
+                    background: #007bff;
+                    color: white;
+                    border: none;
+                    border-radius: 50px;
+                    padding: 10px 20px;
+                    font-family: sans-serif;
+                    font-size: 14px;
+                    cursor: pointer;
+                    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+                    transition: transform 0.2s, background 0.2s;
+                }
+                #ai-toggle-btn:hover { transform: scale(1.05); background: #0056b3; }
+                #ai-toggle-btn:active { transform: scale(0.95); }
+            </style></head>
+  <body data-theme="auto" data-view-mode="translation-only">
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"></path>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z"></path>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"></path>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"></line>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"></line>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"></line>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"></line>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"></line>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"></line>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"></line>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"></line>
+      <circle cx="14.5" cy="9.55" r="3.6"></circle>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"></path>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"></line>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"></line>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"></line>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"></line>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"></line>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"></line>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"></line>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"></line>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"></circle>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4"></path>
+      <path d="M13.5 6.5l4 4"></path>
+      <path d="M20 21l2 -2l-2 -2"></path>
+      <path d="M17 17l-2 2l2 2"></path>
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0"></path>
+      <path d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008"></path>
+      <path d="M20 21l2 -2l-2 -2"></path>
+      <path d="M17 17l-2 2l2 2"></path>
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="../../index.html"><div class="brand">pip documentation v25.3</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="../../index.html">
+  
+  <span class="sidebar-brand-text">pip documentation v25.3</span>
+  
+</a><form class="sidebar-search-container" method="get" action="../../search/index.html" role="search">
+  <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <ul>
+<li class="toctree-l1" data-translated="true"><span class="original-text"><a class="reference internal" href="../../getting-started/index.html">Getting Started</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../getting-started/index.html">はじめに</a></span></li>
+<li class="toctree-l1" data-translated="true"><span class="original-text"><a class="reference internal" href="../../installation/index.html">Installation</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../installation/index.html">インストール</a></span></li>
+<li class="toctree-l1" data-translated="true"><span class="original-text"><a class="reference internal" href="../../user_guide/index.html">User Guide</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../user_guide/index.html">ユーザーガイド</a></span></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../topics/index.html">Topic Guides</a><input aria-label="Toggle navigation of Topic Guides" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../topics/authentication/index.html">Authentication</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../topics/authentication/index.html">認証</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../topics/caching/index.html">Caching</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../topics/caching/index.html">キャッシング</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../topics/configuration/index.html">Configuration</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../topics/configuration/index.html">設定</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../topics/dependency-resolution/index.html">Dependency Resolution</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../topics/dependency-resolution/index.html">依存関係の解決</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../topics/more-dependency-resolution/index.html">More on Dependency Resolution</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../topics/more-dependency-resolution/index.html">依存関係の解決についての詳細</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../topics/https-certificates/index.html">HTTPS Certificates</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../topics/https-certificates/index.html">HTTPS証明書</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../topics/local-project-installs/index.html">Local project installs</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../topics/local-project-installs/index.html">ローカルプロジェクトのインストール</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../topics/repeatable-installs/index.html">Repeatable Installs</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../topics/repeatable-installs/index.html">再現可能なインストール</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../topics/secure-installs/index.html">Secure installs</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../topics/secure-installs/index.html">セキュアインストール</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../topics/vcs-support/index.html">VCS Support</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../topics/vcs-support/index.html">VCSサポート</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../topics/python-option/index.html">Managing a different Python interpreter</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../topics/python-option/index.html">異なるPythonインタプリタの管理</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../topics/workflow/index.html">Pip is not a workflow management tool</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../topics/workflow/index.html">Pipはワークフロー管理ツールではありません</a></span></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../reference/index.html">Reference</a><input aria-label="Toggle navigation of Reference" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"><label for="toctree-checkbox-2"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../reference/build-system/index.html">Build System Interface</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../reference/build-system/index.html">ビルドシステムインターフェース</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../reference/requirement-specifiers/index.html">Requirement Specifiers</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../reference/requirement-specifiers/index.html">要件指定子</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../reference/requirements-file-format/index.html">Requirements File Format</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../reference/requirements-file-format/index.html">要件ファイルフォーマット</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../reference/installation-report/index.html">Installation Report</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../reference/installation-report/index.html">インストールレポート</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../reference/inspect-report/index.html"><code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">inspect</span></code> JSON output specification</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../reference/inspect-report/index.html"><code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">inspect</span></code> JSON出力仕様</a></span></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../cli/index.html">Commands</a><input aria-label="Toggle navigation of Commands" class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" role="switch" type="checkbox"><label for="toctree-checkbox-3"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../cli/pip/index.html">pip</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../cli/pip/index.html">pip</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../cli/pip_install/index.html">pip install</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../cli/pip_install/index.html">pip install</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../cli/pip_uninstall/index.html">pip uninstall</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../cli/pip_uninstall/index.html">pip uninstall</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../cli/pip_inspect/index.html">pip inspect</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../cli/pip_inspect/index.html">pip inspect</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../cli/pip_list/index.html">pip list</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../cli/pip_list/index.html">pip list</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../cli/pip_show/index.html">pip show</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../cli/pip_show/index.html">pip show</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../cli/pip_freeze/index.html">pip freeze</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../cli/pip_freeze/index.html">pip freeze</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../cli/pip_check/index.html">pip check</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../cli/pip_check/index.html">pip check</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../cli/pip_lock/index.html">pip lock</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../cli/pip_lock/index.html">pip lock</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../cli/pip_download/index.html">pip download</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../cli/pip_download/index.html">pip download</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../cli/pip_wheel/index.html">pip wheel</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../cli/pip_wheel/index.html">pip wheel</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../cli/pip_hash/index.html">pip hash</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../cli/pip_hash/index.html">pip hash</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../cli/pip_search/index.html">pip search</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../cli/pip_search/index.html">pip search</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../cli/pip_index/index.html">pip index</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../cli/pip_index/index.html">pip index</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../cli/pip_cache/index.html">pip cache</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../cli/pip_cache/index.html">pip cache</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../cli/pip_config/index.html">pip config</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../cli/pip_config/index.html">pip config</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../cli/pip_debug/index.html">pip debug</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../cli/pip_debug/index.html">pip debug</a></span></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading" data-translated="true"><span class="original-text"><span class="caption-text">Project</span></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><span class="caption-text">プロジェクト</span></span></p>
+<ul class="current">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../development/index.html">Development</a><input aria-label="Toggle navigation of Development" class="toctree-checkbox" id="toctree-checkbox-4" name="toctree-checkbox-4" role="switch" type="checkbox"><label for="toctree-checkbox-4"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../development/getting-started/index.html">Getting Started</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../development/getting-started/index.html">はじめに</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../development/contributing/index.html">Contributing</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../development/contributing/index.html">貢献</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../development/ci/index.html">Continuous Integration</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../development/ci/index.html">継続的インテグレーション</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../development/issue-triage/index.html">Issue Triage</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../development/issue-triage/index.html">課題トリアージ</a></span></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../development/architecture/index.html">Architecture of pip’s internals</a><input aria-label="Toggle navigation of Architecture of pip’s internals" class="toctree-checkbox" id="toctree-checkbox-5" name="toctree-checkbox-5" role="switch" type="checkbox"><label for="toctree-checkbox-5"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3" data-translated="true"><span class="original-text"><a class="reference internal" href="../../development/architecture/overview/index.html">Broad functionality overview</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../development/architecture/overview/index.html">広範な機能の概要</a></span></li>
+<li class="toctree-l3" data-translated="true"><span class="original-text"><a class="reference internal" href="../../development/architecture/anatomy/index.html">Repository anatomy &amp; directory structure</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../development/architecture/anatomy/index.html">リポジトリの構造とディレクトリ構造</a></span></li>
+<li class="toctree-l3" data-translated="true"><span class="original-text"><a class="reference internal" href="../../development/architecture/configuration-files/index.html">Configuration File Handling</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../development/architecture/configuration-files/index.html">設定ファイルの取り扱い</a></span></li>
+<li class="toctree-l3" data-translated="true"><span class="original-text"><a class="reference internal" href="../../development/architecture/package-finding/index.html">Finding and choosing files (<code class="docutils literal notranslate"><span class="pre">index</span></code> and <code class="docutils literal notranslate"><span class="pre">PackageFinder</span></code>)</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../development/architecture/package-finding/index.html">ファイルの検索と選択 (<code class="docutils literal notranslate"><span class="pre">index</span></code> と <code class="docutils literal notranslate"><span class="pre">PackageFinder</span></code>)</a></span></li>
+<li class="toctree-l3" data-translated="true"><span class="original-text"><a class="reference internal" href="../../development/architecture/command-line-interface/index.html">Command Line Interface</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../development/architecture/command-line-interface/index.html">コマンドラインインターフェース</a></span></li>
+<li class="toctree-l3" data-translated="true"><span class="original-text"><a class="reference internal" href="../../development/architecture/upgrade-options/index.html">Options that control the installation process</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../development/architecture/upgrade-options/index.html">インストールプロセスを制御するオプション</a></span></li>
+</ul>
+</li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../development/release-process/index.html">Release process</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../development/release-process/index.html">リリースプロセス</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../development/vendoring-policy/index.html">Vendoring Policy</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../development/vendoring-policy/index.html">ベンダリングポリシー</a></span></li>
+</ul>
+</li>
+<li class="toctree-l1 current has-children"><a class="reference internal" href="../index.html">UX Research &amp; Design</a><input aria-label="Toggle navigation of UX Research &amp; Design" checked="" class="toctree-checkbox" id="toctree-checkbox-6" name="toctree-checkbox-6" role="switch" type="checkbox"><label for="toctree-checkbox-6"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../contribute/index.html">How to Contribute</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../contribute/index.html">貢献する方法</a></span></li>
+<li class="toctree-l2 current current-page" data-translated="true"><span class="original-text"><a class="current reference internal" href="#">UX Guidance</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="current reference internal" href="#">UX ガイダンス</a></span></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../research-results/index.html">UX Research Results</a><input aria-label="Toggle navigation of UX Research Results" class="toctree-checkbox" id="toctree-checkbox-7" name="toctree-checkbox-7" role="switch" type="checkbox"><label for="toctree-checkbox-7"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3" data-translated="true"><span class="original-text"><a class="reference internal" href="../research-results/about-our-users/index.html">About pip’s Users</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../research-results/about-our-users/index.html">pip のユーザーについて</a></span></li>
+<li class="toctree-l3" data-translated="true"><span class="original-text"><a class="reference internal" href="../research-results/mental-models/index.html">How Users Understand pip</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../research-results/mental-models/index.html">ユーザーが pip を理解する方法</a></span></li>
+<li class="toctree-l3" data-translated="true"><span class="original-text"><a class="reference internal" href="../research-results/users-and-security/index.html">How pip users think about security</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../research-results/users-and-security/index.html">pip ユーザーのセキュリティに対する考え方</a></span></li>
+<li class="toctree-l3" data-translated="true"><span class="original-text"><a class="reference internal" href="../research-results/ci-cd/index.html">How pip is used in interactive environments (i.e. CI, CD)</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../research-results/ci-cd/index.html">インタラクティブ環境（CI、CD）での pip の使用方法</a></span></li>
+<li class="toctree-l3" data-translated="true"><span class="original-text"><a class="reference internal" href="../research-results/personas/index.html">pip Personas</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../research-results/personas/index.html">pip ペルソナ</a></span></li>
+<li class="toctree-l3" data-translated="true"><span class="original-text"><a class="reference internal" href="../research-results/prioritizing-features/index.html">Prioritizing pip Features</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../research-results/prioritizing-features/index.html">pip 機能の優先順位付け</a></span></li>
+<li class="toctree-l3" data-translated="true"><span class="original-text"><a class="reference internal" href="../research-results/override-conflicting-dependencies/index.html">Providing an override to install packages with conflicting dependencies</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../research-results/override-conflicting-dependencies/index.html">依存関係の競合を解決するためのオーバーライドの提供</a></span></li>
+<li class="toctree-l3" data-translated="true"><span class="original-text"><a class="reference internal" href="../research-results/pip-force-reinstall/index.html">pip --force-reinstall</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../research-results/pip-force-reinstall/index.html">pip --force-reinstall</a></span></li>
+<li class="toctree-l3" data-translated="true"><span class="original-text"><a class="reference internal" href="../research-results/pip-search/index.html">pip search</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../research-results/pip-search/index.html">pip search</a></span></li>
+<li class="toctree-l3" data-translated="true"><span class="original-text"><a class="reference internal" href="../research-results/pip-upgrade-conflict/index.html">pip Upgrade Conflict</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../research-results/pip-upgrade-conflict/index.html">pip Upgrade Conflict</a></span></li>
+<li class="toctree-l3" data-translated="true"><span class="original-text"><a class="reference internal" href="../research-results/improving-pips-documentation/index.html">Improving pip’s Documentation</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../research-results/improving-pips-documentation/index.html">pipのドキュメントの改善</a></span></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1" data-translated="true"><span class="original-text"><a class="reference internal" href="../../news/index.html">Changelog</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../news/index.html">変更履歴</a></span></li>
+<li class="toctree-l1" data-translated="true"><span class="original-text"><a class="reference external" href="https://github.com/pypa/.github/blob/main/CODE_OF_CONDUCT.md">Code of Conduct</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference external" href="https://github.com/pypa/.github/blob/main/CODE_OF_CONDUCT.md">行動規範</a></span></li>
+<li class="toctree-l1" data-translated="true"><span class="original-text"><a class="reference external" href="https://github.com/pypa/pip">GitHub</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference external" href="https://github.com/pypa/pip">GitHub</a></span></li>
+</ul>
+
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          <div class="view-this-page">
+  <a class="muted-link" href="../../_sources/ux-research-design/guidance.md.txt" title="View this page">
+    <svg><use href="#svg-eye"></use></svg>
+    <span class="visually-hidden">View this page</span>
+  </a>
+</div>
+<div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <section id="ux-guidance">
+<h1 data-translated="true"><span class="original-text">UX Guidance<a class="headerlink" href="#ux-guidance" title="Link to this heading">¶</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">UX ガイダンス<a class="headerlink" href="#ux-guidance" title="この見出しへのリンク">¶</a></span></h1>
+<p data-translated="true"><span class="original-text">This section of the documentation is intended for contributors who wish to work on improving pip’s user experience, including pip’s documentation.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">このドキュメントのセクションは、pipのユーザーエクスペリエンスを改善するために作業したい貢献者を対象としています。これにはpipのドキュメントも含まれます。</span></p>
+<section id="what-is-user-centered-design">
+<h2 data-translated="true"><span class="original-text">What is User Centered Design?<a class="headerlink" href="#what-is-user-centered-design" title="Link to this heading">¶</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">ユーザー中心設計とは何ですか？<a class="headerlink" href="#what-is-user-centered-design" title="この見出しへのリンク">¶</a></span></h2>
+<p data-translated="true"><span class="original-text">User-centered design (UCD) or human-centered design (HCD) is an iterative process in which design decisions are informed by an understanding of users and their needs. There are many terms used to describe this type of work; in this document we will use “user experience (UX) research and design”.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">ユーザー中心設計（UCD）または人間中心設計（HCD）は、設計の決定がユーザーとそのニーズの理解に基づいて行われる反復的なプロセスです。この種の作業を説明するために多くの用語が使用されますが、この文書では「ユーザーエクスペリエンス（UX）リサーチとデザイン」という用語を使用します。</span></p>
+<p data-translated="true"><span class="original-text">For the pip project, UX research and design can be used to:</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">pipプロジェクトにおいて、UXリサーチとデザインは次のように使用できます：</span></p>
+<ul class="simple">
+<li><p data-translated="true"><span class="original-text">Develop a deeper understanding of pip’s users, the context in which they use pip and the challenges that they face</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">pipのユーザー、彼らがpipを使用するコンテキスト、そして彼らが直面する課題についての理解を深める</span></p></li>
+<li><p data-translated="true"><span class="original-text">Inform the design of new or existing pip features, so that pip us more usable and accessible. This may include improving pip’s output (including error messages), controls (e.g. commands and flags) and documentation</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">新しいまたは既存のpip機能の設計に情報を提供し、pipをより使いやすく、アクセスしやすくします。これには、pipの出力（エラーメッセージを含む）、コントロール（例：コマンドやフラグ）、およびドキュメントの改善が含まれる場合があります。</span></p></li>
+<li><p data-translated="true"><span class="original-text">Help pip’s development team prioritize feature requests based on user needs</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">ユーザーのニーズに基づいて機能リクエストの優先順位を付けるためにpipの開発チームを支援する</span></p></li>
+</ul>
+<p data-translated="true"><span class="original-text">At a high level, the UX research and design process is comprised of:</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">高いレベルで見ると、UXリサーチとデザインプロセスは以下で構成されています：</span></p>
+<ol class="arabic simple">
+<li><p data-translated="true"><span class="original-text"><strong><a class="reference internal" href="#conducting-research-for-pip">Research</a></strong>, where a variety of techniques are used (e.g.<a class="reference internal" href="#surveys">surveys</a> and <a class="reference internal" href="#interviews">interviews</a>) to learn about users and what they want from the tools they use</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><strong><a class="reference internal" href="#conducting-research-for-pip">リサーチ</a></strong>では、さまざまな手法（例：<a class="reference internal" href="#surveys">調査</a>や<a class="reference internal" href="#interviews">インタビュー</a>）を使用して、ユーザーや彼らが使用するツールから何を望んでいるかを学びます。</span></p></li>
+<li><p data-translated="true"><span class="original-text"><strong><a class="reference internal" href="#user-interface-design">Design</a></strong>, where solutions are proposed to response to the research conducted. UX research and design is conducted iteratively, with design proposals or prototypes tested with users to validate that they are effective in meeting users’ needs. Often, it is necessary to complete several cycles of research, design and validation to find a solution that works:</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><strong><a class="reference internal" href="#user-interface-design">デザイン</a></strong>では、実施されたリサーチに応じて解決策が提案されます。UXリサーチとデザインは反復的に行われ、デザイン提案やプロトタイプがユーザーとテストされ、ユーザーのニーズを満たすのに効果的であることが検証されます。しばしば、機能する解決策を見つけるために、リサーチ、デザイン、検証のサイクルをいくつか完了する必要があります：</span></p></li>
+</ol>
+<p><img alt="Graphic showing an iterative process of Research, Make (Design), Validate, around user goals and needs." src="https://user-images.githubusercontent.com/3323703/124515613-c5bae880-ddd7-11eb-99d6-35c0a7522c7a.png"></p>
+<p data-translated="true"><span class="original-text">For more information on how this process has been applied to the pip project, see <a class="reference internal" href="../research-results/index.html"><span class="doc std std-doc">research results</span></a>.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">このプロセスがpipプロジェクトにどのように適用されたかについての詳細は、<a class="reference internal" href="../research-results/index.html"><span class="doc std std-doc">リサーチ結果</span></a>を参照してください。</span></p>
+<p data-translated="true"><span class="original-text">See also:</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">参照してください：</span></p>
+<ul class="simple">
+<li><p data-translated="true"><span class="original-text"><a class="reference external" href="https://www.interaction-design.org/literature/topics/user-centered-design">Introduction to user centered design from the interaction design foundation</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference external" href="https://www.interaction-design.org/literature/topics/user-centered-design">インタラクションデザインファンデーションからのユーザー中心設計の紹介</a></span></p></li>
+<li><p data-translated="true"><span class="original-text"><a class="reference external" href="https://www.usability.gov/what-and-why/user-centered-design.html">User-Centered Design Basics from usability.gov</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference external" href="https://www.usability.gov/what-and-why/user-centered-design.html">usability.govからのユーザー中心設計の基本</a></span></p></li>
+<li><p data-translated="true"><span class="original-text"><a class="reference external" href="https://www.nngroup.com/topic/user-centered-design/">User-centered design articles and videos from Nielson Norman Group</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference external" href="https://www.nngroup.com/topic/user-centered-design/">Nielson Norman Groupからのユーザー中心設計に関する記事とビデオ</a></span></p></li>
+</ul>
+</section>
+<section id="conducting-research-for-pip">
+<h2 data-translated="true"><span class="original-text">Conducting Research for pip<a class="headerlink" href="#conducting-research-for-pip" title="Link to this heading">¶</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">pipのためのリサーチを実施する<a class="headerlink" href="#conducting-research-for-pip" title="この見出しへのリンク">¶</a></span></h2>
+<p data-translated="true"><span class="original-text">User research can be used to answer a few different types of questions:</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">ユーザーリサーチは、いくつかの異なるタイプの質問に答えるために使用できます：</span></p>
+<ul class="simple">
+<li><p data-translated="true"><span class="original-text"><em>Understanding the context generally</em> — e.g. how is pip used by people? What different environments and contexts is pip used in?</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><em>一般的な文脈を理解する</em> — 例：pipは人々によってどのように使用されていますか？pipはどのような異なる環境や文脈で使用されていますか？</span></p></li>
+<li><p data-translated="true"><span class="original-text"><em>Understanding the users more broadly</em> — e.g. who uses pip? How much experience do they have typically? How do they learn how to use pip? Are there any common characteristics between pip users? How diverse are the needs of pip’s users?</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><em>ユーザーをより広く理解する</em> — 例えば、誰が pip を使用していますか？彼らは通常どれくらいの経験がありますか？彼らはどのように pip の使い方を学びますか？pip ユーザーの間に共通の特徴はありますか？pip のユーザーのニーズはどれほど多様ですか？</span></p></li>
+<li><p data-translated="true"><span class="original-text"><em>Evaluating a specific need or challenge</em> — e.g. how are pip users encountering a given issue? When does it come up? Do pip users regularly encounter this issue? How would a new feature address this issue?</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><em>特定のニーズや課題を評価する</em> — 例えば、pip ユーザーはどのように特定の問題に直面していますか？それはいつ発生しますか？pip ユーザーはこの問題に定期的に直面していますか？新しい機能はこの問題にどのように対処しますか？</span></p></li>
+</ul>
+<p data-translated="true"><span class="original-text">During the research process, it is important to engage users for input, and incorporate their feedback into decision making.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">研究プロセス中は、ユーザーからの意見を取り入れ、彼らのフィードバックを意思決定に組み込むことが重要です。</span></p>
+<p data-translated="true"><span class="original-text">Input and feedback from users is as valuable to an open source project as code contributions; end users may not be ready yet to submit a pull request or make fixes into the code directly, but their feedback can help to shape pip’s priorities and direction.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">ユーザーからの入力とフィードバックは、オープンソースプロジェクトにとってコードの貢献と同じくらい価値があります。エンドユーザーはまだプルリクエストを提出したり、コードに直接修正を加えたりする準備ができていないかもしれませんが、彼らのフィードバックは pip の優先事項や方向性を形作るのに役立ちます。</span></p>
+<p data-translated="true"><span class="original-text">There are many ways to engage users in open source projects, and sometimes input from community members can feel overwhelming! Providing a structure, such as surveys and interviews, can make it easier to collect and understand feedback. Some examples of how to engage users are:</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">オープンソースプロジェクトでユーザーを巻き込む方法はたくさんあり、時にはコミュニティメンバーからの入力が圧倒的に感じられることもあります！アンケートやインタビューなどの構造を提供することで、フィードバックを収集し理解することが容易になります。ユーザーを巻き込む方法のいくつかの例は次のとおりです：</span></p>
+<ul class="simple">
+<li><p data-translated="true"><span class="original-text"><em>Surveys</em> — good for targeted feedback about specific issues and broad community context and understanding</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><em>アンケート</em> — 特定の問題に関するターゲットフィードバックや広範なコミュニティの文脈と理解に適しています</span></p></li>
+<li><p data-translated="true"><span class="original-text"><em>Interviews</em> — good for in-depth conversations to understand or explore a topic</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><em>インタビュー</em> — トピックを理解したり探求したりするための詳細な会話に適しています</span></p></li>
+<li><p data-translated="true"><span class="original-text"><em>Testing</em> — good to evaluate an issue or validate a design idea</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><em>テスト</em> — 問題を評価したりデザインアイデアを検証したりするのに適しています</span></p></li>
+<li><p data-translated="true"><span class="original-text"><em>Open issue queues</em> (e.g. GitHub issues) &amp; support ticket systems — great data source to understand common challenges</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><em>オープンイシューキュー</em>（例：GitHub イシュー）&amp; サポートチケットシステム — 一般的な課題を理解するための優れたデータソース</span></p></li>
+<li><p data-translated="true"><span class="original-text"><em>Forums or discussion tools</em> — great data source to understand common challenges or engage broader community in open discussion</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><em>フォーラムやディスカッションツール</em> — 一般的な課題を理解したり、広範なコミュニティをオープンな議論に巻き込むための優れたデータソース</span></p></li>
+<li><p data-translated="true"><span class="original-text"><em>Conferences and events</em> — great opportunity to go lightweight interviews or testing of specific features</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><em>会議とイベント</em> — 軽量インタビューや特定の機能のテストを行う絶好の機会</span></p></li>
+</ul>
+<p data-translated="true"><span class="original-text">When running <a class="reference internal" href="../research-results/index.html"><span class="doc std std-doc">UX research on pip in 2020</span></a>, we found that surveys and interviews were particularly useful tools to engage with pip’s users. Some general guidelines, as well as pip-specific recommendations are below.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../research-results/index.html"><span class="doc std std-doc">2020年のpipに関するUXリサーチ</span></a>を実施した際、調査とインタビューがpipのユーザーと関わるための特に有用なツールであることがわかりました。以下に一般的なガイドラインとpip特有の推奨事項を示します。</span></p>
+<section id="surveys">
+<h3 data-translated="true"><span class="original-text">Surveys<a class="headerlink" href="#surveys" title="Link to this heading">¶</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">調査<a class="headerlink" href="#surveys" title="この見出しへのリンク">¶</a></span></h3>
+<p data-translated="true"><span class="original-text">Surveys are great for collecting broad, large scale input, e.g. learning more about pip’s user community as a whole, or for getting targeted feedback about a specific issue.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">調査は、広範囲で大規模なインプットを収集するのに適しており、例えばpipのユーザーコミュニティ全体についてより多くを学ぶためや、特定の問題に関するターゲットフィードバックを得るために使用できます。</span></p>
+<p data-translated="true"><span class="original-text">Surveys can also be leveraged to get in-situ feedback with early releases of new tools, e.g. prompting users on the command line if they are using a beta version of a feature or asking people for feedback on a documentation page.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">調査は、新しいツールの初期リリースに対するインシチュフィードバックを得るためにも活用できます。例えば、ユーザーが機能のベータ版を使用している場合にコマンドラインでプロンプトを表示したり、ドキュメントページに対するフィードバックを求めたりすることができます。</span></p>
+<p data-translated="true"><span class="original-text">As an example, in 2020, the pip UX team published several surveys to learn about pip and pip’s users. This included:</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">例えば、2020年にpipのUXチームはpipとpipのユーザーについて学ぶためにいくつかの調査を公開しました。これには以下が含まれます：</span></p>
+<ul class="simple">
+<li><p data-translated="true"><span class="original-text">Understanding ‘who uses pip’</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">‘誰がpipを使用しているか’の理解</span></p></li>
+<li><p data-translated="true"><span class="original-text">Collecting feedback about pip’s documentation</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">pipのドキュメントに関するフィードバックの収集</span></p></li>
+<li><p data-translated="true"><span class="original-text">Collecting feedback about pip’s beta release of the 2020 dependency resolver</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">2020年の依存関係解決ツールのpipのベータリリースに関するフィードバックの収集</span></p></li>
+<li><p data-translated="true"><span class="original-text">Asking users how specific parts of pip’s 2020 dependency resolver should behave</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">ユーザーにpipの2020年の依存関係解決ツールの特定の部分がどのように動作すべきかを尋ねる</span></p></li>
+</ul>
+<p data-translated="true"><span class="original-text">A full list of the surveys published in 2020 and their results <a class="reference internal" href="../research-results/index.html"><span class="doc std std-doc">can be found here</span></a>.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">2020年に公開された調査の完全なリストとその結果は<a class="reference internal" href="../research-results/index.html"><span class="doc std std-doc">こちらにあります</span></a>。</span></p>
+<section id="designing-surveys">
+<h4 data-translated="true"><span class="original-text">Designing Surveys<a class="headerlink" href="#designing-surveys" title="Link to this heading">¶</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">調査の設計<a class="headerlink" href="#designing-surveys" title="この見出しへのリンク">¶</a></span></h4>
+<p data-translated="true"><span class="original-text">When designing surveys, it is important to first establish what you want to learn. It can be useful to write this down as research-results/index questions. Example pip research-results/index questions <a class="reference external" href="https://github.com/pypa/pip/issues/8518">can be found here</a>.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">調査を設計する際には、まず何を学びたいのかを明確にすることが重要です。これをresearch-results/index質問として書き留めると便利です。例としてのpip research-results/index質問は<a class="reference external" href="https://github.com/pypa/pip/issues/8518">こちらにあります</a>。</span></p>
+<p data-translated="true"><span class="original-text">If you find that your topic is large, or you have many research-results/index questions, consider publishing several separate surveys, as long surveys risk a low response / high dropoff rate.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">トピックが大きい場合や多くのresearch-results/index質問がある場合は、いくつかの別々の調査を公開することを検討してください。長い調査は低い回答率や高い離脱率のリスクがあります。</span></p>
+<p data-translated="true"><span class="original-text">Below is a brief guide to building a survey for pip:</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">以下はpipのための調査を構築するための簡単なガイドです：</span></p>
+<ol>
+  <li data-translated="true"><span class="original-text">
+    <strong>Introduce your survey</strong><br>
+    Explain the motivation for the survey, or (for surveys about pip's behaviour) set the scene with a scenario.
+  </span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><strong>調査を紹介する</strong><br>
+    調査の動機を説明するか（pipの動作に関する調査の場合）、シナリオを設定します。</span></li>
+  <li>
+    <strong>Design your questions</strong><br>
+    <ul>
+      <li>
+        Limit the number of questions you ask to avoid a low response rate. A good rule of thumb is: 3-4 questions about the specific topic, 2-3 questions about users level of experience / what they use Python or pip for.<br>
+        When asking about years of experience use the following groupings as options:
+        <ul>
+          <li data-translated="true"><span class="original-text">&lt; 1 Year</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">&lt; 1年</span></li>
+          <li data-translated="true"><span class="original-text">1-3 Years</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">1-3年</span></li>
+          <li data-translated="true"><span class="original-text">4-6 Years</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">4-6年</span></li>
+          <li data-translated="true"><span class="original-text">7-10 Years</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">7-10年</span></li>
+          <li data-translated="true"><span class="original-text">11-15 Years</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">11-15歳</span></li>
+          <li data-translated="true"><span class="original-text">16+ Years</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">16歳以上</span></li>
+        </ul>
+      </li>
+      <li data-translated="true"><span class="original-text">
+        Use <a href="https://en.wikipedia.org/wiki/Closed-ended_question">closed questions</a> with a fixed number of possible responses (e.g. yes/no, multiple choice, checkboxes, or <a href="https://www.nngroup.com/articles/rating-scales">likert scale</a>) for measuring behaviour, opinion or preferences
+      </span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">行動、意見、または好みを測定するために、固定された数の応答（例：はい/いいえ、選択肢、チェックボックス、または<a href="https://www.nngroup.com/articles/rating-scales">リッカートスケール</a>）を持つ<a href="https://en.wikipedia.org/wiki/Closed-ended_question">クローズドクエスチョン</a>を使用してください。</span></li>
+      <li data-translated="true"><span class="original-text">
+        Use <a href="https://en.wikipedia.org/wiki/Open-ended_question">open questions</a> to learn about reasoning. If you are using a lot of closed questions in your survey, it is useful to include some open questions to "fish" for less expected answers - e.g. asking a user "why?" they chose a particular option
+      </span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a href="https://en.wikipedia.org/wiki/Open-ended_question">オープンクエスチョン</a>を使用して、理由を学びます。調査で多くのクローズドクエスチョンを使用している場合、あまり予想外の回答を「探る」ためにいくつかのオープンクエスチョンを含めることが有用です。例えば、ユーザーに特定の選択肢を選んだ理由を「なぜ？」と尋ねることです。</span></li>
+    </ul>
+  </li>
+  <li data-translated="true"><span class="original-text">
+    <strong>Pilot your survey and modify it based on feedback</strong><br>
+    This could be as simple as sharing it with 1-2 people to see if it makes sense.
+  </span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><strong>調査をパイロット実施し、フィードバックに基づいて修正する</strong><br>
+    これは、1-2人と共有して意味があるかどうかを確認するというシンプルなものである可能性があります。</span></li>
+  <li>
+    <strong>Determine where to do outreach</strong><br>
+    Establish who you want to hear from and where you should post the survey. Are there community members or groups that can help you reach more people?<br>
+    <ul>
+      <li data-translated="true"><span class="original-text">Does the survey need to be translated into other languages to reach a broader set of the community?</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">調査をより広いコミュニティに届けるために、他の言語に翻訳する必要がありますか？</span></li>
+      <li data-translated="true"><span class="original-text">Are you able to compensate people for their time?</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">人々の時間に対して報酬を支払うことはできますか？</span></li>
+      <li data-translated="true"><span class="original-text">Do participants want to be acknowledged as contributors?</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">参加者は貢献者として認められたいですか？</span></li>
+    </ul>
+  </li>
+  <li data-translated="true"><span class="original-text">
+    <strong>Launch and promote your survey</strong><br>
+    See <a href="#survey-and-interview-outreach">survey and interview outreach</a> for recommendations on how to do outreach for pip based on the UX research-results/index conducted in 2020.
+  </span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><strong>調査を開始し、宣伝する</strong><br>
+    2020年に実施されたUXリサーチ結果/インデックスに基づいて、pipのためのアウトリーチを行う方法についての推奨事項は<a href="#survey-and-interview-outreach">調査とインタビューのアウトリーチ</a>を参照してください。</span></li>
+</ol>
+</section>
+<section id="survey-case-study">
+<h4 data-translated="true"><span class="original-text">Survey Case Study<a class="headerlink" href="#survey-case-study" title="Link to this heading">¶</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">調査ケーススタディ<a class="headerlink" href="#survey-case-study" title="Link to this heading">¶</a></span></h4>
+<p data-translated="true"><span class="original-text">The process described above was followed in 2020, when we wanted to establish whether pip <a class="reference external" href="https://github.com/pypa/pip/issues/8452">should install packages with conflicting dependencies</a>.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">上記のプロセスは2020年に実施され、pip <a class="reference external" href="https://github.com/pypa/pip/issues/8452">が依存関係が競合するパッケージをインストールすべきかどうか</a>を確認したいと考えたときに従われました。</span></p>
+<p data-translated="true"><span class="original-text">First, we introduced the purpose of the survey, with a scenario:</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">まず、シナリオを用いて調査の目的を紹介しました。</span></p>
+<p><img alt="survey introduction with scenario with packages that conflict" src="https://user-images.githubusercontent.com/3323703/124516502-b046be00-ddd9-11eb-830c-62b8a6fb6182.png"></p>
+<p data-translated="true"><span class="original-text">Next, we asked a closed question to establish what the user prefers:</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">次に、ユーザーの好みを確認するために閉じた質問をしました。</span></p>
+<p><img alt="survey question asking whether pip should allow users to install packages when there are conflicting dependencies" src="https://user-images.githubusercontent.com/3323703/124516576-e5eba700-ddd9-11eb-8baf-e07773e75742.png"></p>
+<p data-translated="true"><span class="original-text">Following this, we qualified the response with an open question:</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">その後、オープンな質問で回答を補足しました。</span></p>
+<p><img alt="survey question asking respondents why pip should allow users to install packages with conflicting dependencies" src="https://user-images.githubusercontent.com/3323703/124516646-129fbe80-ddda-11eb-9c8a-da127f19fccd.png"></p>
+<p data-translated="true"><span class="original-text">This was followed by further questions about workarounds, syntax and behaviour preferences.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">これに続いて、回避策、構文、動作の好みに関するさらなる質問を行いました。</span></p>
+<p data-translated="true"><span class="original-text">Finally, we asked survey participants about themselves, including how much Python experience they have, and what they use Python for. This was to find out if different types of Python users answered the questions differently.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">最後に、調査参加者自身について、Pythonの経験年数やPythonを何に使っているかを尋ねました。これは、異なるタイプのPythonユーザーが質問に対して異なる回答をするかどうかを調べるためでした。</span></p>
+<p data-translated="true"><span class="original-text">This survey was shared with the pip team and improved several times, before it was published and promoted using a variety of <a class="reference internal" href="#survey-and-interview-outreach">outreach channels</a>.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">この調査はpipチームと共有され、数回改善された後、さまざまな<a class="reference internal" href="#survey-and-interview-outreach">アウトリーチチャネル</a>を使用して公開および促進されました。</span></p>
+<p data-translated="true"><span class="original-text">In total, we received 415 responses, with <a class="reference internal" href="../research-results/override-conflicting-dependencies/index.html"><span class="doc std std-doc">clear results</span></a> that helped us to make strong recommendations on how to move forward with this feature.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">合計で415件の回答を受け取り、<a class="reference internal" href="../research-results/override-conflicting-dependencies/index.html"><span class="doc std std-doc">明確な結果</span></a>が得られ、この機能を進めるための強力な推奨を行うのに役立ちました。</span></p>
+</section>
+<section id="analysing-survey-results">
+<h4 data-translated="true"><span class="original-text">Analysing Survey Results<a class="headerlink" href="#analysing-survey-results" title="Link to this heading">¶</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">調査結果の分析<a class="headerlink" href="#analysing-survey-results" title="Link to this heading">¶</a></span></h4>
+<p data-translated="true"><span class="original-text">Surveys are particularly useful for being able to quickly understand trends from a larger population of responses. If your questions are designed well, then you should be able to easily aggregate the data and make statements such as: <code class="docutils literal notranslate"><span class="pre">X%</span> <span class="pre">of</span> <span class="pre">respondents</span> <span class="pre">said</span> <span class="pre">that</span> <span class="pre">Option</span> <span class="pre">B</span> <span class="pre">was</span> <span class="pre">the</span> <span class="pre">best</span> <span class="pre">option.</span></code></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">調査は、より大きな回答者の集団からトレンドを迅速に理解するために特に有用です。質問が適切に設計されていれば、データを簡単に集約し、次のような声明を出すことができるはずです: <code class="docutils literal notranslate"><span class="pre">X%</span> <span class="pre">の</span> <span class="pre">回答者</span> <span class="pre">が</span> <span class="pre">オプション</span> <span class="pre">B</span> <span class="pre">が</span> <span class="pre">最良の</span> <span class="pre">選択肢</span> <span class="pre">である</span> <span class="pre">と</span> <span class="pre">言った。</span></code></span></p>
+</section>
+<section id="contextualizing-the-responses">
+<h4 data-translated="true"><span class="original-text">Contextualizing the Responses<a class="headerlink" href="#contextualizing-the-responses" title="Link to this heading">¶</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">回答の文脈<a class="headerlink" href="#contextualizing-the-responses" title="Link to this heading">¶</a></span></h4>
+<p data-translated="true"><span class="original-text">It’s important to remember that the responses to your survey will be biased by the way that you did outreach for your survey, so unless you can be sure that the people who responded to your survey are representative of all of your users, then you need to be sure to contextualize the results to the participants. Within your survey responses it can be helpful to see if there is variation in the responses by different aspects of your users or your user community, e.g.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">調査への回答は、調査のためのアウトリーチの方法によって偏りが生じることを忘れないことが重要です。したがって、調査に回答した人々がすべてのユーザーを代表していると確信できない限り、結果を参加者に文脈化する必要があります。調査の回答の中で、ユーザーやユーザーコミュニティの異なる側面による回答のばらつきを確認することが役立つ場合があります。例えば、</span></p>
+<ul class="simple">
+<li><p data-translated="true"><span class="original-text">By experience level — Are responses consistent across experience level or do they vary? E.g. Do newer or more junior experience users have different responses, needs or challenges?</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">経験レベルによる — 経験レベルに応じて回答は一貫していますか、それともばらつきがありますか？例えば、新しいユーザーやジュニアの経験を持つユーザーは異なる回答、ニーズ、または課題を持っていますか？</span></p></li>
+<li><p data-translated="true"><span class="original-text">By background/context — Are responses consistent across background or context? E.g. Do users in a corporate context have similar responses to hobbyist/independent users? Do data analysts have similar responses to software engineers?</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">バックグラウンド/コンテキストによる — バックグラウンドやコンテキストに応じて回答は一貫していますか？例えば、企業のコンテキストにいるユーザーはホビイスト/独立したユーザーと同様の回答を持っていますか？データアナリストはソフトウェアエンジニアと同様の回答を持っていますか？</span></p></li>
+</ul>
+</section>
+<section id="how-many-responses-is-enough">
+<h4 data-translated="true"><span class="original-text">How many responses is enough?<a class="headerlink" href="#how-many-responses-is-enough" title="Link to this heading">¶</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">十分な回答数はどのくらいですか？<a class="headerlink" href="#how-many-responses-is-enough" title="Link to this heading">¶</a></span></h4>
+<p data-translated="true"><span class="original-text">It depends! This is a hard question to answer in research like this — Traditional statistics would suggest that “enough” depends on the total population you need the survey to represent. In UX research, the answer tends to be more around when you see variation in responses level out, and so it’s more about signals and trends in the data.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">それは状況によります！これはこのような研究において答えるのが難しい質問です — 従来の統計学では、「十分な数」は調査が代表する必要がある総人口に依存すると示唆しています。UXリサーチでは、回答のばらつきが平準化される時点に関することが多く、データの信号やトレンドに関するものです。</span></p>
+<p data-translated="true"><span class="original-text">If you are finding that there aren’t patterns in the data, it might mean that your questions weren’t clear or provided too many options, or it might mean that you need to reach out to more people.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">データにパターンが見られない場合は、質問が明確でなかったり、選択肢が多すぎたりした可能性があります。または、もっと多くの人にアプローチする必要があるかもしれません。</span></p>
+<p data-translated="true"><span class="original-text">See also:</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">参照してください：</span></p>
+<ul class="simple">
+<li><p data-translated="true"><span class="original-text"><a class="reference external" href="https://www.nngroup.com/articles/qualitative-surveys/">28 Tips for Creating Great Qualitative Surveys from Nielson Norman Group</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference external" href="https://www.nngroup.com/articles/qualitative-surveys/">Nielson Norman Groupからの優れた定性的調査を作成するための28のヒント</a></span></p></li>
+<li><p data-translated="true"><span class="original-text"><a class="reference external" href="https://www.nngroup.com/videos/open-vs-closed-questions/">Open vs. Closed Questions in User Research from Nielsen Norman Group</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference external" href="https://www.nngroup.com/videos/open-vs-closed-questions/">Nielsen Norman Groupからのユーザーリサーチにおけるオープン質問とクローズド質問</a></span></p></li>
+<li><p data-translated="true"><span class="original-text"><a class="reference external" href="https://www.hotjar.com/blog/survey-questions/">Survey questions 101: over 70 survey question examples + types of surveys and FAQs - from HotJar</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference external" href="https://www.hotjar.com/blog/survey-questions/">調査質問101：70以上の調査質問の例 + 調査の種類とFAQ - HotJarから</a></span></p></li>
+</ul>
+</section>
+</section>
+<section id="interviews">
+<h3 data-translated="true"><span class="original-text">Interviews<a class="headerlink" href="#interviews" title="Link to this heading">¶</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">インタビュー<a class="headerlink" href="#interviews" title="この見出しへのリンク">¶</a></span></h3>
+<p data-translated="true"><span class="original-text">Interviews are a great way to have more in-depth conversations with users to better understand or explore a topic. Unlike surveys, they are not a great way to understand overall patterns, as it is hard to engage with a large number of people due to the time involved. It can be particularly useful to plan around conferences and events as a way to connect with many users in a more informal setting.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">インタビューは、ユーザーとのより深い会話を持ち、トピックをよりよく理解したり探求したりするための素晴らしい方法です。調査とは異なり、全体的なパターンを理解するための良い方法ではありません。なぜなら、多くの人々と関わるのが難しいからです。特に、カンファレンスやイベントを計画する際に、多くのユーザーとより非公式な設定でつながる方法として役立ちます。</span></p>
+<section id="designing-interviews">
+<h4 data-translated="true"><span class="original-text">Designing Interviews<a class="headerlink" href="#designing-interviews" title="Link to this heading">¶</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">インタビューの設計<a class="headerlink" href="#designing-interviews" title="この見出しへのリンク">¶</a></span></h4>
+<p data-translated="true"><span class="original-text">As with surveys, it’s important to establish what you want to learn before you begin.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">調査と同様に、始める前に何を学びたいのかを明確にすることが重要です。</span></p>
+<p data-translated="true"><span class="original-text">Often, interviews are conducted with a script; this helps the interview run smoothly by providing some structure. However, it is also ok to go “off script” if the conversation is moving in an interesting or insightful direction.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">多くの場合、インタビューはスクリプトに従って行われます。これは、ある程度の構造を提供することでインタビューをスムーズに進行させるのに役立ちます。しかし、会話が興味深いまたは洞察に満ちた方向に進んでいる場合は、「スクリプトから外れる」ことも問題ありません。</span></p>
+<p data-translated="true"><span class="original-text">Below is a brief guide to running an interview for pip:</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">以下は、pipのインタビューを実施するための簡単なガイドです：</span></p>
+<ol>
+  <li>
+    <strong>Write your script</strong><br>
+    This should include an introduction that sets the scene for the participant, explaining what the interview is about, how you (or observers) will take notes, how long it will take, how their feedback will be used (and shared) and any other pointers you want to share.<br>
+    Next, design your questions. Limit the number of questions, so that you have enough time to cover key points and the interview does not run for too long. Like in surveys, a good rule of thumb is 2-3 questions about users' level of experience, and what they use Python/pip for, plus 3-4 questions about the specific topic.<br>
+    There are <a href="https://simplysecure.org/resources/qualitative_interviewing.pdf">four different types of interview questions</a>:
+    <ol>
+      <li>
+        <em>Descriptive</em> — This type of question gives you concrete, specific stories and details. It also helps your interviewee "arrive" at the interview, resurfacing their relevant experiences and memories. E.g.<br>
+        <ul>
+          <li data-translated="true"><span class="original-text">Tell me about a time…</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">ある時について教えてください…</span></li>
+          <li data-translated="true"><span class="original-text">Tell me about the first time…</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">最初の時について教えてください…</span></li>
+          <li data-translated="true"><span class="original-text">Tell me about the last time…</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">最後の時について教えてください…</span></li>
+          <li data-translated="true"><span class="original-text">Tell me about the worst/best time…</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">最悪/最高の時について教えてください…</span></li>
+          <li data-translated="true"><span class="original-text">Walk me through how you…</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">私にどうやって…を説明してください。</span></li>
+        </ul>
+      </li>
+      <li>
+        <em>Reflective</em> — These questions allow the interviewee to revisit and think more deeply about their experiences. Helping the interviewee reflect is at the heart of your interview. Don't rush – give them lots of space to put their thoughts together.<br>
+        <ul>
+          <li data-translated="true"><span class="original-text">What do you think about…</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">…についてどう思いますか？</span></li>
+          <li data-translated="true"><span class="original-text">How do you feel about…</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">…についてどう感じますか？</span></li>
+          <li data-translated="true"><span class="original-text">Why do you do…</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">なぜ…をしますか？</span></li>
+          <li data-translated="true"><span class="original-text">Why do you think…</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">なぜ…だと思いますか？</span></li>
+          <li data-translated="true"><span class="original-text">What effects did it have when…</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">…したとき、どんな影響がありましたか？</span></li>
+          <li data-translated="true"><span class="original-text">How has ... changed over time?</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">…は時間とともにどのように変わりましたか？</span></li>
+        </ul>
+      </li>
+      <li>
+        <em>Clarifying</em> — This type of question gives interviewees the opportunity to expand on key points. Skillful clarifying questions also let you subtly direct the interviewee's storytelling towards the areas you find most intriguing and relevant.<br>
+        <ul>
+          <li data-translated="true"><span class="original-text">What do you mean when you say…</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">…と言ったとき、何を意味しますか？</span></li>
+          <li data-translated="true"><span class="original-text">So, in other words…</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">つまり、他の言葉で言うと…</span></li>
+          <li data-translated="true"><span class="original-text">It sounds like you're saying [...]. Is that right?</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">あなたが言っているのは[...]のようですね。それは正しいですか？</span></li>
+          <li data-translated="true"><span class="original-text">Can you tell me more about that?</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">それについてもっと教えてもらえますか？</span></li>
+        </ul>
+      </li>
+      <li>
+        <em>Exploratory</em> — These questions are an invitation to the interview-ee to think creatively about their situation, and are best left for the end of the interview. Careful, though – suggestions from a single person are rarely the answer to your design problem, and you need to be clear to them that you're just collecting ideas at this point.<br>
+        <ul>
+          <li data-translated="true"><span class="original-text">How would you change…</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">どのように変更しますか…</span></li>
+          <li data-translated="true"><span class="original-text">What would happen if…</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">もし…が起こったらどうなりますか？</span></li>
+          <li data-translated="true"><span class="original-text">If you had a magic wand...</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">もし魔法の杖があったら…</span></li>
+        </ul>
+      </li>
+    </ol>
+  </li>
+  <li data-translated="true"><span class="original-text">
+    <strong>Pilot interview with 1-2 people &amp; modify based on their feedback</strong>
+  </span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><strong>1-2人とのパイロットインタビューを行い、彼らのフィードバックに基づいて修正する</strong></span></li>
+  <li>
+    <strong>Determine how to do outreach for interviews</strong><br>
+    <ul>
+      <li data-translated="true"><span class="original-text">Who do you want to be sure to hear from? Where do you need to post to contact people for interviews? Are there community members or groups that can help you reach specific people?</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">誰から必ず聞きたいですか？インタビューのために人々に連絡するにはどこに投稿する必要がありますか？特定の人々にリーチするのを手伝ってくれるコミュニティメンバーやグループはいますか？</span></li>
+      <li data-translated="true"><span class="original-text">Do the interviews need to be translated into other languages to reach a broader set of the community or a specific community?</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">インタビューは、より広範なコミュニティや特定のコミュニティに届くように他の言語に翻訳する必要がありますか？</span></li>
+      <li data-translated="true"><span class="original-text">How will people sign up for your interview?</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">人々はどのようにあなたのインタビューにサインアップしますか？</span></li>
+      <li data-translated="true"><span class="original-text">Are you able to compensate people for their time?</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">人々の時間に対して報酬を支払うことはできますか？</span></li>
+      <li data-translated="true"><span class="original-text">Do participants want to be acknowledged as contributors?</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">参加者は貢献者として認められたいですか？</span></li>
+    </ul>
+  </li>
+  <li data-translated="true"><span class="original-text">
+    <strong>Start outreach!</strong><br>
+    See <a href="#survey-and-interview-outreach">survey and interview outreach</a> for recommendations on how to do outreach for pip based on the UX research conducted in 2020.
+  </span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><strong>アウトリーチを開始しましょう！</strong><br>
+    <a href="#survey-and-interview-outreach">調査とインタビューのアウトリーチ</a>についての推奨事項を参照してください。これは2020年に実施されたUXリサーチに基づいています。</span></li>
+</ol>
+<p data-translated="true"><span class="original-text">Here is an example user interview script used for speaking to users about pip’s documentation:</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">こちらは、pipのドキュメントについてユーザーと話すために使用されるユーザーインタビューのスクリプトの例です：</span></p>
+<blockquote>
+<div><p data-translated="true"><span class="original-text"><strong>Introduction</strong></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><strong>イントロダクション</strong></span></p>
+<ul class="simple">
+<li><p data-translated="true"><span class="original-text">Firstly thank you for giving me your time and for your continued involvement.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">まず、あなたの時間をいただき、継続的な関与に感謝します。</span></p></li>
+<li><p data-translated="true"><span class="original-text">The purpose of this interview is to better understand how pip’s documentation is perceived and used by Python community members</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">このインタビューの目的は、pipのドキュメントがPythonコミュニティのメンバーによってどのように認識され、使用されているかをよりよく理解することです。</span></p></li>
+<li><p data-translated="true"><span class="original-text">The interview will take approximately 30 minutes. If you don’t understand any of the questions please ask me to repeat or rephrase. If you don’t have a good answer, feel free to tell me to skip.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">インタビューは約30分かかります。質問の内容が理解できない場合は、繰り返すか言い換えるように頼んでください。良い答えがない場合は、スキップしても構いません。</span></p></li>
+<li><p data-translated="true"><span class="original-text">I will be taking notes. These will be shared on GitHub or the pip docs, but we will remove any identifying data to &gt; protect your anonymity</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">私はメモを取ります。これらはGitHubまたはpipのドキュメントで共有されますが、あなたの匿名性を保護するために、特定できるデータは削除します。</span></p></li>
+<li><p data-translated="true"><span class="original-text">Please be honest - your feedback can help us make pip better. I won’t be offended by anything you have to say :)</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">正直にお話しください - あなたのフィードバックはpipをより良くするのに役立ちます。あなたが言うことに対して私は気を悪くしません :)</span></p></li>
+<li><p data-translated="true"><span class="original-text">(optional) Do you mind if I record this session?</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">(任意) このセッションを録音してもよろしいですか？</span></p></li>
+</ul>
+<p data-translated="true"><span class="original-text"><strong>Opening questions</strong></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><strong>オープニング質問</strong></span></p>
+<ul class="simple">
+<li><p data-translated="true"><span class="original-text">Can you tell me a bit about how you use Python?</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">Pythonの使い方について少し教えてもらえますか？</span></p></li>
+<li><p data-translated="true"><span class="original-text">How long have you been using pip?</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">pipを使い始めてどのくらいになりますか？</span></p></li>
+</ul>
+<p data-translated="true"><span class="original-text"><strong>Solving problems</strong></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><strong>問題解決</strong></span></p>
+<ul class="simple">
+<li><p data-translated="true"><span class="original-text">Can you tell me about a time you had a problem when using pip?</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">pipを使用しているときに問題が発生したことについて教えてもらえますか？</span></p>
+<ul>
+<li><p data-translated="true"><span class="original-text">What happened?</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">何が起こりましたか？</span></p></li>
+<li><p data-translated="true"><span class="original-text">What did you do?</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">あなたは何をしましたか？</span></p></li>
+<li><p data-translated="true"><span class="original-text">Where did you go?</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">どこに行きましたか？</span></p></li>
+<li><p data-translated="true"><span class="original-text">How did you resolve your problem?</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">どのように問題を解決しましたか？</span></p></li>
+</ul>
+</li>
+<li><p data-translated="true"><span class="original-text">Please go to<a class="reference external" href="../../index.html"> https://pip.pypa.io/en/stable/</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">次のリンクにアクセスしてください：<a class="reference external" href="../../index.html"> https://pip.pypa.io/en/stable/</a></span></p>
+<ul>
+<li><p data-translated="true"><span class="original-text">Have you ever used this documentation?</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">このドキュメントを使用したことがありますか？</span></p></li>
+<li><p data-translated="true"><span class="original-text">On a scale of 1-10 how useful was it?</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">1から10のスケールで、どれくらい役に立ちましたか？</span></p></li>
+<li><p data-translated="true"><span class="original-text">Why?</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">なぜですか？</span></p></li>
+</ul>
+</li>
+<li><p data-translated="true"><span class="original-text">Are there any projects that you use that you’d like us to look at when thinking about improving pip’s docs?</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">pipのドキュメントを改善する際に、私たちに見てほしいプロジェクトはありますか？</span></p>
+<ul>
+<li><p data-translated="true"><span class="original-text">What makes that documentation good/useful?</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">そのドキュメントが良い/役に立つ理由は何ですか？</span></p></li>
+</ul>
+</li>
+</ul>
+<p data-translated="true"><span class="original-text"><strong>Conclusion</strong></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><strong>結論</strong></span></p>
+<ul class="simple">
+<li><p data-translated="true"><span class="original-text">What one thing could the pip team do to help users troubleshoot pip problems?</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">pipチームがユーザーがpipの問題をトラブルシューティングするのを助けるためにできることは何ですか？</span></p></li>
+<li><p data-translated="true"><span class="original-text">Do you have any questions?</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">質問はありますか？</span></p></li>
+</ul>
+</div></blockquote>
+</section>
+<section id="how-many-interviews-is-enough">
+<h4 data-translated="true"><span class="original-text">How many interviews is enough?<a class="headerlink" href="#how-many-interviews-is-enough" title="Link to this heading">¶</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">インタビューはどのくらいの数が十分ですか？<a class="headerlink" href="#how-many-interviews-is-enough" title="この見出しへのリンク">¶</a></span></h4>
+<p data-translated="true"><span class="original-text">This depends on the complexity of the issue you are discussing, and whether or not you feel that you have gained enough insight from the interviews you have conducted. It also depends on whether you feel you have heard from a wide enough range of people. For example, you may wish to stop interviewing only after you have heard from both expert <em>and</em> novice pip users.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">これは、あなたが議論している問題の複雑さや、実施したインタビューから十分な洞察を得たと感じるかどうかに依存します。また、幅広い人々から意見を聞いたと感じるかどうかにも依存します。例えば、専門家の<em>と</em>初心者のpipユーザーの両方から意見を聞いた後でなければ、インタビューを終了したくないかもしれません。</span></p>
+<p data-translated="true"><span class="original-text">Often, conducting just a few interviews will uncover so many problems that there is enough material to make recommendations to the team.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">しばしば、数回のインタビューを行うだけで、多くの問題が明らかになり、チームに推奨を行うための十分な材料が得られます。</span></p>
+</section>
+<section id="analyzing-interview-data">
+<h4 data-translated="true"><span class="original-text">Analyzing Interview Data<a class="headerlink" href="#analyzing-interview-data" title="Link to this heading">¶</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">インタビューデータの分析<a class="headerlink" href="#analyzing-interview-data" title="Link to this heading">¶</a></span></h4>
+<p data-translated="true"><span class="original-text">Formal interview analysis typically uses a process called “coding” where multiple researchers review interview transcripts and label different statements or comments based on a code system or typology that has been developed to align with the research. This is a great practice and a great way to make sure that the researchers’ bias is addressed as part of the process, but most teams do not have the staffing or resources to do this practice.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">正式なインタビュー分析は通常、「コーディング」と呼ばれるプロセスを使用し、複数の研究者がインタビューのトランスクリプトをレビューし、研究に合わせて開発されたコードシステムや類型に基づいて異なる発言やコメントにラベルを付けます。これは素晴らしい実践であり、研究者のバイアスがプロセスの一部として対処されることを確実にするための素晴らしい方法ですが、ほとんどのチームはこの実践を行うための人員やリソースを持っていません。</span></p>
+<p data-translated="true"><span class="original-text">Instead many smaller teams use lightweight processes of capturing interview statements into <strong>themes</strong>, e.g. specific topics or issue areas around needs or challenges. Interviews are also a great source for <strong>quotes</strong>, which can be helpful for providing an example of why something is important or when/how something comes up for users.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">代わりに、多くの小規模なチームは、インタビューの発言を<strong>テーマ</strong>にキャプチャする軽量プロセスを使用します。例えば、ニーズや課題に関する特定のトピックや問題領域です。インタビューはまた、何かが重要である理由や、ユーザーにとっていつ/どのように何かが発生するかの例を提供するのに役立つ<strong>引用</strong>の素晴らしいソースです。</span></p>
+<p data-translated="true"><span class="original-text">Interview analysis is frequently done using sticky notes, where you can write a quote, issue or finding on a sticky note and then move the sticky notes around into clusters that can be labeled or categorized into the themes. Remotely this can be facilitated by any number of tools, e.g. digital sticky board tools like <a class="reference external" href="https://miro.com/">Miro</a> or <a class="reference external" href="https://www.mural.co/">Mural</a>, or even kanban board tools like <a class="reference external" href="https://trello.com/">Trello</a>, <a class="reference external" href="https://wekan.github.io/">Wekan</a> or <a class="reference external" href="https://cryptpad.fr/">Cryptpad</a>, or this can be done just with text documents or spreadsheets, using lists and categories. It can be helpful to use a <a class="reference external" href="https://simplysecure.org/resources/interview_synthesis.pdf">worksheet for debriefing</a> at the end of each interview to capture insights and themes quickly before you forget topics from the specific interview.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">インタビュー分析は、しばしば付箋を使用して行われます。付箋に引用、問題、または発見を書き込み、その後、付箋をテーマにラベル付けまたは分類できるクラスターに移動します。リモートでは、<a class="reference external" href="https://miro.com/">Miro</a>や<a class="reference external" href="https://www.mural.co/">Mural</a>のようなデジタル付箋ボードツール、または<a class="reference external" href="https://trello.com/">Trello</a>、<a class="reference external" href="https://wekan.github.io/">Wekan</a>、<a class="reference external" href="https://cryptpad.fr/">Cryptpad</a>のようなカンバンボードツールを使用して行うことができます。また、テキストドキュメントやスプレッドシートを使用してリストやカテゴリを作成することでも行えます。特定のインタビューからのトピックを忘れないうちに洞察やテーマを迅速にキャプチャするために、各インタビューの最後に<a class="reference external" href="https://simplysecure.org/resources/interview_synthesis.pdf">デブリーフィング用のワークシート</a>を使用することが役立ちます。</span></p>
+<p data-translated="true"><span class="original-text">See also:</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">参照してください：</span></p>
+<ul class="simple">
+<li><p data-translated="true"><span class="original-text"><a class="reference external" href="https://www.nngroup.com/articles/user-interviews/">User Interviews: How, When, and Why to Conduct Them from Nielson Norman Group</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference external" href="https://www.nngroup.com/articles/user-interviews/">ユーザーインタビュー: どのように、いつ、なぜ実施するか - Nielson Norman Group</a></span></p></li>
+<li><p data-translated="true"><span class="original-text"><a class="reference external" href="https://www.nngroup.com/articles/interviewing-users/">Interviewing Users from Nielson Norman Group</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference external" href="https://www.nngroup.com/articles/interviewing-users/">ユーザーインタビュー - Nielson Norman Group</a></span></p></li>
+</ul>
+</section>
+</section>
+<section id="survey-and-interview-outreach">
+<h3 data-translated="true"><span class="original-text">Survey and Interview Outreach<a class="headerlink" href="#survey-and-interview-outreach" title="Link to this heading">¶</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">調査およびインタビューのアウトリーチ<a class="headerlink" href="#survey-and-interview-outreach" title="Link to this heading">¶</a></span></h3>
+<p data-translated="true"><span class="original-text">The following is a list of outreach platforms that the pip team used when conducting research in 2020. Some were more successful than others:</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">以下は、pipチームが2020年に研究を行う際に使用したアウトリーチプラットフォームのリストです。いくつかは他よりも成功しました:</span></p>
+<section id="recommended-ux-research-panel">
+<h4 data-translated="true"><span class="original-text">Recommended: UX Research Panel<a class="headerlink" href="#recommended-ux-research-panel" title="Link to this heading">¶</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">推奨: UXリサーチパネル<a class="headerlink" href="#recommended-ux-research-panel" title="Link to this heading">¶</a></span></h4>
+<p data-translated="true"><span class="original-text">As part of the <a class="reference internal" href="../research-results/index.html"><span class="doc std std-doc">2020 UX Work</span></a>, we published a form that asked people to join a research panel and be regularly contacted about surveys and interview opportunities. This is now a <a class="reference external" href="https://mail.python.org/mailman3/lists/pip-ux-studies.python.org/">mailing list that users can sign up for</a>, and will be used in an ongoing way in addition to broad public outreach.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../research-results/index.html"><span class="doc std std-doc">2020 UX作業</span></a>の一環として、私たちは人々にリサーチパネルに参加し、調査やインタビューの機会について定期的に連絡を受けるよう求めるフォームを公開しました。これは現在、<a class="reference external" href="https://mail.python.org/mailman3/lists/pip-ux-studies.python.org/">ユーザーが登録できるメーリングリスト</a>となっており、広範な公的アウトリーチに加えて継続的に使用されます。</span></p>
+</section>
+<section id="recommended-twitter">
+<h4 data-translated="true"><span class="original-text">Recommended: Twitter<a class="headerlink" href="#recommended-twitter" title="Link to this heading">¶</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">推奨: Twitter<a class="headerlink" href="#recommended-twitter" title="この見出しへのリンク">¶</a></span></h4>
+<p data-translated="true"><span class="original-text">We found Twitter to be a very effective platform for engaging with the Python community and drive participation in UX research. We recommend:</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">私たちは、TwitterがPythonコミュニティとのエンゲージメントを高め、UXリサーチへの参加を促進する非常に効果的なプラットフォームであると考えています。私たちの推奨は:</span></p>
+<ol class="arabic simple">
+<li><p data-translated="true"><span class="original-text">Asking <a class="reference external" href="https://twitter.com/ThePSF">ThePSF</a>, <a class="reference external" href="https://twitter.com/ThePyPA">PyPA</a> and <a class="reference external" href="https://twitter.com/pypi">PyPI</a> to retweet calls for survey and interview participation</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference external" href="https://twitter.com/ThePSF">ThePSF</a>、<a class="reference external" href="https://twitter.com/ThePyPA">PyPA</a>、および<a class="reference external" href="https://twitter.com/pypi">PyPI</a>に対して、調査やインタビュー参加のリツイートを依頼すること。</span></p></li>
+<li><p data-translated="true"><span class="original-text">Asking specific individuals (who have reach within specific communities, or general followings within the Python community) to retweet.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">特定の個人（特定のコミュニティ内で影響力を持つ、またはPythonコミュニティ内で一般的なフォロワーを持つ）にリツイートを依頼すること。</span></p></li>
+<li><p data-translated="true"><span class="original-text">Explicitly asking for retweets within tweets</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">ツイート内でリツイートを明示的に求めること。</span></p></li>
+<li><p data-translated="true"><span class="original-text">Responding to users within Twitter</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">Twitter内でユーザーに応答すること。</span></p></li>
+</ol>
+</section>
+<section id="recommended-specific-interest-groups">
+<h4 data-translated="true"><span class="original-text">Recommended: Specific Interest Groups<a class="headerlink" href="#recommended-specific-interest-groups" title="Link to this heading">¶</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">推奨: 特定の興味グループ<a class="headerlink" href="#recommended-specific-interest-groups" title="この見出しへのリンク">¶</a></span></h4>
+<p data-translated="true"><span class="original-text">We engaged with the <a class="reference external" href="https://pyladies.com/">PyLadies</a> community via their <a class="reference external" href="https://slackin.pyladies.com/">Slack channel</a> to drive more participation from women using pip, as we found this demographic more difficult to reach via other channels</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference external" href="https://pyladies.com/">PyLadies</a>コミュニティとその<a class="reference external" href="https://slackin.pyladies.com/">Slackチャンネル</a>を通じて関わりを持ち、pipを使用する女性からの参加を促進しました。このデモグラフィックは他のチャネルを通じて到達するのが難しいと感じました。</span></p>
+</section>
+<section id="recommended-conference-communities">
+<h4 data-translated="true"><span class="original-text">Recommended: Conference Communities<a class="headerlink" href="#recommended-conference-communities" title="Link to this heading">¶</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">推奨: カンファレンスコミュニティ<a class="headerlink" href="#recommended-conference-communities" title="この見出しへのリンク">¶</a></span></h4>
+<p data-translated="true"><span class="original-text">Due to the 2020 Global Pandemic we were unable to engage with users via PyCon (or other regional conferences) as we would have liked. However, we would still recommend this channel as a fast and insightful way to engage with large groups of interested people.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">2020年の世界的パンデミックのため、私たちはPyCon（または他の地域のカンファレンス）を通じてユーザーと関わることができませんでしたが、それでもこのチャネルは興味のある大規模なグループと関わるための迅速で洞察に満ちた方法として推奨します。</span></p>
+</section>
+<section id="worth-exploring-adding-a-prompt-path-into-pip-s-help-command">
+<h4 data-translated="true"><span class="original-text">Worth Exploring: Adding a prompt/path into pip’s ‘help’ command<a class="headerlink" href="#worth-exploring-adding-a-prompt-path-into-pip-s-help-command" title="Link to this heading">¶</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">探求する価値あり: pipの‘help’コマンドにプロンプト/パスを追加する<a class="headerlink" href="#worth-exploring-adding-a-prompt-path-into-pip-s-help-command" title="Link to this heading">¶</a></span></h4>
+<p data-translated="true"><span class="original-text">We didn’t have a chance to explore this opportunity, but the idea came up during workshops in December 2020 with Pypa Maintainers, and could be a great way to engage users and help point them towards opportunities to contribute.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">この機会を探求するチャンスはありませんでしたが、2020年12月にPypaのメンテナと行ったワークショップでこのアイデアが出てきました。これはユーザーを引き込む素晴らしい方法であり、貢献の機会を指し示す手助けになるかもしれません。</span></p>
+</section>
+<section id="not-recommended-forums-discourse-etc">
+<h4 data-translated="true"><span class="original-text">Not recommended: Forums (Discourse, etc)<a class="headerlink" href="#not-recommended-forums-discourse-etc" title="Link to this heading">¶</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">推奨されない: フォーラム (Discourseなど)<a class="headerlink" href="#not-recommended-forums-discourse-etc" title="Link to this heading">¶</a></span></h4>
+<p data-translated="true"><span class="original-text">We used <a class="reference external" href="https://discuss.python.org/">discuss.python.org</a> several times, posting to the <a class="reference external" href="https://discuss.python.org/c/packaging/14">packaging forum</a> to ask packaging maintainers about their views on pip’s functionality. Unfortunately, this was not as fruitful as we hoped, with very few responses. We found that engaging with packaging maintainers via Twitter was more effective.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">私たちは何度か<a class="reference external" href="https://discuss.python.org/">discuss.python.org</a>を利用し、<a class="reference external" href="https://discuss.python.org/c/packaging/14">パッケージングフォーラム</a>に投稿して、pipの機能に関するパッケージメンテナの意見を尋ねました。残念ながら、これは期待したほど実を結ばず、非常に少ない反応しか得られませんでした。Twitterを通じてパッケージメンテナと関わる方が効果的であることがわかりました。</span></p>
+<p data-translated="true"><span class="original-text">Posting surveys on Reddit was also not as useful as we had expected. If the user posting the survey or call for research participation does not have significant credit on Reddit, then the posting process itself can be challenging. Overall we did not see as much engagement in surveys or interviews come from Reddit relative to other outreach means.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">Redditでの調査の投稿も、私たちが期待していたほど有用ではありませんでした。調査や研究参加の呼びかけを投稿するユーザーがRedditでの信頼性が高くない場合、投稿プロセス自体が難しいことがあります。全体として、Redditからの調査やインタビューへの関与は、他のアウトリーチ手段に比べてあまり見られませんでした。</span></p>
+</section>
+</section>
+</section>
+<section id="user-interface-design">
+<h2 data-translated="true"><span class="original-text">User Interface Design<a class="headerlink" href="#user-interface-design" title="Link to this heading">¶</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">ユーザーインターフェースデザイン<a class="headerlink" href="#user-interface-design" title="Link to this heading">¶</a></span></h2>
+<p data-translated="true"><span class="original-text">Many people associate the term “user interface” with websites or applications, however it is important to remember that a CLI is a user interface too, and deserves the same design consideration as graphical user interfaces.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">多くの人は「ユーザーインターフェース」という用語をウェブサイトやアプリケーションと関連付けますが、CLIもユーザーインターフェースであり、グラフィカルユーザーインターフェースと同じデザインの考慮が必要であることを忘れないことが重要です。</span></p>
+<p data-translated="true"><span class="original-text">Designing for pip includes:</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">pipのデザインには以下が含まれます:</span></p>
+<ul class="simple">
+<li><p data-translated="true"><span class="original-text">Designing pip’s <em>input</em> - establishing the best way to group functionality under commands, and how to name those commands so that they make sense to the user</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">pipの<em>入力</em>の設計 - 機能をコマンドの下にグループ化する最良の方法を確立し、ユーザーにとって意味のあるコマンド名を付けること</span></p></li>
+<li><p data-translated="true"><span class="original-text">Writing pip’s <em>output</em> - establishing how pip responds to commands and what information it provides the user. This includes writing success and error messages.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">pipの<em>出力</em>の作成 - pipがコマンドにどのように応答し、ユーザーにどの情報を提供するかを確立すること。これには成功メッセージやエラーメッセージの作成が含まれます。</span></p></li>
+<li><p data-translated="true"><span class="original-text">Providing supplemental materials - e.g. documentation that helps users understand pip’s operation</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">補足資料の提供 - 例えば、ユーザーがpipの動作を理解するのに役立つドキュメント</span></p></li>
+</ul>
+<section id="error-message-format">
+<h3 data-translated="true"><span class="original-text">Error Message Format<a class="headerlink" href="#error-message-format" title="Link to this heading">¶</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">エラーメッセージフォーマット<a class="headerlink" href="#error-message-format" title="この見出しへのリンク">¶</a></span></h3>
+<p data-translated="true"><span class="original-text">A good error message should mention:</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">良いエラーメッセージは以下を含むべきです：</span></p>
+<ul class="simple">
+<li><p data-translated="true"><span class="original-text">what the user has tried to do</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">ユーザーが試みたこと</span></p></li>
+<li><p data-translated="true"><span class="original-text">possible next steps to try and solve the error</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">エラーを解決するために試すべき次のステップ</span></p>
+<ul>
+<li><p data-translated="true"><span class="original-text">possible steps need to go from “easiest” to “most complicated”</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">「最も簡単」から「最も複雑」へのステップ</span></p></li>
+</ul>
+</li>
+<li><p data-translated="true"><span class="original-text">why the error has happened - include a way to see more information
+about the situation</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">エラーが発生した理由 - 状況に関する詳細情報を確認する方法を含む</span></p></li>
+</ul>
+<p data-translated="true"><span class="original-text">A <a class="reference internal" href="../resolution-impossible-example/index.html"><span class="doc std std-doc">sample <code class="docutils literal notranslate"><span class="pre">ResolutionImpossible</span></code> error that follows this guidance
+is available</span></a>.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">このガイダンスに従った<a class="reference internal" href="../resolution-impossible-example/index.html"><span class="doc std std-doc">サンプル <code class="docutils literal notranslate"><span class="pre">ResolutionImpossible</span></code> エラーが利用可能です</span></a>。</span></p>
+<p data-translated="true"><span class="original-text"><strong>Further reading</strong></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><strong>さらなる読み物</strong></span></p>
+<ul class="simple">
+<li><p data-translated="true"><span class="original-text"><a class="reference external" href="https://uxplanet.org/how-to-write-good-error-messages-858e4551cd4">https://uxplanet.org/how-to-write-good-error-messages-858e4551cd4</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference external" href="https://uxplanet.org/how-to-write-good-error-messages-858e4551cd4">https://uxplanet.org/how-to-write-good-error-messages-858e4551cd4</a></span></p></li>
+<li><p data-translated="true"><span class="original-text"><a class="reference external" href="https://www.nngroup.com/articles/error-message-guidelines/">https://www.nngroup.com/articles/error-message-guidelines/</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference external" href="https://www.nngroup.com/articles/error-message-guidelines/">https://www.nngroup.com/articles/error-message-guidelines/</a></span></p></li>
+</ul>
+</section>
+<section id="design-principles-usability-heuristics">
+<h3 data-translated="true"><span class="original-text">Design Principles / Usability Heuristics<a class="headerlink" href="#design-principles-usability-heuristics" title="Link to this heading">¶</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">デザイン原則 / ユーザビリティヒューリスティックス<a class="headerlink" href="#design-principles-usability-heuristics" title="Link to this heading">¶</a></span></h3>
+<p data-translated="true"><span class="original-text">There are many interaction design principles that help designers design great experiences. Nielsen Norman’s <a class="reference external" href="https://www.nngroup.com/articles/ten-usability-heuristics">10 Usability Heuristics for User Interface Design</a> is a great place to start. Here are some of the ways these principles apply to pip:</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">優れた体験をデザインするための多くのインタラクションデザイン原則があります。Nielsen Normanの<a class="reference external" href="https://www.nngroup.com/articles/ten-usability-heuristics">ユーザーインターフェースデザインのための10のユーザビリティヒューリスティックス</a>は、始めるのに最適な場所です。これらの原則がpipにどのように適用されるかのいくつかの方法を以下に示します：</span></p>
+<ul class="simple">
+<li><p data-translated="true"><span class="original-text">Visibility of system status: ensure all commands result in clear feedback that is relevant to the user - but do not overload the user with too much information (see “Aesthetic and minimalist design”)</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">システム状態の可視性：すべてのコマンドがユーザーに関連する明確なフィードバックをもたらすことを確認しますが、ユーザーに過剰な情報を与えないようにします（「美的でミニマリストなデザイン」を参照）。</span></p></li>
+<li><p data-translated="true"><span class="original-text">Consistency and standards: when writing interfaces, strive for consistency with the rest of the Python packaging ecosystem, and (where possible) adopt familiar patterns from other CLI tools</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">一貫性と標準：インターフェースを書く際には、Pythonパッケージエコシステムの他の部分との一貫性を目指し、（可能な限り）他のCLIツールからの馴染みのあるパターンを採用します。</span></p></li>
+<li><p data-translated="true"><span class="original-text">Aesthetic and minimalist design: remove noise from CLI output to ensure the user can find the most important information</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">美的でミニマリストなデザイン：CLI出力からノイズを取り除き、ユーザーが最も重要な情報を見つけられるようにします。</span></p></li>
+<li><p data-translated="true"><span class="original-text">Help users recognize, diagnose, and recover from errors: clearly label and explain errors: what happened, why, and what the user can do to try and fix the error. Link to documentation where you need to provide a detailed explanation.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">ユーザーがエラーを認識、診断、回復できるように支援する：エラーを明確にラベル付けし、説明します：何が起こったのか、なぜそれが起こったのか、ユーザーがエラーを修正するために何ができるか。詳細な説明が必要な場合は、ドキュメントへのリンクを提供します。</span></p></li>
+<li><p data-translated="true"><span class="original-text">Help and documentation: provide help in context and ensure that documentation is task-focussed</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">ヘルプとドキュメント：文脈に応じたヘルプを提供し、ドキュメントがタスクに焦点を当てていることを確認します。</span></p></li>
+</ul>
+<section id="additional-resources">
+<h4 data-translated="true"><span class="original-text">Additional Resources<a class="headerlink" href="#additional-resources" title="Link to this heading">¶</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">追加リソース<a class="headerlink" href="#additional-resources" title="Link to this heading">¶</a></span></h4>
+<ul class="simple">
+<li><p data-translated="true"><span class="original-text"><a class="reference external" href="https://clig.dev">Command Line Interface Guidelines</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference external" href="https://clig.dev">コマンドラインインターフェースガイドライン</a></span></p></li>
+<li><p data-translated="true"><span class="original-text"><a class="reference external" href="https://blog.developer.atlassian.com/10-design-principles-for-delightful-clis/">10 design principles for delightful CLIs</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference external" href="https://blog.developer.atlassian.com/10-design-principles-for-delightful-clis/">魅力的なCLIのための10のデザイン原則</a></span></p></li>
+</ul>
+</section>
+</section>
+<section id="design-tools">
+<h3 data-translated="true"><span class="original-text">Design Tools<a class="headerlink" href="#design-tools" title="Link to this heading">¶</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">デザインツール<a class="headerlink" href="#design-tools" title="この見出しへのリンク">¶</a></span></h3>
+<p data-translated="true"><span class="original-text">Tools that are frequently used in the design process are personas and guidelines, but also wireframing, prototyping, and testing, as well as creating flow diagrams or models.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">デザインプロセスで頻繁に使用されるツールには、ペルソナやガイドライン、ワイヤーフレーム、プロトタイピング、テスト、フローダイアグラムやモデルの作成が含まれます。</span></p>
+<section id="personas">
+<h4 data-translated="true"><span class="original-text">Personas<a class="headerlink" href="#personas" title="Link to this heading">¶</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">ペルソナ<a class="headerlink" href="#personas" title="この見出しへのリンク">¶</a></span></h4>
+<p data-translated="true"><span class="original-text"><em>For a more in-depth overview of personas and using them in open source projects, this <a class="reference external" href="https://simplysecure.org/blog/personas">resource from Simply Secure</a> may be helpful.</em></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><em>ペルソナとそれをオープンソースプロジェクトで使用することについてのより詳細な概要については、こちらの<a class="reference external" href="https://simplysecure.org/blog/personas">Simply Secureのリソース</a>が役立つかもしれません。</em></span></p>
+<p data-translated="true"><span class="original-text">Personas are abstractions or archetypes of people who might use your tool. It often takes the form of a quick portrait including things like — name, age range, job title, enough to give you a sense of who this person is. You can capture this information into a <a class="reference external" href="https://simplysecure.org/resources/persona-template-tech.pdf">persona template</a> and share them with your open source community as a resource see <a class="reference external" href="https://about.gitlab.com/handbook/marketing/strategic-marketing/roles-personas/">examples from the Gitlab UX Team</a>.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">ペルソナは、あなたのツールを使用する可能性のある人々の抽象化またはアーキタイプです。通常、名前、年齢層、職業などを含む簡単なポートレートの形を取り、この人が誰であるかを把握するのに十分な情報を提供します。この情報を<a class="reference external" href="https://simplysecure.org/resources/persona-template-tech.pdf">ペルソナテンプレート</a>にまとめ、オープンソースコミュニティとリソースとして共有することができます。<a class="reference external" href="https://about.gitlab.com/handbook/marketing/strategic-marketing/roles-personas/">Gitlab UXチームの例</a>を参照してください。</span></p>
+<p data-translated="true"><span class="original-text">Personas are particularly useful to help ground a feature design in priorities for specific needs of specific users. This helps provide useful constraints into the design process, so that you can focus your work, and not try to make every feature a swiss army knife of solutions for every user.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">ペルソナは、特定のユーザーの特定のニーズに対する優先順位に基づいて機能デザインを具体化するのに特に役立ちます。これにより、デザインプロセスに有用な制約を提供し、作業に集中できるようになり、すべてのユーザーのためのスイスアーミーナイフのような解決策をすべての機能にしようとすることを避けることができます。</span></p>
+<p data-translated="true"><span class="original-text">In 2020, the pip UX team developed the following personas for the pip project:</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">2020年、pip UXチームはpipプロジェクトのために以下のペルソナを開発しました：</span></p>
+<ul class="simple">
+<li><p data-translated="true"><span class="original-text">Python Software User</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">Pythonソフトウェアユーザー</span></p></li>
+<li><p data-translated="true"><span class="original-text">Python Software Maker</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">Pythonソフトウェアメーカー</span></p></li>
+<li><p data-translated="true"><span class="original-text">Python Package Maintainer</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">Pythonパッケージメンテナー</span></p></li>
+</ul>
+<p data-translated="true"><span class="original-text">An in-depth write up on how the pip personas were created, and how they can be applied to future pip UX work can be <a class="reference internal" href="../research-results/personas/index.html"><span class="doc std std-doc">found here</span></a>.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">pipのペルソナがどのように作成され、今後のpip UX作業にどのように適用できるかについての詳細な説明は、<a class="reference internal" href="../research-results/personas/index.html"><span class="doc std std-doc">こちらで見つけることができます</span></a>。</span></p>
+</section>
+<section id="prototyping">
+<h4 data-translated="true"><span class="original-text">Prototyping<a class="headerlink" href="#prototyping" title="Link to this heading">¶</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">プロトタイピング<a class="headerlink" href="#prototyping" title="この見出しへのリンク">¶</a></span></h4>
+<p data-translated="true"><span class="original-text">In any UX project, it is important to prototype and test interfaces with real users. This provides the team with a feedback loop, and ensures that the solution shipped to the end user meets their needs.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">UXプロジェクトでは、実際のユーザーとインターフェースをプロトタイプし、テストすることが重要です。これにより、チームはフィードバックループを得ることができ、エンドユーザーに提供されるソリューションが彼らのニーズを満たすことを保証します。</span></p>
+<p data-translated="true"><span class="original-text">Prototyping CLIs can be a challenge. See <a class="reference external" href="https://www.ei8fdb.org/prototyping-command-line-interfaces-with-cli-output/">Creating rapid CLI prototypes with cli-output</a> for recommendations.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">CLIのプロトタイピングは挑戦的な場合があります。推奨事項については、<a class="reference external" href="https://www.ei8fdb.org/prototyping-command-line-interfaces-with-cli-output/">cli-outputを使用した迅速なCLIプロトタイプの作成</a>を参照してください。</span></p>
+</section>
+<section id="copywriting-style-guides">
+<h4 data-translated="true"><span class="original-text">Copywriting Style Guides<a class="headerlink" href="#copywriting-style-guides" title="Link to this heading">¶</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">コピーライティングスタイルガイド<a class="headerlink" href="#copywriting-style-guides" title="この見出しへのリンク">¶</a></span></h4>
+<p data-translated="true"><span class="original-text">Given pip’s interface is text, it is particularly important that clear and consistent language is used.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">pipのインターフェースがテキストであるため、明確で一貫した言語を使用することが特に重要です。</span></p>
+<p data-translated="true"><span class="original-text">The following copywriting Style Guides may be useful to the pip team:</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">以下のコピーライティングスタイルガイドは、pipチームにとって有用かもしれません：</span></p>
+<ul class="simple">
+<li><p data-translated="true"><span class="original-text"><a class="reference external" href="https://warehouse.readthedocs.io/ui-principles.html#write-clearly-with-consistent-style-and-terminology#write-clearly-with-consistent-style-and-terminology">Warehouse (PyPI) copywriting styleguide and glossary of terms</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference external" href="https://warehouse.readthedocs.io/ui-principles.html#write-clearly-with-consistent-style-and-terminology#write-clearly-with-consistent-style-and-terminology">Warehouse (PyPI) コピーライティングスタイルガイドと用語集</a></span></p></li>
+<li><p data-translated="true"><span class="original-text">Firefox:</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">Firefox:</span></p>
+<ul>
+<li><p data-translated="true"><span class="original-text"><a class="reference external" href="https://meet.google.com/linkredirect?authuser=0&amp;amp;dest=https%3A%2F%2Fdesign.firefox.com%2Fphoton%2Fcopy%2Fvoice-and-tone.html">Voice and Tone</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference external" href="https://meet.google.com/linkredirect?authuser=0&amp;amp;dest=https%3A%2F%2Fdesign.firefox.com%2Fphoton%2Fcopy%2Fvoice-and-tone.html">声とトーン</a></span></p></li>
+<li><p data-translated="true"><span class="original-text"><a class="reference external" href="https://meet.google.com/linkredirect?authuser=0&amp;amp;dest=https%3A%2F%2Fdesign.firefox.com%2Fphoton%2Fcopy%2Fwriting-for-users.html">Writing for users</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference external" href="https://meet.google.com/linkredirect?authuser=0&amp;amp;dest=https%3A%2F%2Fdesign.firefox.com%2Fphoton%2Fcopy%2Fwriting-for-users.html">ユーザーのためのライティング</a></span></p></li>
+</ul>
+</li>
+<li><p data-translated="true"><span class="original-text"><a class="reference external" href="https://devcenter.heroku.com/articles/cli-style-guide">Heroku CLI</a> (very specific to Heroku’s CLI tools)</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference external" href="https://devcenter.heroku.com/articles/cli-style-guide">Heroku CLI</a>（HerokuのCLIツールに非常に特化しています）</span></p></li>
+<li><p data-translated="true"><span class="original-text"><a class="reference external" href="https://www.patternfly.org/v4/ux-writing/about">Redhat Pattern Fly style guide</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference external" href="https://www.patternfly.org/v4/ux-writing/about">Redhat Pattern Fly スタイルガイド</a></span></p></li>
+<li><p data-translated="true"><span class="original-text"><a class="reference external" href="https://simplysecure.org/blog/writing-for-uis">Writing for UIs from Simply Secure</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference external" href="https://simplysecure.org/blog/writing-for-uis">Simply SecureによるUI向けライティング</a></span></p></li>
+</ul>
+</section>
+</section>
+<section id="general-resources">
+<h3 data-translated="true"><span class="original-text">General Resources<a class="headerlink" href="#general-resources" title="Link to this heading">¶</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">一般的なリソース<a class="headerlink" href="#general-resources" title="Link to this heading">¶</a></span></h3>
+<ul class="simple">
+<li><p data-translated="true"><span class="original-text">Heroku talk on design of their CLI tools (<a class="reference external" href="https://www.youtube.com/watch?v=PHiDG-_XoRk">video</a> transcript)</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">HerokuのCLIツールのデザインに関するトーク（<a class="reference external" href="https://www.youtube.com/watch?v=PHiDG-_XoRk">動画</a>のトランスクリプト）</span></p></li>
+<li><p data-translated="true"><span class="original-text"><a class="reference external" href="https://simplysecure.org/ux-starter-pack/">Simply Secure: UX Starter Pack</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference external" href="https://simplysecure.org/ux-starter-pack/">Simply Secure: UXスターターパック</a></span></p></li>
+<li><p data-translated="true"><span class="original-text"><a class="reference external" href="https://simplysecure.org/blog/feedback-gathering-guide">Simply Secure: Feedback Gathering Guide</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference external" href="https://simplysecure.org/blog/feedback-gathering-guide">Simply Secure: フィードバック収集ガイド</a></span></p></li>
+<li><p data-translated="true"><span class="original-text"><a class="reference external" href="https://simplysecure.org/blog/design-spot-tool-feedback">Simply Secure: Getting Quick Tool Feedback</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference external" href="https://simplysecure.org/blog/design-spot-tool-feedback">Simply Secure: クイックツールフィードバックの取得</a></span></p></li>
+<li><p data-translated="true"><span class="original-text"><a class="reference external" href="https://globaltech.internews.org/our-resources/ux-feedback-collection-guidebook">Internews: UX Feedback Collection Guidebook</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference external" href="https://globaltech.internews.org/our-resources/ux-feedback-collection-guidebook">Internews: UXフィードバック収集ガイドブック</a></span></p></li>
+<li><p data-translated="true"><span class="original-text"><a class="reference external" href="http://simplysecure.org/knowledge-base/">Simply Secure: Knowledge Base</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference external" href="http://simplysecure.org/knowledge-base/">Simply Secure: ナレッジベース</a></span></p></li>
+<li><p data-translated="true"><span class="original-text"><a class="reference external" href="https://opensourcedesign.net/resources/">Open Source Design</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference external" href="https://opensourcedesign.net/resources/">オープンソースデザイン</a></span></p></li>
+<li><p data-translated="true"><span class="original-text"><a class="reference external" href="https://www.nngroup.com/articles/">Nielsen Norman Group</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference external" href="https://www.nngroup.com/articles/">ニールセン・ノーマングループ</a></span></p></li>
+<li><p data-translated="true"><span class="original-text"><a class="reference external" href="https://www.interaction-design.org/literature">Interaction Design Foundation</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference external" href="https://www.interaction-design.org/literature">インタラクションデザイン財団</a></span></p></li>
+</ul>
+</section>
+</section>
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          <a class="next-page" href="../research-results/index.html">
+              <div class="page-info">
+                <div class="context">
+                  <span>Next</span>
+                </div>
+                <div class="title">UX Research Results</div>
+              </div>
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+            </a>
+          <a class="prev-page" href="../contribute/index.html">
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+              <div class="page-info">
+                <div class="context">
+                  <span>Previous</span>
+                </div>
+                
+                <div class="title">How to Contribute</div>
+                
+              </div>
+            </a>
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">
+                <a href="../../copyright/index.html">Copyright</a> © The pip developers
+            </div>
+            Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
+            
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">UX Guidance</a><ul>
+<li data-translated="true"><span class="original-text"><a class="reference internal" href="#what-is-user-centered-design">What is User Centered Design?</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="#what-is-user-centered-design">ユーザー中心設計とは？</a></span></li>
+<li><a class="reference internal" href="#conducting-research-for-pip">Conducting Research for pip</a><ul>
+<li><a class="reference internal" href="#surveys">Surveys</a><ul>
+<li data-translated="true"><span class="original-text"><a class="reference internal" href="#designing-surveys">Designing Surveys</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="#designing-surveys">調査の設計</a></span></li>
+<li data-translated="true"><span class="original-text"><a class="reference internal" href="#survey-case-study">Survey Case Study</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="#survey-case-study">調査ケーススタディ</a></span></li>
+<li data-translated="true"><span class="original-text"><a class="reference internal" href="#analysing-survey-results">Analysing Survey Results</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="#analysing-survey-results">調査結果の分析</a></span></li>
+<li data-translated="true"><span class="original-text"><a class="reference internal" href="#contextualizing-the-responses">Contextualizing the Responses</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="#contextualizing-the-responses">回答の文脈化</a></span></li>
+<li data-translated="true"><span class="original-text"><a class="reference internal" href="#how-many-responses-is-enough">How many responses is enough?</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="#how-many-responses-is-enough">十分な回答数はどれくらいですか？</a></span></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#interviews">Interviews</a><ul>
+<li data-translated="true"><span class="original-text"><a class="reference internal" href="#designing-interviews">Designing Interviews</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="#designing-interviews">インタビューの設計</a></span></li>
+<li data-translated="true"><span class="original-text"><a class="reference internal" href="#how-many-interviews-is-enough">How many interviews is enough?</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="#how-many-interviews-is-enough">十分なインタビュー数はどれくらいですか？</a></span></li>
+<li data-translated="true"><span class="original-text"><a class="reference internal" href="#analyzing-interview-data">Analyzing Interview Data</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="#analyzing-interview-data">インタビューデータの分析</a></span></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#survey-and-interview-outreach">Survey and Interview Outreach</a><ul>
+<li data-translated="true"><span class="original-text"><a class="reference internal" href="#recommended-ux-research-panel">Recommended: UX Research Panel</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="#recommended-ux-research-panel">推奨: UXリサーチパネル</a></span></li>
+<li data-translated="true"><span class="original-text"><a class="reference internal" href="#recommended-twitter">Recommended: Twitter</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="#recommended-twitter">推奨: Twitter</a></span></li>
+<li data-translated="true"><span class="original-text"><a class="reference internal" href="#recommended-specific-interest-groups">Recommended: Specific Interest Groups</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="#recommended-specific-interest-groups">推奨: 特定の興味グループ</a></span></li>
+<li data-translated="true"><span class="original-text"><a class="reference internal" href="#recommended-conference-communities">Recommended: Conference Communities</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="#recommended-conference-communities">推奨: カンファレンスコミュニティ</a></span></li>
+<li data-translated="true"><span class="original-text"><a class="reference internal" href="#worth-exploring-adding-a-prompt-path-into-pip-s-help-command">Worth Exploring: Adding a prompt/path into pip’s ‘help’ command</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="#worth-exploring-adding-a-prompt-path-into-pip-s-help-command">検討の価値あり: pipの‘help’コマンドにプロンプト/パスを追加する</a></span></li>
+<li data-translated="true"><span class="original-text"><a class="reference internal" href="#not-recommended-forums-discourse-etc">Not recommended: Forums (Discourse, etc)</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="#not-recommended-forums-discourse-etc">推奨しない: フォーラム（Discourseなど）</a></span></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a class="reference internal" href="#user-interface-design">User Interface Design</a><ul>
+<li data-translated="true"><span class="original-text"><a class="reference internal" href="#error-message-format">Error Message Format</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="#error-message-format">エラーメッセージフォーマット</a></span></li>
+<li><a class="reference internal" href="#design-principles-usability-heuristics">Design Principles / Usability Heuristics</a><ul>
+<li data-translated="true"><span class="original-text"><a class="reference internal" href="#additional-resources">Additional Resources</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="#additional-resources">追加リソース</a></span></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#design-tools">Design Tools</a><ul>
+<li data-translated="true"><span class="original-text"><a class="reference internal" href="#personas">Personas</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="#personas">ペルソナ</a></span></li>
+<li data-translated="true"><span class="original-text"><a class="reference internal" href="#prototyping">Prototyping</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="#prototyping">プロトタイピング</a></span></li>
+<li data-translated="true"><span class="original-text"><a class="reference internal" href="#copywriting-style-guides">Copywriting Style Guides</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="#copywriting-style-guides">コピーライティングスタイルガイド</a></span></li>
+</ul>
+</li>
+<li data-translated="true"><span class="original-text"><a class="reference internal" href="#general-resources">General Resources</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="#general-resources">一般リソース</a></span></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div><script src="../../_static/documentation_options.js%253Fv=9365a088"></script>
+    <script src="../../_static/doctools.js%253Fv=9a2dae69"></script>
+    <script src="../../_static/sphinx_highlight.js%253Fv=dc90522c"></script>
+    <script src="../../_static/scripts/furo.js%253Fv=46bd48cc"></script>
+    <script src="../../_static/clipboard.min.js%253Fv=a7894cd8"></script>
+    <script src="../../_static/copybutton.js%253Fv=80126f2a"></script>
+    <script src="../../_static/tabs.js%253Fv=3ee01567"></script>
+    
+<button id="ai-toggle-btn">原文を表示</button><script>
+                document.getElementById('ai-toggle-btn').onclick = function() {
+                    const body = document.body;
+                    const btn = document.getElementById('ai-toggle-btn');
+                    const currentMode = body.getAttribute('data-view-mode');
+                    if (currentMode === 'translation-only') {
+                        body.removeAttribute('data-view-mode');
+                        btn.textContent = '原文を非表示';
+                    } else {
+                        body.setAttribute('data-view-mode', 'translation-only');
+                        btn.textContent = '原文を表示';
+                    }
+                };
+            </script></body></html>

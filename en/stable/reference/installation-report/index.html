@@ -1,0 +1,631 @@
+<!DOCTYPE html><html class="" lang="en" data-content_root="../../" data-readthedocs-tool="sphinx" data-readthedocs-tool-theme="furo"><head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="search" title="Search" href="../../search/index.html"><link rel="copyright" title="Copyright" href="../../copyright/index.html"><link rel="next" title="pip inspect JSON output specification" href="../inspect-report/index.html"><link rel="prev" title="Requirements File Format" href="../requirements-file-format/index.html">
+
+    <!-- Generated with Sphinx 7.4.7 and Furo 2025.09.25 -->
+        <title>Installation Report - pip documentation v25.3</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css%253Fv=d111a655.css">
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/furo.css%253Fv=580074bf.css">
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css%253Fv=76b2166b.css">
+    <link rel="stylesheet" type="text/css" href="../../_static/tabs.css%253Fv=4c969af8.css">
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/furo-extensions.css%253Fv=8dab3a3b.css">
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #f2f2f2;
+  --color-code-foreground: #1e1e1e;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+      }
+    }
+  }
+</style><script async="" type="text/javascript" src="../../../../_/static/javascript/readthedocs-addons.js"></script><meta name="readthedocs-project-slug" content="pip"><meta name="readthedocs-version-slug" content="stable"><meta name="readthedocs-resolver-filename" content="/reference/installation-report/"><meta name="readthedocs-http-status" content="200"><style id="ai-toggle-style">
+                .original-text { transition: opacity 0.3s; }
+                body[data-view-mode="translation-only"] .original-text { display: none !important; }
+                
+                #ai-toggle-btn {
+                    position: fixed;
+                    bottom: 20px;
+                    right: 20px;
+                    z-index: 9999;
+                    background: #007bff;
+                    color: white;
+                    border: none;
+                    border-radius: 50px;
+                    padding: 10px 20px;
+                    font-family: sans-serif;
+                    font-size: 14px;
+                    cursor: pointer;
+                    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+                    transition: transform 0.2s, background 0.2s;
+                }
+                #ai-toggle-btn:hover { transform: scale(1.05); background: #0056b3; }
+                #ai-toggle-btn:active { transform: scale(0.95); }
+            </style></head>
+  <body data-theme="auto" data-view-mode="translation-only">
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"></path>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z"></path>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"></path>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"></line>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"></line>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"></line>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"></line>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"></line>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"></line>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"></line>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"></line>
+      <circle cx="14.5" cy="9.55" r="3.6"></circle>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"></path>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"></line>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"></line>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"></line>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"></line>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"></line>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"></line>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"></line>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"></line>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"></circle>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4"></path>
+      <path d="M13.5 6.5l4 4"></path>
+      <path d="M20 21l2 -2l-2 -2"></path>
+      <path d="M17 17l-2 2l2 2"></path>
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0"></path>
+      <path d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008"></path>
+      <path d="M20 21l2 -2l-2 -2"></path>
+      <path d="M17 17l-2 2l2 2"></path>
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="../../index.html"><div class="brand">pip documentation v25.3</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="../../index.html">
+  
+  <span class="sidebar-brand-text">pip documentation v25.3</span>
+  
+</a><form class="sidebar-search-container" method="get" action="../../search/index.html" role="search">
+  <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <ul class="current">
+<li class="toctree-l1" data-translated="true"><span class="original-text"><a class="reference internal" href="../../getting-started/index.html">Getting Started</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../getting-started/index.html">はじめに</a></span></li>
+<li class="toctree-l1" data-translated="true"><span class="original-text"><a class="reference internal" href="../../installation/index.html">Installation</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../installation/index.html">インストール</a></span></li>
+<li class="toctree-l1" data-translated="true"><span class="original-text"><a class="reference internal" href="../../user_guide/index.html">User Guide</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../user_guide/index.html">ユーザーガイド</a></span></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../topics/index.html">Topic Guides</a><input aria-label="Toggle navigation of Topic Guides" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../topics/authentication/index.html">Authentication</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../topics/authentication/index.html">認証</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../topics/caching/index.html">Caching</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../topics/caching/index.html">キャッシング</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../topics/configuration/index.html">Configuration</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../topics/configuration/index.html">設定</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../topics/dependency-resolution/index.html">Dependency Resolution</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../topics/dependency-resolution/index.html">依存関係の解決</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../topics/more-dependency-resolution/index.html">More on Dependency Resolution</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../topics/more-dependency-resolution/index.html">依存関係の解決についての詳細</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../topics/https-certificates/index.html">HTTPS Certificates</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../topics/https-certificates/index.html">HTTPS証明書</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../topics/local-project-installs/index.html">Local project installs</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../topics/local-project-installs/index.html">ローカルプロジェクトのインストール</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../topics/repeatable-installs/index.html">Repeatable Installs</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../topics/repeatable-installs/index.html">再現可能なインストール</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../topics/secure-installs/index.html">Secure installs</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../topics/secure-installs/index.html">セキュアインストール</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../topics/vcs-support/index.html">VCS Support</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../topics/vcs-support/index.html">VCSサポート</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../topics/python-option/index.html">Managing a different Python interpreter</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../topics/python-option/index.html">異なるPythonインタプリタの管理</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../topics/workflow/index.html">Pip is not a workflow management tool</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../topics/workflow/index.html">Pipはワークフロー管理ツールではありません</a></span></li>
+</ul>
+</li>
+<li class="toctree-l1 current has-children"><a class="reference internal" href="../index.html">Reference</a><input aria-label="Toggle navigation of Reference" checked="" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"><label for="toctree-checkbox-2"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../build-system/index.html">Build System Interface</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../build-system/index.html">ビルドシステムインターフェース</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../requirement-specifiers/index.html">Requirement Specifiers</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../requirement-specifiers/index.html">要件指定子</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../requirements-file-format/index.html">Requirements File Format</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../requirements-file-format/index.html">要件ファイル形式</a></span></li>
+<li class="toctree-l2 current current-page" data-translated="true"><span class="original-text"><a class="current reference internal" href="#">Installation Report</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="current reference internal" href="#">インストールレポート</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../inspect-report/index.html"><code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">inspect</span></code> JSON output specification</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../inspect-report/index.html"><code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">inspect</span></code> JSON出力仕様</a></span></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../cli/index.html">Commands</a><input aria-label="Toggle navigation of Commands" class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" role="switch" type="checkbox"><label for="toctree-checkbox-3"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../cli/pip/index.html">pip</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../cli/pip/index.html">pip</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../cli/pip_install/index.html">pip install</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../cli/pip_install/index.html">pip install</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../cli/pip_uninstall/index.html">pip uninstall</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../cli/pip_uninstall/index.html">pip uninstall</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../cli/pip_inspect/index.html">pip inspect</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../cli/pip_inspect/index.html">pip inspect</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../cli/pip_list/index.html">pip list</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../cli/pip_list/index.html">pip list</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../cli/pip_show/index.html">pip show</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../cli/pip_show/index.html">pip show</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../cli/pip_freeze/index.html">pip freeze</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../cli/pip_freeze/index.html">pip freeze</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../cli/pip_check/index.html">pip check</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../cli/pip_check/index.html">pip check</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../cli/pip_lock/index.html">pip lock</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../cli/pip_lock/index.html">pip lock</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../cli/pip_download/index.html">pip download</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../cli/pip_download/index.html">pip download</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../cli/pip_wheel/index.html">pip wheel</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../cli/pip_wheel/index.html">pip wheel</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../cli/pip_hash/index.html">pip hash</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../cli/pip_hash/index.html">pip hash</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../cli/pip_search/index.html">pip search</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../cli/pip_search/index.html">pip search</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../cli/pip_index/index.html">pip index</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../cli/pip_index/index.html">pip index</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../cli/pip_cache/index.html">pip cache</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../cli/pip_cache/index.html">pip cache</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../cli/pip_config/index.html">pip config</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../cli/pip_config/index.html">pip config</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../cli/pip_debug/index.html">pip debug</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../cli/pip_debug/index.html">pip debug</a></span></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading" data-translated="true"><span class="original-text"><span class="caption-text">Project</span></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><span class="caption-text">プロジェクト</span></span></p>
+<ul>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../development/index.html">Development</a><input aria-label="Toggle navigation of Development" class="toctree-checkbox" id="toctree-checkbox-4" name="toctree-checkbox-4" role="switch" type="checkbox"><label for="toctree-checkbox-4"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../development/getting-started/index.html">Getting Started</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../development/getting-started/index.html">はじめに</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../development/contributing/index.html">Contributing</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../development/contributing/index.html">貢献</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../development/ci/index.html">Continuous Integration</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../development/ci/index.html">継続的インテグレーション</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../development/issue-triage/index.html">Issue Triage</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../development/issue-triage/index.html">課題トリアージ</a></span></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../development/architecture/index.html">Architecture of pip’s internals</a><input aria-label="Toggle navigation of Architecture of pip’s internals" class="toctree-checkbox" id="toctree-checkbox-5" name="toctree-checkbox-5" role="switch" type="checkbox"><label for="toctree-checkbox-5"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3" data-translated="true"><span class="original-text"><a class="reference internal" href="../../development/architecture/overview/index.html">Broad functionality overview</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../development/architecture/overview/index.html">広範な機能の概要</a></span></li>
+<li class="toctree-l3" data-translated="true"><span class="original-text"><a class="reference internal" href="../../development/architecture/anatomy/index.html">Repository anatomy &amp; directory structure</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../development/architecture/anatomy/index.html">リポジトリの構造とディレクトリ構造</a></span></li>
+<li class="toctree-l3" data-translated="true"><span class="original-text"><a class="reference internal" href="../../development/architecture/configuration-files/index.html">Configuration File Handling</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../development/architecture/configuration-files/index.html">設定ファイルの取り扱い</a></span></li>
+<li class="toctree-l3" data-translated="true"><span class="original-text"><a class="reference internal" href="../../development/architecture/package-finding/index.html">Finding and choosing files (<code class="docutils literal notranslate"><span class="pre">index</span></code> and <code class="docutils literal notranslate"><span class="pre">PackageFinder</span></code>)</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../development/architecture/package-finding/index.html">ファイルの検索と選択 (<code class="docutils literal notranslate"><span class="pre">index</span></code> と <code class="docutils literal notranslate"><span class="pre">PackageFinder</span></code>)</a></span></li>
+<li class="toctree-l3" data-translated="true"><span class="original-text"><a class="reference internal" href="../../development/architecture/command-line-interface/index.html">Command Line Interface</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../development/architecture/command-line-interface/index.html">コマンドラインインターフェース</a></span></li>
+<li class="toctree-l3" data-translated="true"><span class="original-text"><a class="reference internal" href="../../development/architecture/upgrade-options/index.html">Options that control the installation process</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../development/architecture/upgrade-options/index.html">インストールプロセスを制御するオプション</a></span></li>
+</ul>
+</li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../development/release-process/index.html">Release process</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../development/release-process/index.html">リリースプロセス</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../development/vendoring-policy/index.html">Vendoring Policy</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../development/vendoring-policy/index.html">ベンダリングポリシー</a></span></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../ux-research-design/index.html">UX Research &amp; Design</a><input aria-label="Toggle navigation of UX Research &amp; Design" class="toctree-checkbox" id="toctree-checkbox-6" name="toctree-checkbox-6" role="switch" type="checkbox"><label for="toctree-checkbox-6"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../ux-research-design/contribute/index.html">How to Contribute</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../ux-research-design/contribute/index.html">貢献する方法</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../ux-research-design/guidance/index.html">UX Guidance</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../ux-research-design/guidance/index.html">UX ガイダンス</a></span></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../ux-research-design/research-results/index.html">UX Research Results</a><input aria-label="Toggle navigation of UX Research Results" class="toctree-checkbox" id="toctree-checkbox-7" name="toctree-checkbox-7" role="switch" type="checkbox"><label for="toctree-checkbox-7"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3" data-translated="true"><span class="original-text"><a class="reference internal" href="../../ux-research-design/research-results/about-our-users/index.html">About pip’s Users</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../ux-research-design/research-results/about-our-users/index.html">pipのユーザーについて</a></span></li>
+<li class="toctree-l3" data-translated="true"><span class="original-text"><a class="reference internal" href="../../ux-research-design/research-results/mental-models/index.html">How Users Understand pip</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../ux-research-design/research-results/mental-models/index.html">ユーザーがpipを理解する方法</a></span></li>
+<li class="toctree-l3" data-translated="true"><span class="original-text"><a class="reference internal" href="../../ux-research-design/research-results/users-and-security/index.html">How pip users think about security</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../ux-research-design/research-results/users-and-security/index.html">pipユーザーのセキュリティに対する考え方</a></span></li>
+<li class="toctree-l3" data-translated="true"><span class="original-text"><a class="reference internal" href="../../ux-research-design/research-results/ci-cd/index.html">How pip is used in interactive environments (i.e. CI, CD)</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../ux-research-design/research-results/ci-cd/index.html">インタラクティブな環境（CI、CD）でのpipの使用方法</a></span></li>
+<li class="toctree-l3" data-translated="true"><span class="original-text"><a class="reference internal" href="../../ux-research-design/research-results/personas/index.html">pip Personas</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../ux-research-design/research-results/personas/index.html">pip ペルソナ</a></span></li>
+<li class="toctree-l3" data-translated="true"><span class="original-text"><a class="reference internal" href="../../ux-research-design/research-results/prioritizing-features/index.html">Prioritizing pip Features</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../ux-research-design/research-results/prioritizing-features/index.html">pip 機能の優先順位付け</a></span></li>
+<li class="toctree-l3" data-translated="true"><span class="original-text"><a class="reference internal" href="../../ux-research-design/research-results/override-conflicting-dependencies/index.html">Providing an override to install packages with conflicting dependencies</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../ux-research-design/research-results/override-conflicting-dependencies/index.html">依存関係の競合を解決するためのオーバーライドの提供</a></span></li>
+<li class="toctree-l3" data-translated="true"><span class="original-text"><a class="reference internal" href="../../ux-research-design/research-results/pip-force-reinstall/index.html">pip --force-reinstall</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../ux-research-design/research-results/pip-force-reinstall/index.html">pip --force-reinstall</a></span></li>
+<li class="toctree-l3" data-translated="true"><span class="original-text"><a class="reference internal" href="../../ux-research-design/research-results/pip-search/index.html">pip search</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../ux-research-design/research-results/pip-search/index.html">pip search</a></span></li>
+<li class="toctree-l3" data-translated="true"><span class="original-text"><a class="reference internal" href="../../ux-research-design/research-results/pip-upgrade-conflict/index.html">pip Upgrade Conflict</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../ux-research-design/research-results/pip-upgrade-conflict/index.html">pipアップグレードの競合</a></span></li>
+<li class="toctree-l3" data-translated="true"><span class="original-text"><a class="reference internal" href="../../ux-research-design/research-results/improving-pips-documentation/index.html">Improving pip’s Documentation</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../ux-research-design/research-results/improving-pips-documentation/index.html">pipのドキュメントの改善</a></span></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1" data-translated="true"><span class="original-text"><a class="reference internal" href="../../news/index.html">Changelog</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../news/index.html">変更履歴</a></span></li>
+<li class="toctree-l1" data-translated="true"><span class="original-text"><a class="reference external" href="https://github.com/pypa/.github/blob/main/CODE_OF_CONDUCT.md">Code of Conduct</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference external" href="https://github.com/pypa/.github/blob/main/CODE_OF_CONDUCT.md">行動規範</a></span></li>
+<li class="toctree-l1" data-translated="true"><span class="original-text"><a class="reference external" href="https://github.com/pypa/pip">GitHub</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference external" href="https://github.com/pypa/pip">GitHub</a></span></li>
+</ul>
+
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          <div class="view-this-page">
+  <a class="muted-link" href="../../_sources/reference/installation-report.md.txt" title="View this page">
+    <svg><use href="#svg-eye"></use></svg>
+    <span class="visually-hidden">View this page</span>
+  </a>
+</div>
+<div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <section id="installation-report">
+<h1 data-translated="true"><span class="original-text">Installation Report<a class="headerlink" href="#installation-report" title="Link to this heading">¶</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">インストールレポート<a class="headerlink" href="#installation-report" title="この見出しへのリンク">¶</a></span></h1>
+<div class="versionadded">
+<p data-translated="true"><span class="original-text"><span class="versionmodified added">Added in version 22.2.</span></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><span class="versionmodified added">バージョン 22.2 で追加されました。</span></span></p>
+</div>
+<div class="versionchanged">
+<p data-translated="true"><span class="original-text"><span class="versionmodified changed">Changed in version 23.0: </span><code class="docutils literal notranslate"><span class="pre">version</span></code> has been bumped to <code class="docutils literal notranslate"><span class="pre">1</span></code> and the format declared stable.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><span class="versionmodified changed">バージョン23.0で変更されました: </span><code class="docutils literal notranslate"><span class="pre">version</span></code>が<code class="docutils literal notranslate"><span class="pre">1</span></code>に引き上げられ、フォーマットが安定したと宣言されました。</span></p>
+</div>
+<p data-translated="true"><span class="original-text">The <code class="docutils literal notranslate"><span class="pre">--report</span></code> option of the pip install command produces a detailed JSON report of what
+it did install (or what it would have installed, if used with the <code class="docutils literal notranslate"><span class="pre">--dry-run</span></code> option).</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">pip install コマンドの <code class="docutils literal notranslate"><span class="pre">--report</span></code> オプションは、何をインストールしたか（または <code class="docutils literal notranslate"><span class="pre">--dry-run</span></code> オプションと共に使用した場合にインストールされるはずだったもの）についての詳細な JSON レポートを生成します。</span></p>
+<div class="admonition note">
+<p class="admonition-title" data-translated="true"><span class="original-text">Note</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">注意</span></p>
+<p data-translated="true"><span class="original-text">When considering use cases, please bear in mind that</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">ユースケースを考慮する際には、次のことを念頭に置いてください。</span></p>
+<ul class="simple">
+<li><p data-translated="true"><span class="original-text">while the <code class="docutils literal notranslate"><span class="pre">--report</span></code> option may be used to implement requirement locking tools (among
+other use cases), this format is <em>not</em> meant to be a lock file format as such;</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><code class="docutils literal notranslate"><span class="pre">--report</span></code> オプションは要件ロックツールを実装するために使用される可能性がありますが（他のユースケースの中で）、この形式はそのようなロックファイル形式を意図したものではありません；</span></p></li>
+<li><p data-translated="true"><span class="original-text">there is no plan for pip to accept an installation report as input for the <code class="docutils literal notranslate"><span class="pre">install</span></code>,
+<code class="docutils literal notranslate"><span class="pre">download</span></code> or <code class="docutils literal notranslate"><span class="pre">wheel</span></code> commands;</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">pip が <code class="docutils literal notranslate"><span class="pre">install</span></code>、<code class="docutils literal notranslate"><span class="pre">download</span></code> または <code class="docutils literal notranslate"><span class="pre">wheel</span></code> コマンドの入力としてインストールレポートを受け入れる計画はありません；</span></p></li>
+<li><p data-translated="true"><span class="original-text">while the <code class="docutils literal notranslate"><span class="pre">--report</span></code> option and this format is a supported pip feature,
+it is <em>not</em> a PyPA interoperability standard and as such its evolution is governed by
+the pip processes and not the PyPA standardization processes.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><code class="docutils literal notranslate"><span class="pre">--report</span></code> オプションとこの形式はサポートされている pip 機能ですが、<em>PyPA 相互運用性標準</em>ではなく、その進化は pip プロセスによって管理され、PyPA 標準化プロセスによって管理されるものではありません。</span></p></li>
+</ul>
+</div>
+<section id="specification">
+<h2 data-translated="true"><span class="original-text">Specification<a class="headerlink" href="#specification" title="Link to this heading">¶</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">仕様<a class="headerlink" href="#specification" title="この見出しへのリンク">¶</a></span></h2>
+<p data-translated="true"><span class="original-text">The report is a JSON object with the following properties:</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">レポートは次のプロパティを持つJSONオブジェクトです:</span></p>
+<ul class="simple">
+<li><p data-translated="true"><span class="original-text"><code class="docutils literal notranslate"><span class="pre">version</span></code>: the string <code class="docutils literal notranslate"><span class="pre">1</span></code>. It will change only if
+and when backward incompatible changes are introduced, such as removing mandatory
+fields or changing the semantics or data type of existing fields. The introduction of
+backward incompatible changes will follow the usual pip processes such as the
+deprecation cycle or feature flags. Tools must check this field to ensure they support
+the corresponding version.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><code class="docutils literal notranslate"><span class="pre">version</span></code>: 文字列<code class="docutils literal notranslate"><span class="pre">1</span></code>。これは、必須フィールドの削除や既存フィールドの意味やデータ型の変更など、後方互換性のない変更が導入される場合にのみ変更されます。後方互換性のない変更の導入は、通常のpipプロセス（非推奨サイクルやフィーチャーフラグなど）に従います。ツールは、このフィールドをチェックして、対応するバージョンをサポートしていることを確認する必要があります。</span></p></li>
+<li><p data-translated="true"><span class="original-text"><code class="docutils literal notranslate"><span class="pre">pip_version</span></code>: a string with the version of pip used to produce the report.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><code class="docutils literal notranslate"><span class="pre">pip_version</span></code>: レポートを生成するために使用されたpipのバージョンを含む文字列。</span></p></li>
+<li><p data-translated="true"><span class="original-text"><code class="docutils literal notranslate"><span class="pre">install</span></code>: an array of <a class="reference internal" href="#installationreportitem"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">InstallationReportItem</span></code></span></a> representing
+the distribution packages (to be) installed.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><code class="docutils literal notranslate"><span class="pre">install</span></code>: インストールされる（予定の）配布パッケージを表す <a class="reference internal" href="#installationreportitem"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">InstallationReportItem</span></code></span></a> の配列。</span></p></li>
+<li><p data-translated="true"><span class="original-text"><code class="docutils literal notranslate"><span class="pre">environment</span></code>: an object describing the environment where the installation report was
+generated. See <a class="reference external" href="https://peps.python.org/pep-0508/#environment-markers#environment-markers">PEP 508 environment
+markers</a> for more information.
+Values have a string type.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><code class="docutils literal notranslate"><span class="pre">environment</span></code>: インストールレポートが生成された環境を説明するオブジェクトです。詳細については <a class="reference external" href="https://peps.python.org/pep-0508/#environment-markers#environment-markers">PEP 508 環境マーカー</a> を参照してください。値は文字列型です。</span></p></li>
+</ul>
+<p id="installationreportitem" data-translated="true"><span class="original-text">An <code class="docutils literal notranslate"><span class="pre">InstallationReportItem</span></code> is an object describing a (to be) installed distribution
+package with the following properties:</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><code class="docutils literal notranslate"><span class="pre">InstallationReportItem</span></code> は、次のプロパティを持つ（予定の）インストール配布パッケージを説明するオブジェクトです。</span></p>
+<ul>
+<li><p data-translated="true"><span class="original-text"><code class="docutils literal notranslate"><span class="pre">metadata</span></code>: the metadata of the distribution, converted to a JSON object according to
+the <a class="reference external" href="https://www.python.org/dev/peps/pep-0566/#json-compatible-metadata#json-compatible-metadata">PEP 566
+transformation</a>.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><code class="docutils literal notranslate"><span class="pre">metadata</span></code>: 配布のメタデータで、<a class="reference external" href="https://www.python.org/dev/peps/pep-0566/#json-compatible-metadata#json-compatible-metadata">PEP 566変換</a>に従ってJSONオブジェクトに変換されています。</span></p></li>
+<li><p data-translated="true"><span class="original-text"><code class="docutils literal notranslate"><span class="pre">is_direct</span></code>: <code class="docutils literal notranslate"><span class="pre">true</span></code> if the requirement was provided as, or constrained to, a direct
+URL reference. <code class="docutils literal notranslate"><span class="pre">false</span></code> if the requirements was provided as a name and version
+specifier.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><code class="docutils literal notranslate"><span class="pre">is_direct</span></code>: <code class="docutils literal notranslate"><span class="pre">true</span></code> は、要件が直接のURL参照として提供された、または制約された場合を示します。 <code class="docutils literal notranslate"><span class="pre">false</span></code> は、要件が名前とバージョンスペシファイアとして提供された場合を示します。</span></p></li>
+<li><p data-translated="true"><span class="original-text"><code class="docutils literal notranslate"><span class="pre">is_yanked</span></code>: <code class="docutils literal notranslate"><span class="pre">true</span></code> if the requirement was yanked from the index, but was still
+selected by pip conform to <a class="reference external" href="https://peps.python.org/pep-0592/#installers#installers">PEP 592</a>.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><code class="docutils literal notranslate"><span class="pre">is_yanked</span></code>: <code class="docutils literal notranslate"><span class="pre">true</span></code> は、要件がインデックスから引き抜かれたが、<a class="reference external" href="https://peps.python.org/pep-0592/#installers#installers">PEP 592</a> に従ってpipによってまだ選択された場合を示します。</span></p></li>
+<li><p data-translated="true"><span class="original-text"><code class="docutils literal notranslate"><span class="pre">download_info</span></code>: Information about the artifact (to be) downloaded for installation,
+using the <a class="reference external" href="https://packaging.python.org/en/latest/specifications/direct-url-data-structure/">direct URL data
+structure</a>.
+When <code class="docutils literal notranslate"><span class="pre">is_direct</span></code> is <code class="docutils literal notranslate"><span class="pre">true</span></code>, this field is the same as the
+<a class="reference external" href="https://packaging.python.org/en/latest/specifications/direct-url"><code class="docutils literal notranslate"><span class="pre">direct_url.json</span></code></a>
+metadata, otherwise it represents the URL of the artifact obtained from the index or
+<code class="docutils literal notranslate"><span class="pre">--find-links</span></code>.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><code class="docutils literal notranslate"><span class="pre">download_info</span></code>: インストールのためにダウンロードされる（予定の）アーティファクトに関する情報で、<a class="reference external" href="https://packaging.python.org/en/latest/specifications/direct-url-data-structure/">直接URLデータ構造</a>を使用します。 <code class="docutils literal notranslate"><span class="pre">is_direct</span></code> が <code class="docutils literal notranslate"><span class="pre">true</span></code> の場合、このフィールドは<a class="reference external" href="https://packaging.python.org/en/latest/specifications/direct-url"><code class="docutils literal notranslate"><span class="pre">direct_url.json</span></code></a> メタデータと同じですが、そうでない場合はインデックスまたは<code class="docutils literal notranslate"><span class="pre">--find-links</span></code>から取得したアーティファクトのURLを表します。</span></p>
+<div class="admonition note">
+<p class="admonition-title" data-translated="true"><span class="original-text">Note</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">注意</span></p>
+<p data-translated="true"><span class="original-text">For source archives, <code class="docutils literal notranslate"><span class="pre">download_info.archive_info.hashes</span></code> may
+be absent when the requirement was installed from the wheel cache
+and the cache entry was populated by an older pip version that did not
+record the origin URL of the downloaded artifact.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">ソースアーカイブの場合、<code class="docutils literal notranslate"><span class="pre">download_info.archive_info.hashes</span></code> は、要件がホイールキャッシュからインストールされ、キャッシュエントリがダウンロードされたアーティファクトの起源URLを記録しなかった古いpipバージョンによって populatedされた場合に存在しないことがあります。</span></p>
+</div>
+</li>
+<li><p data-translated="true"><span class="original-text"><code class="docutils literal notranslate"><span class="pre">requested</span></code>: <code class="docutils literal notranslate"><span class="pre">true</span></code> if the requirement was explicitly provided by the user, either
+directly via a command line argument or indirectly via a requirements file. <code class="docutils literal notranslate"><span class="pre">false</span></code>
+if the requirement was installed as a dependency of another requirement.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><code class="docutils literal notranslate"><span class="pre">requested</span></code>: <code class="docutils literal notranslate"><span class="pre">true</span></code> は、要件がユーザーによって明示的に提供された場合を示します。これは、コマンドライン引数を介して直接提供された場合、または要件ファイルを介して間接的に提供された場合です。 <code class="docutils literal notranslate"><span class="pre">false</span></code> は、要件が別の要件の依存関係としてインストールされた場合を示します。</span></p></li>
+<li><p data-translated="true"><span class="original-text"><code class="docutils literal notranslate"><span class="pre">requested_extras</span></code>: extras requested by the user. This field is only present when the
+<code class="docutils literal notranslate"><span class="pre">requested</span></code> field is true.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><code class="docutils literal notranslate"><span class="pre">requested_extras</span></code>: ユーザーによって要求されたextras。このフィールドは、<code class="docutils literal notranslate"><span class="pre">requested</span></code> フィールドがtrueのときのみ存在します。</span></p></li>
+</ul>
+</section>
+<section id="example">
+<h2 data-translated="true"><span class="original-text">Example<a class="headerlink" href="#example" title="Link to this heading">¶</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">例<a class="headerlink" href="#example" title="Link to this heading">¶</a></span></h2>
+<p data-translated="true"><span class="original-text">The following command:</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">次のコマンド:</span></p>
+<div class="highlight-console notranslate"><div class="highlight"><pre id="codecell0"><span></span><span class="go">pip install \</span>
+<span class="go">  --ignore-installed --dry-run --quiet \</span>
+<span class="go">  --report - \</span>
+<span class="go">  "pydantic&gt;=1.9" git+https://github.com/pypa/packaging@main</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell0">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+<p data-translated="true"><span class="original-text">will produce an output similar to this (metadata abriged for brevity):</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">は、次のような出力を生成します（メタデータは簡潔さのために省略されています）:</span></p>
+<div class="highlight-json notranslate"><div class="highlight"><pre id="codecell1"><span></span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"pip_version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"22.2"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"install"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"download_info"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://files.pythonhosted.org/packages/a4/0c/fbaa7319dcb5eecd3484686eb5a5c5702a6445adb566f01aee6de3369bc4/pydantic-1.9.1-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"archive_info"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">          </span><span class="nt">"hashes"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="nt">"sha256"</span><span class="p">:</span><span class="w"> </span><span class="s2">"18f3e912f9ad1bdec27fb06b8198a2ccc32f201e24174cec1b3424dda605a310"</span>
+<span class="w">          </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">      </span><span class="p">},</span>
+<span class="w">      </span><span class="nt">"is_direct"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"is_yanked"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"requested"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"metadata"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"pydantic"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1.9.1"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"requires_dist"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">          </span><span class="s2">"typing-extensions (&gt;=3.7.4.3)"</span><span class="p">,</span>
+<span class="w">          </span><span class="s2">"dataclasses (&gt;=0.6) ; python_version &lt; \"3.7\""</span><span class="p">,</span>
+<span class="w">          </span><span class="s2">"python-dotenv (&gt;=0.10.4) ; extra == 'dotenv'"</span><span class="p">,</span>
+<span class="w">          </span><span class="s2">"email-validator (&gt;=1.0.3) ; extra == 'email'"</span>
+<span class="w">        </span><span class="p">],</span>
+<span class="w">        </span><span class="nt">"requires_python"</span><span class="p">:</span><span class="w"> </span><span class="s2">"&gt;=3.6.1"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"provides_extra"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">          </span><span class="s2">"dotenv"</span><span class="p">,</span>
+<span class="w">          </span><span class="s2">"email"</span>
+<span class="w">        </span><span class="p">]</span>
+<span class="w">      </span><span class="p">}</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"download_info"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://github.com/pypa/packaging"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"vcs_info"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">          </span><span class="nt">"vcs"</span><span class="p">:</span><span class="w"> </span><span class="s2">"git"</span><span class="p">,</span>
+<span class="w">          </span><span class="nt">"requested_revision"</span><span class="p">:</span><span class="w"> </span><span class="s2">"main"</span><span class="p">,</span>
+<span class="w">          </span><span class="nt">"commit_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"4f42225e91a0be634625c09e84dd29ea82b85e27"</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">      </span><span class="p">},</span>
+<span class="w">      </span><span class="nt">"is_direct"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"is_yanked"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"requested"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"metadata"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"packaging"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"21.4.dev0"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"requires_dist"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">          </span><span class="s2">"pyparsing (!=3.0.5,&gt;=2.0.2)"</span>
+<span class="w">        </span><span class="p">],</span>
+<span class="w">        </span><span class="nt">"requires_python"</span><span class="p">:</span><span class="w"> </span><span class="s2">"&gt;=3.7"</span>
+<span class="w">      </span><span class="p">}</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"download_info"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://files.pythonhosted.org/packages/6c/10/a7d0fa5baea8fe7b50f448ab742f26f52b80bfca85ac2be9d35cdd9a3246/pyparsing-3.0.9-py3-none-any.whl"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"archive_info"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">          </span><span class="nt">"hashes"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="nt">"sha256"</span><span class="p">:</span><span class="w"> </span><span class="s2">"5026bae9a10eeaefb61dab2f09052b9f4307d44aee4eda64b309723d8d206bbc"</span>
+<span class="w">          </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">      </span><span class="p">},</span>
+<span class="w">      </span><span class="nt">"is_direct"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"requested"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"metadata"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"pyparsing"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"3.0.9"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"requires_dist"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">          </span><span class="s2">"railroad-diagrams ; extra == \"diagrams\""</span><span class="p">,</span>
+<span class="w">          </span><span class="s2">"jinja2 ; extra == \"diagrams\""</span>
+<span class="w">        </span><span class="p">],</span>
+<span class="w">        </span><span class="nt">"requires_python"</span><span class="p">:</span><span class="w"> </span><span class="s2">"&gt;=3.6.8"</span>
+<span class="w">      </span><span class="p">}</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"download_info"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://files.pythonhosted.org/packages/75/e1/932e06004039dd670c9d5e1df0cd606bf46e29a28e65d5bb28e894ea29c9/typing_extensions-4.2.0-py3-none-any.whl"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"archive_info"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">          </span><span class="nt">"hashes"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="nt">"sha256"</span><span class="p">:</span><span class="w"> </span><span class="s2">"6657594ee297170d19f67d55c05852a874e7eb634f4f753dbd667855e07c1708"</span>
+<span class="w">          </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">      </span><span class="p">},</span>
+<span class="w">      </span><span class="nt">"is_direct"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"requested"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"metadata"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"typing_extensions"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"4.2.0"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"requires_python"</span><span class="p">:</span><span class="w"> </span><span class="s2">"&gt;=3.7"</span>
+<span class="w">      </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">],</span>
+<span class="w">  </span><span class="nt">"environment"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"implementation_name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"cpython"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"implementation_version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"3.10.5"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"os_name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"posix"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"platform_machine"</span><span class="p">:</span><span class="w"> </span><span class="s2">"x86_64"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"platform_release"</span><span class="p">:</span><span class="w"> </span><span class="s2">"5.13-generic"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"platform_system"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Linux"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"platform_version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"..."</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"python_full_version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"3.10.5"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"platform_python_implementation"</span><span class="p">:</span><span class="w"> </span><span class="s2">"CPython"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"python_version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"3.10"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"sys_platform"</span><span class="p">:</span><span class="w"> </span><span class="s2">"linux"</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell1">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+</section>
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          <a class="next-page" href="../inspect-report/index.html">
+              <div class="page-info">
+                <div class="context">
+                  <span>Next</span>
+                </div>
+                <div class="title"><code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">inspect</span></code> JSON output specification</div>
+              </div>
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+            </a>
+          <a class="prev-page" href="../requirements-file-format/index.html">
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+              <div class="page-info">
+                <div class="context">
+                  <span>Previous</span>
+                </div>
+                
+                <div class="title">Requirements File Format</div>
+                
+              </div>
+            </a>
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">
+                <a href="../../copyright/index.html">Copyright</a> © The pip developers
+            </div>
+            Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
+            
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">Installation Report</a><ul>
+<li data-translated="true"><span class="original-text"><a class="reference internal" href="#specification">Specification</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="#specification">仕様</a></span></li>
+<li data-translated="true"><span class="original-text"><a class="reference internal" href="#example">Example</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="#example">例</a></span></li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div><script src="../../_static/documentation_options.js%253Fv=9365a088"></script>
+    <script src="../../_static/doctools.js%253Fv=9a2dae69"></script>
+    <script src="../../_static/sphinx_highlight.js%253Fv=dc90522c"></script>
+    <script src="../../_static/scripts/furo.js%253Fv=46bd48cc"></script>
+    <script src="../../_static/clipboard.min.js%253Fv=a7894cd8"></script>
+    <script src="../../_static/copybutton.js%253Fv=80126f2a"></script>
+    <script src="../../_static/tabs.js%253Fv=3ee01567"></script>
+    
+<button id="ai-toggle-btn">原文を表示</button><script>
+                document.getElementById('ai-toggle-btn').onclick = function() {
+                    const body = document.body;
+                    const btn = document.getElementById('ai-toggle-btn');
+                    const currentMode = body.getAttribute('data-view-mode');
+                    if (currentMode === 'translation-only') {
+                        body.removeAttribute('data-view-mode');
+                        btn.textContent = '原文を非表示';
+                    } else {
+                        body.setAttribute('data-view-mode', 'translation-only');
+                        btn.textContent = '原文を表示';
+                    }
+                };
+            </script></body></html>

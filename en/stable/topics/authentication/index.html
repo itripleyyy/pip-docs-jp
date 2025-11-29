@@ -1,0 +1,642 @@
+<!DOCTYPE html><html class="" lang="en" data-content_root="../../" data-readthedocs-tool="sphinx" data-readthedocs-tool-theme="furo"><head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="search" title="Search" href="../../search/index.html"><link rel="copyright" title="Copyright" href="../../copyright/index.html"><link rel="next" title="Caching" href="../caching/index.html"><link rel="prev" title="Topic Guides" href="../index.html">
+
+    <!-- Generated with Sphinx 7.4.7 and Furo 2025.09.25 -->
+        <title>Authentication - pip documentation v25.3</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css%253Fv=d111a655.css">
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/furo.css%253Fv=580074bf.css">
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css%253Fv=76b2166b.css">
+    <link rel="stylesheet" type="text/css" href="../../_static/tabs.css%253Fv=4c969af8.css">
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/furo-extensions.css%253Fv=8dab3a3b.css">
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #f2f2f2;
+  --color-code-foreground: #1e1e1e;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+      }
+    }
+  }
+</style><script async="" type="text/javascript" src="../../../../_/static/javascript/readthedocs-addons.js"></script><meta name="readthedocs-project-slug" content="pip"><meta name="readthedocs-version-slug" content="stable"><meta name="readthedocs-resolver-filename" content="/topics/authentication/"><meta name="readthedocs-http-status" content="200"><style id="ai-toggle-style">
+                .original-text { transition: opacity 0.3s; }
+                body[data-view-mode="translation-only"] .original-text { display: none !important; }
+                
+                #ai-toggle-btn {
+                    position: fixed;
+                    bottom: 20px;
+                    right: 20px;
+                    z-index: 9999;
+                    background: #007bff;
+                    color: white;
+                    border: none;
+                    border-radius: 50px;
+                    padding: 10px 20px;
+                    font-family: sans-serif;
+                    font-size: 14px;
+                    cursor: pointer;
+                    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+                    transition: transform 0.2s, background 0.2s;
+                }
+                #ai-toggle-btn:hover { transform: scale(1.05); background: #0056b3; }
+                #ai-toggle-btn:active { transform: scale(0.95); }
+            </style></head>
+  <body data-theme="auto" data-view-mode="translation-only">
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"></path>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z"></path>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"></path>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"></line>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"></line>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"></line>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"></line>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"></line>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"></line>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"></line>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"></line>
+      <circle cx="14.5" cy="9.55" r="3.6"></circle>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"></path>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"></line>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"></line>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"></line>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"></line>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"></line>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"></line>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"></line>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"></line>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"></circle>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4"></path>
+      <path d="M13.5 6.5l4 4"></path>
+      <path d="M20 21l2 -2l-2 -2"></path>
+      <path d="M17 17l-2 2l2 2"></path>
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0"></path>
+      <path d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008"></path>
+      <path d="M20 21l2 -2l-2 -2"></path>
+      <path d="M17 17l-2 2l2 2"></path>
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="../../index.html"><div class="brand">pip documentation v25.3</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="../../index.html">
+  
+  <span class="sidebar-brand-text">pip documentation v25.3</span>
+  
+</a><form class="sidebar-search-container" method="get" action="../../search/index.html" role="search">
+  <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <ul class="current">
+<li class="toctree-l1" data-translated="true"><span class="original-text"><a class="reference internal" href="../../getting-started/index.html">Getting Started</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../getting-started/index.html">はじめに</a></span></li>
+<li class="toctree-l1" data-translated="true"><span class="original-text"><a class="reference internal" href="../../installation/index.html">Installation</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../installation/index.html">インストール</a></span></li>
+<li class="toctree-l1" data-translated="true"><span class="original-text"><a class="reference internal" href="../../user_guide/index.html">User Guide</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../user_guide/index.html">ユーザーガイド</a></span></li>
+<li class="toctree-l1 current has-children"><a class="reference internal" href="../index.html">Topic Guides</a><input aria-label="Toggle navigation of Topic Guides" checked="" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l2 current current-page" data-translated="true"><span class="original-text"><a class="current reference internal" href="#">Authentication</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="current reference internal" href="#">認証</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../caching/index.html">Caching</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../caching/index.html">キャッシング</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../configuration/index.html">Configuration</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../configuration/index.html">設定</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../dependency-resolution/index.html">Dependency Resolution</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../dependency-resolution/index.html">依存関係の解決</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../more-dependency-resolution/index.html">More on Dependency Resolution</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../more-dependency-resolution/index.html">依存関係の解決についての詳細</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../https-certificates/index.html">HTTPS Certificates</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../https-certificates/index.html">HTTPS証明書</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../local-project-installs/index.html">Local project installs</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../local-project-installs/index.html">ローカルプロジェクトのインストール</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../repeatable-installs/index.html">Repeatable Installs</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../repeatable-installs/index.html">再現可能なインストール</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../secure-installs/index.html">Secure installs</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../secure-installs/index.html">安全なインストール</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../vcs-support/index.html">VCS Support</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../vcs-support/index.html">VCSサポート</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../python-option/index.html">Managing a different Python interpreter</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../python-option/index.html">異なるPythonインタプリタの管理</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../workflow/index.html">Pip is not a workflow management tool</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../workflow/index.html">Pipはワークフロー管理ツールではありません</a></span></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../reference/index.html">Reference</a><input aria-label="Toggle navigation of Reference" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"><label for="toctree-checkbox-2"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../reference/build-system/index.html">Build System Interface</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../reference/build-system/index.html">ビルドシステムインターフェース</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../reference/requirement-specifiers/index.html">Requirement Specifiers</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../reference/requirement-specifiers/index.html">要件指定子</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../reference/requirements-file-format/index.html">Requirements File Format</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../reference/requirements-file-format/index.html">要件ファイルフォーマット</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../reference/installation-report/index.html">Installation Report</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../reference/installation-report/index.html">インストールレポート</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../reference/inspect-report/index.html"><code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">inspect</span></code> JSON output specification</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../reference/inspect-report/index.html"><code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">inspect</span></code> JSON出力仕様</a></span></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../cli/index.html">Commands</a><input aria-label="Toggle navigation of Commands" class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" role="switch" type="checkbox"><label for="toctree-checkbox-3"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../cli/pip/index.html">pip</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../cli/pip/index.html">pip</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../cli/pip_install/index.html">pip install</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../cli/pip_install/index.html">pip install</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../cli/pip_uninstall/index.html">pip uninstall</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../cli/pip_uninstall/index.html">pip uninstall</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../cli/pip_inspect/index.html">pip inspect</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../cli/pip_inspect/index.html">pip inspect</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../cli/pip_list/index.html">pip list</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../cli/pip_list/index.html">pip list</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../cli/pip_show/index.html">pip show</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../cli/pip_show/index.html">pip show</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../cli/pip_freeze/index.html">pip freeze</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../cli/pip_freeze/index.html">pip freeze</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../cli/pip_check/index.html">pip check</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../cli/pip_check/index.html">pip check</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../cli/pip_lock/index.html">pip lock</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../cli/pip_lock/index.html">pip lock</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../cli/pip_download/index.html">pip download</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../cli/pip_download/index.html">pip download</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../cli/pip_wheel/index.html">pip wheel</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../cli/pip_wheel/index.html">pip wheel</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../cli/pip_hash/index.html">pip hash</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../cli/pip_hash/index.html">pip hash</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../cli/pip_search/index.html">pip search</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../cli/pip_search/index.html">pip search</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../cli/pip_index/index.html">pip index</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../cli/pip_index/index.html">pip index</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../cli/pip_cache/index.html">pip cache</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../cli/pip_cache/index.html">pip cache</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../cli/pip_config/index.html">pip config</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../cli/pip_config/index.html">pip config</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../cli/pip_debug/index.html">pip debug</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../cli/pip_debug/index.html">pip debug</a></span></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading" data-translated="true"><span class="original-text"><span class="caption-text">Project</span></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><span class="caption-text">プロジェクト</span></span></p>
+<ul>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../development/index.html">Development</a><input aria-label="Toggle navigation of Development" class="toctree-checkbox" id="toctree-checkbox-4" name="toctree-checkbox-4" role="switch" type="checkbox"><label for="toctree-checkbox-4"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../development/getting-started/index.html">Getting Started</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../development/getting-started/index.html">はじめに</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../development/contributing/index.html">Contributing</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../development/contributing/index.html">貢献</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../development/ci/index.html">Continuous Integration</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../development/ci/index.html">継続的インテグレーション</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../development/issue-triage/index.html">Issue Triage</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../development/issue-triage/index.html">課題トリアージ</a></span></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../development/architecture/index.html">Architecture of pip’s internals</a><input aria-label="Toggle navigation of Architecture of pip’s internals" class="toctree-checkbox" id="toctree-checkbox-5" name="toctree-checkbox-5" role="switch" type="checkbox"><label for="toctree-checkbox-5"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3" data-translated="true"><span class="original-text"><a class="reference internal" href="../../development/architecture/overview/index.html">Broad functionality overview</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../development/architecture/overview/index.html">広範な機能の概要</a></span></li>
+<li class="toctree-l3" data-translated="true"><span class="original-text"><a class="reference internal" href="../../development/architecture/anatomy/index.html">Repository anatomy &amp; directory structure</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../development/architecture/anatomy/index.html">リポジトリの構造とディレクトリ構造</a></span></li>
+<li class="toctree-l3" data-translated="true"><span class="original-text"><a class="reference internal" href="../../development/architecture/configuration-files/index.html">Configuration File Handling</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../development/architecture/configuration-files/index.html">設定ファイルの取り扱い</a></span></li>
+<li class="toctree-l3" data-translated="true"><span class="original-text"><a class="reference internal" href="../../development/architecture/package-finding/index.html">Finding and choosing files (<code class="docutils literal notranslate"><span class="pre">index</span></code> and <code class="docutils literal notranslate"><span class="pre">PackageFinder</span></code>)</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../development/architecture/package-finding/index.html">ファイルの検索と選択 (<code class="docutils literal notranslate"><span class="pre">index</span></code> と <code class="docutils literal notranslate"><span class="pre">PackageFinder</span></code>)</a></span></li>
+<li class="toctree-l3" data-translated="true"><span class="original-text"><a class="reference internal" href="../../development/architecture/command-line-interface/index.html">Command Line Interface</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../development/architecture/command-line-interface/index.html">コマンドラインインターフェース</a></span></li>
+<li class="toctree-l3" data-translated="true"><span class="original-text"><a class="reference internal" href="../../development/architecture/upgrade-options/index.html">Options that control the installation process</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../development/architecture/upgrade-options/index.html">インストールプロセスを制御するオプション</a></span></li>
+</ul>
+</li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../development/release-process/index.html">Release process</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../development/release-process/index.html">リリースプロセス</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../development/vendoring-policy/index.html">Vendoring Policy</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../development/vendoring-policy/index.html">ベンダリングポリシー</a></span></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../ux-research-design/index.html">UX Research &amp; Design</a><input aria-label="Toggle navigation of UX Research &amp; Design" class="toctree-checkbox" id="toctree-checkbox-6" name="toctree-checkbox-6" role="switch" type="checkbox"><label for="toctree-checkbox-6"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../ux-research-design/contribute/index.html">How to Contribute</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../ux-research-design/contribute/index.html">貢献する方法</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../ux-research-design/guidance/index.html">UX Guidance</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../ux-research-design/guidance/index.html">UX ガイダンス</a></span></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../ux-research-design/research-results/index.html">UX Research Results</a><input aria-label="Toggle navigation of UX Research Results" class="toctree-checkbox" id="toctree-checkbox-7" name="toctree-checkbox-7" role="switch" type="checkbox"><label for="toctree-checkbox-7"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3" data-translated="true"><span class="original-text"><a class="reference internal" href="../../ux-research-design/research-results/about-our-users/index.html">About pip’s Users</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../ux-research-design/research-results/about-our-users/index.html">pipのユーザーについて</a></span></li>
+<li class="toctree-l3" data-translated="true"><span class="original-text"><a class="reference internal" href="../../ux-research-design/research-results/mental-models/index.html">How Users Understand pip</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../ux-research-design/research-results/mental-models/index.html">ユーザーがpipを理解する方法</a></span></li>
+<li class="toctree-l3" data-translated="true"><span class="original-text"><a class="reference internal" href="../../ux-research-design/research-results/users-and-security/index.html">How pip users think about security</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../ux-research-design/research-results/users-and-security/index.html">pipユーザーのセキュリティに対する考え方</a></span></li>
+<li class="toctree-l3" data-translated="true"><span class="original-text"><a class="reference internal" href="../../ux-research-design/research-results/ci-cd/index.html">How pip is used in interactive environments (i.e. CI, CD)</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../ux-research-design/research-results/ci-cd/index.html">インタラクティブな環境（CI、CD）でのpipの使用方法</a></span></li>
+<li class="toctree-l3" data-translated="true"><span class="original-text"><a class="reference internal" href="../../ux-research-design/research-results/personas/index.html">pip Personas</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../ux-research-design/research-results/personas/index.html">pip ペルソナ</a></span></li>
+<li class="toctree-l3" data-translated="true"><span class="original-text"><a class="reference internal" href="../../ux-research-design/research-results/prioritizing-features/index.html">Prioritizing pip Features</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../ux-research-design/research-results/prioritizing-features/index.html">pip 機能の優先順位付け</a></span></li>
+<li class="toctree-l3" data-translated="true"><span class="original-text"><a class="reference internal" href="../../ux-research-design/research-results/override-conflicting-dependencies/index.html">Providing an override to install packages with conflicting dependencies</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../ux-research-design/research-results/override-conflicting-dependencies/index.html">依存関係の競合を解決するためのオーバーライドの提供</a></span></li>
+<li class="toctree-l3" data-translated="true"><span class="original-text"><a class="reference internal" href="../../ux-research-design/research-results/pip-force-reinstall/index.html">pip --force-reinstall</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../ux-research-design/research-results/pip-force-reinstall/index.html">pip --force-reinstall</a></span></li>
+<li class="toctree-l3" data-translated="true"><span class="original-text"><a class="reference internal" href="../../ux-research-design/research-results/pip-search/index.html">pip search</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../ux-research-design/research-results/pip-search/index.html">pip search</a></span></li>
+<li class="toctree-l3" data-translated="true"><span class="original-text"><a class="reference internal" href="../../ux-research-design/research-results/pip-upgrade-conflict/index.html">pip Upgrade Conflict</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../ux-research-design/research-results/pip-upgrade-conflict/index.html">pipアップグレードの競合</a></span></li>
+<li class="toctree-l3" data-translated="true"><span class="original-text"><a class="reference internal" href="../../ux-research-design/research-results/improving-pips-documentation/index.html">Improving pip’s Documentation</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../ux-research-design/research-results/improving-pips-documentation/index.html">pipのドキュメントの改善</a></span></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1" data-translated="true"><span class="original-text"><a class="reference internal" href="../../news/index.html">Changelog</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../news/index.html">変更履歴</a></span></li>
+<li class="toctree-l1" data-translated="true"><span class="original-text"><a class="reference external" href="https://github.com/pypa/.github/blob/main/CODE_OF_CONDUCT.md">Code of Conduct</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference external" href="https://github.com/pypa/.github/blob/main/CODE_OF_CONDUCT.md">行動規範</a></span></li>
+<li class="toctree-l1" data-translated="true"><span class="original-text"><a class="reference external" href="https://github.com/pypa/pip">GitHub</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference external" href="https://github.com/pypa/pip">GitHub</a></span></li>
+</ul>
+
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          <div class="view-this-page">
+  <a class="muted-link" href="../../_sources/topics/authentication.md.txt" title="View this page">
+    <svg><use href="#svg-eye"></use></svg>
+    <span class="visually-hidden">View this page</span>
+  </a>
+</div>
+<div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <section id="authentication">
+<h1 data-translated="true"><span class="original-text">Authentication<a class="headerlink" href="#authentication" title="Link to this heading">¶</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">認証<a class="headerlink" href="#authentication" title="Link to this heading">¶</a></span></h1>
+<section id="basic-http-authentication">
+<h2 data-translated="true"><span class="original-text">Basic HTTP authentication<a class="headerlink" href="#basic-http-authentication" title="Link to this heading">¶</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">基本HTTP認証<a class="headerlink" href="#basic-http-authentication" title="Link to this heading">¶</a></span></h2>
+<p data-translated="true"><span class="original-text">pip supports basic HTTP-based authentication credentials. This is done by
+providing the username (and optionally password) in the URL:</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">pipは基本的なHTTPベースの認証情報をサポートしています。これは、URLにユーザー名（オプションでパスワードも）を提供することで行われます:</span></p>
+<div class="highlight-default notranslate"><div class="highlight"><pre id="codecell0"><span></span><span class="n">https</span><span class="p">:</span><span class="o">//</span><span class="n">username</span><span class="p">:</span><span class="n">password</span><span class="nd">@pypi</span><span class="o">.</span><span class="n">company</span><span class="o">.</span><span class="n">com</span><span class="o">/</span><span class="n">simple</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell0">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+<p data-translated="true"><span class="original-text">For indexes that only require single-part authentication tokens, provide the
+token as the “username” and do not provide a password:</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">単一部分の認証トークンのみを必要とするインデックスの場合、トークンを「ユーザー名」として提供し、パスワードは提供しないでください:</span></p>
+<div class="highlight-default notranslate"><div class="highlight"><pre id="codecell1"><span></span><span class="n">https</span><span class="p">:</span><span class="o">//</span><span class="mi">0123456789</span><span class="n">abcdef</span><span class="nd">@pypi</span><span class="o">.</span><span class="n">company</span><span class="o">.</span><span class="n">com</span><span class="o">/</span><span class="n">simple</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell1">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+<section id="percent-encoding-special-characters">
+<h3 data-translated="true"><span class="original-text">Percent-encoding special characters<a class="headerlink" href="#percent-encoding-special-characters" title="Link to this heading">¶</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">特殊文字のパーセントエンコーディング<a class="headerlink" href="#percent-encoding-special-characters" title="Link to this heading">¶</a></span></h3>
+<div class="versionadded">
+<p data-translated="true"><span class="original-text"><span class="versionmodified added">Added in version 10.0.</span></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><span class="versionmodified added">バージョン10.0で追加されました。</span></span></p>
+</div>
+<p data-translated="true"><span class="original-text">Certain special characters are not valid in the credential part of a URL.
+If the user or password part of your login credentials contain any of these
+<a class="reference external" href="https://en.wikipedia.org/wiki/Percent-encoding#Percent-encoding_reserved_characters#Percent-encoding_reserved_characters">special characters</a>, then they must be percent-encoded. As an
+example, for a user with username <code class="docutils literal notranslate"><span class="pre">user</span></code> and password <code class="docutils literal notranslate"><span class="pre">he//o</span></code> accessing a
+repository at <code class="docutils literal notranslate"><span class="pre">pypi.company.com/simple</span></code>, the URL with credentials would look
+like:</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">特定の特殊文字は、URLの認証情報部分では無効です。ログイン認証情報のユーザーまたはパスワード部分にこれらの<a class="reference external" href="https://en.wikipedia.org/wiki/Percent-encoding#Percent-encoding_reserved_characters#Percent-encoding_reserved_characters">特殊文字</a>が含まれている場合、それらはパーセントエンコードする必要があります。例えば、ユーザー名が<code class="docutils literal notranslate"><span class="pre">user</span></code>で、パスワードが<code class="docutils literal notranslate"><span class="pre">he//o</span></code>のユーザーが<code class="docutils literal notranslate"><span class="pre">pypi.company.com/simple</span></code>のリポジトリにアクセスする場合、認証情報を含むURLは次のようになります:</span></p>
+<div class="highlight-default notranslate"><div class="highlight"><pre id="codecell2"><span></span><span class="n">https</span><span class="p">:</span><span class="o">//</span><span class="n">user</span><span class="p">:</span><span class="n">he</span><span class="o">%</span><span class="mi">2</span><span class="n">F</span><span class="o">%</span><span class="mi">2</span><span class="n">Fo</span><span class="nd">@pypi</span><span class="o">.</span><span class="n">company</span><span class="o">.</span><span class="n">com</span><span class="o">/</span><span class="n">simple</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell2">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+</section>
+</section>
+<section id="netrc-support">
+<h2 data-translated="true"><span class="original-text">netrc support<a class="headerlink" href="#netrc-support" title="Link to this heading">¶</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">netrcサポート<a class="headerlink" href="#netrc-support" title="Link to this heading">¶</a></span></h2>
+<p data-translated="true"><span class="original-text">pip supports loading credentials from a user’s <code class="docutils literal notranslate"><span class="pre">.netrc</span></code> file. If no credentials
+are part of the URL, pip will attempt to get authentication credentials for the
+URL’s hostname from the user’s <code class="docutils literal notranslate"><span class="pre">.netrc</span></code> file. This behaviour comes from the
+underlying use of <a class="reference external" href="https://pypi.org/project/requests">requests</a>, which in turn delegates it to the
+<a class="reference external" href="https://docs.python.org/3/library/netrc.html">Python standard library’s <code class="docutils literal notranslate"><span class="pre">netrc</span></code> module</a>.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">pipはユーザーの<code class="docutils literal notranslate"><span class="pre">.netrc</span></code>ファイルから認証情報を読み込むことをサポートしています。URLに認証情報が含まれていない場合、pipはユーザーの<code class="docutils literal notranslate"><span class="pre">.netrc</span></code>ファイルからURLのホスト名に対する認証情報を取得しようとします。この動作は、基盤となる<a class="reference external" href="https://pypi.org/project/requests">requests</a>の使用から来ており、さらに<a class="reference external" href="https://docs.python.org/3/library/netrc.html">Python標準ライブラリの<code class="docutils literal notranslate"><span class="pre">netrc</span></code>モジュール</a>に委任されています。</span></p>
+<div class="admonition note">
+<p class="admonition-title" data-translated="true"><span class="original-text">Note</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">注意</span></p>
+<p data-translated="true"><span class="original-text">As mentioned in the <a class="reference external" href="https://docs.python.org/3/library/netrc.html">standard library documentation for netrc</a>,
+only ASCII characters are allowed in <code class="docutils literal notranslate"><span class="pre">.netrc</span></code> files. Whitespace and
+non-printable characters are not allowed in passwords.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference external" href="https://docs.python.org/3/library/netrc.html">netrcの標準ライブラリドキュメント</a>に記載されているように、<code class="docutils literal notranslate"><span class="pre">.netrc</span></code>ファイルにはASCII文字のみが許可されています。パスワードには空白や非表示文字は使用できません。</span></p>
+</div>
+<p data-translated="true"><span class="original-text">Below is an example <code class="docutils literal notranslate"><span class="pre">.netrc</span></code>, for the host <code class="docutils literal notranslate"><span class="pre">example.com</span></code>, with a user named
+<code class="docutils literal notranslate"><span class="pre">daniel</span></code>, using the password <code class="docutils literal notranslate"><span class="pre">qwerty</span></code>:</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">以下は、ユーザー名が<code class="docutils literal notranslate"><span class="pre">daniel</span></code>で、パスワードが<code class="docutils literal notranslate"><span class="pre">qwerty</span></code>のホスト<code class="docutils literal notranslate"><span class="pre">example.com</span></code>の<code class="docutils literal notranslate"><span class="pre">.netrc</span></code>の例です。</span></p>
+<div class="highlight-default notranslate"><div class="highlight"><pre id="codecell3"><span></span><span class="n">machine</span> <span class="n">example</span><span class="o">.</span><span class="n">com</span>
+<span class="n">login</span> <span class="n">daniel</span>
+<span class="n">password</span> <span class="n">qwerty</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell3">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+<p data-translated="true"><span class="original-text">More information about the <code class="docutils literal notranslate"><span class="pre">.netrc</span></code> file format can be found in the GNU <a class="reference external" href="https://www.gnu.org/software/inetutils/manual/html_node/The-_002enetrc-file.html"><code class="docutils literal notranslate"><span class="pre">ftp</span></code>
+man pages</a>.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><code class="docutils literal notranslate"><span class="pre">.netrc</span></code>ファイル形式に関する詳細は、GNUの<a class="reference external" href="https://www.gnu.org/software/inetutils/manual/html_node/The-_002enetrc-file.html"><code class="docutils literal notranslate"><span class="pre">ftp</span></code>マニュアルページ</a>で見つけることができます。</span></p>
+</section>
+<section id="keyring-support">
+<h2 data-translated="true"><span class="original-text">Keyring Support<a class="headerlink" href="#keyring-support" title="Link to this heading">¶</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">Keyringサポート<a class="headerlink" href="#keyring-support" title="この見出しへのリンク">¶</a></span></h2>
+<p data-translated="true"><span class="original-text">pip supports loading credentials stored in your keyring using the
+<a class="reference external" href="https://pypi.org/project/keyring">keyring</a> library, which can be enabled py passing <code class="docutils literal notranslate"><span class="pre">--keyring-provider</span></code>
+with a value of <code class="docutils literal notranslate"><span class="pre">auto</span></code>, <code class="docutils literal notranslate"><span class="pre">disabled</span></code>, <code class="docutils literal notranslate"><span class="pre">import</span></code>, or <code class="docutils literal notranslate"><span class="pre">subprocess</span></code>. The default
+value <code class="docutils literal notranslate"><span class="pre">auto</span></code> respects <code class="docutils literal notranslate"><span class="pre">--no-input</span></code> and does not query keyring at all if the option
+is used; otherwise it tries the <code class="docutils literal notranslate"><span class="pre">import</span></code>, <code class="docutils literal notranslate"><span class="pre">subprocess</span></code>, and <code class="docutils literal notranslate"><span class="pre">disabled</span></code>
+providers (in this order) and uses the first one that works.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">pipは、<a class="reference external" href="https://pypi.org/project/keyring">keyring</a>ライブラリを使用して、キーチェーンに保存された資格情報を読み込むことをサポートしています。これは、<code class="docutils literal notranslate"><span class="pre">--keyring-provider</span></code>を使用して<code class="docutils literal notranslate"><span class="pre">auto</span></code>、<code class="docutils literal notranslate"><span class="pre">disabled</span></code>、<code class="docutils literal notranslate"><span class="pre">import</span></code>、または<code class="docutils literal notranslate"><span class="pre">subprocess</span></code>の値を指定することで有効にできます。デフォルト値<code class="docutils literal notranslate"><span class="pre">auto</span></code>は<code class="docutils literal notranslate"><span class="pre">--no-input</span></code>を尊重し、オプションが使用されている場合はキーチェーンに問い合わせません。それ以外の場合は、<code class="docutils literal notranslate"><span class="pre">import</span></code>、<code class="docutils literal notranslate"><span class="pre">subprocess</span></code>、および<code class="docutils literal notranslate"><span class="pre">disabled</span></code>プロバイダー（この順序で）を試し、機能する最初のものを使用します。</span></p>
+<section id="configuring-pip-s-keyring-usage">
+<h3 data-translated="true"><span class="original-text">Configuring pip’s keyring usage<a class="headerlink" href="#configuring-pip-s-keyring-usage" title="Link to this heading">¶</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">pipのキーチェーン使用の設定<a class="headerlink" href="#configuring-pip-s-keyring-usage" title="この見出しへのリンク">¶</a></span></h3>
+<p data-translated="true"><span class="original-text">Since the keyring configuration is likely system-wide, a more common way to
+configure its usage would be to use a configuration instead:</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">キーチェーンの設定はシステム全体に及ぶ可能性が高いため、その使用を設定する一般的な方法は、代わりに設定を使用することです。</span></p>
+<div class="admonition seealso">
+<p class="admonition-title" data-translated="true"><span class="original-text">See also</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">関連情報</span></p>
+<p data-translated="true"><span class="original-text"><a class="reference internal" href="../configuration/index.html"><span class="doc">Configuration</span></a> describes how pip configuration works.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../configuration/index.html"><span class="doc">設定</span></a>は、pipの設定がどのように機能するかを説明しています。</span></p>
+</div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre id="codecell4"><span></span>$<span class="w"> </span>pip<span class="w"> </span>config<span class="w"> </span><span class="nb">set</span><span class="w"> </span>--global<span class="w"> </span>global.keyring-provider<span class="w"> </span>subprocess
+
+<span class="c1"># A different user on the same system which has PYTHONPATH configured and and</span>
+<span class="c1"># wanting to use keyring installed that way could then run</span>
+$<span class="w"> </span>pip<span class="w"> </span>config<span class="w"> </span><span class="nb">set</span><span class="w"> </span>--user<span class="w"> </span>global.keyring-provider<span class="w"> </span>import
+
+<span class="c1"># For a specific virtual environment you might want to use disable it again</span>
+<span class="c1"># because you will only be using PyPI and the private repo (and mirror)</span>
+<span class="c1"># requires 2FA with a keycard and a pincode</span>
+$<span class="w"> </span>pip<span class="w"> </span>config<span class="w"> </span><span class="nb">set</span><span class="w"> </span>--site<span class="w"> </span>global.index<span class="w"> </span>https://pypi.org/simple
+$<span class="w"> </span>pip<span class="w"> </span>config<span class="w"> </span><span class="nb">set</span><span class="w"> </span>--site<span class="w"> </span>global.keyring-provider<span class="w"> </span>disabled
+
+<span class="c1"># configuring it via environment variable is also possible</span>
+$<span class="w"> </span><span class="nb">export</span><span class="w"> </span><span class="nv">PIP_KEYRING_PROVIDER</span><span class="o">=</span>disabled
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell4">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+</section>
+<section id="using-keyring-s-python-module">
+<h3 data-translated="true"><span class="original-text">Using keyring’s Python module<a class="headerlink" href="#using-keyring-s-python-module" title="Link to this heading">¶</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">keyringのPythonモジュールの使用<a class="headerlink" href="#using-keyring-s-python-module" title="この見出しへのリンク">¶</a></span></h3>
+<p data-translated="true"><span class="original-text">Setting <code class="docutils literal notranslate"><span class="pre">keyring-provider</span></code> to <code class="docutils literal notranslate"><span class="pre">import</span></code> makes pip communicate with <code class="docutils literal notranslate"><span class="pre">keyring</span></code> via
+its Python interface.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><code class="docutils literal notranslate"><span class="pre">keyring-provider</span></code>を<code class="docutils literal notranslate"><span class="pre">import</span></code>に設定すると、pipはそのPythonインターフェースを介して<code class="docutils literal notranslate"><span class="pre">keyring</span></code>と通信します。</span></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre id="codecell5"><span></span><span class="c1"># install keyring from PyPI</span>
+$<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>keyring<span class="w"> </span>--index-url<span class="w"> </span>https://pypi.org/simple
+$<span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"your-password"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>keyring<span class="w"> </span><span class="nb">set</span><span class="w"> </span>pypi.company.com<span class="w"> </span>your-username
+$<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>your-package<span class="w"> </span>--keyring-provider<span class="w"> </span>import<span class="w"> </span>--index-url<span class="w"> </span>https://pypi.company.com/
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell5">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+</section>
+<section id="using-keyring-as-a-command-line-application">
+<h3 data-translated="true"><span class="original-text">Using keyring as a command line application<a class="headerlink" href="#using-keyring-as-a-command-line-application" title="Link to this heading">¶</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">コマンドラインアプリケーションとしてのkeyringの使用<a class="headerlink" href="#using-keyring-as-a-command-line-application" title="Link to this heading">¶</a></span></h3>
+<p data-translated="true"><span class="original-text">Setting <code class="docutils literal notranslate"><span class="pre">keyring-provider</span></code> to <code class="docutils literal notranslate"><span class="pre">subprocess</span></code> makes pip look for and use the
+<code class="docutils literal notranslate"><span class="pre">keyring</span></code> command found on <code class="docutils literal notranslate"><span class="pre">PATH</span></code>.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><code class="docutils literal notranslate"><span class="pre">keyring-provider</span></code>を<code class="docutils literal notranslate"><span class="pre">subprocess</span></code>に設定すると、pipは<code class="docutils literal notranslate"><span class="pre">PATH</span></code>上に見つかった<code class="docutils literal notranslate"><span class="pre">keyring</span></code>コマンドを探して使用します。</span></p>
+<p data-translated="true"><span class="original-text">For this use case, a username <em>must</em> be included in the URL, since it is
+required by <code class="docutils literal notranslate"><span class="pre">keyring</span></code>’s command line interface. See the example below or the
+basic HTTP authentication section at the top of this page.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">このユースケースでは、ユーザー名をURLに<em>必ず</em>含める必要があります。これは<code class="docutils literal notranslate"><span class="pre">keyring</span></code>のコマンドラインインターフェースで必要とされるためです。以下の例またはこのページの上部にある基本的なHTTP認証セクションを参照してください。</span></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre id="codecell6"><span></span><span class="c1"># Install keyring from PyPI using pipx, which we assume is installed properly</span>
+<span class="c1"># you can also create a venv somewhere and add it to the PATH yourself instead</span>
+$<span class="w"> </span>pipx<span class="w"> </span>install<span class="w"> </span>keyring<span class="w"> </span>--index-url<span class="w"> </span>https://pypi.org/simple
+
+<span class="c1"># For Azure DevOps, also install its keyring backend.</span>
+$<span class="w"> </span>pipx<span class="w"> </span>inject<span class="w"> </span>keyring<span class="w"> </span>artifacts-keyring<span class="w"> </span>--index-url<span class="w"> </span>https://pypi.org/simple
+
+<span class="c1"># For Google Artifact Registry, also install and initialize its keyring backend.</span>
+$<span class="w"> </span>pipx<span class="w"> </span>inject<span class="w"> </span>keyring<span class="w"> </span>keyrings.google-artifactregistry-auth<span class="w"> </span>--index-url<span class="w"> </span>https://pypi.org/simple
+$<span class="w"> </span>gcloud<span class="w"> </span>auth<span class="w"> </span>login
+
+<span class="c1"># Note that a username is required in the index URL.</span>
+$<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>your-package<span class="w"> </span>--keyring-provider<span class="w"> </span>subprocess<span class="w"> </span>--index-url<span class="w"> </span>https://username@pypi.example.com/
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell6">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+</section>
+<section id="here-be-dragons">
+<h3 data-translated="true"><span class="original-text">Here be dragons<a class="headerlink" href="#here-be-dragons" title="Link to this heading">¶</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">ここにはドラゴンがいます<a class="headerlink" href="#here-be-dragons" title="Link to this heading">¶</a></span></h3>
+<p data-translated="true"><span class="original-text">The <code class="docutils literal notranslate"><span class="pre">auto</span></code> provider is conservative and does not query keyring at all when
+<code class="docutils literal notranslate"><span class="pre">--no-input</span></code> is used because the keyring might require user interaction such as
+prompting the user on the console. Third party tools frequently call Pip for
+you and do indeed pass <code class="docutils literal notranslate"><span class="pre">--no-input</span></code> as they are well-behaved and don’t have
+much information to work with. (Keyring does have an api to request a backend
+that does not require user input.) You have more information about your system,
+however!</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><code class="docutils literal notranslate"><span class="pre">auto</span></code>プロバイダーは保守的で、<code class="docutils literal notranslate"><span class="pre">--no-input</span></code>が使用されるとkeyringに全く問い合わせを行いません。なぜなら、keyringはユーザーにコンソールでのプロンプトなどのユーザーインタラクションを要求する可能性があるからです。サードパーティツールは頻繁にあなたのためにPipを呼び出し、<code class="docutils literal notranslate"><span class="pre">--no-input</span></code>を渡します。彼らは行儀が良く、扱う情報があまりありません。（Keyringにはユーザー入力を必要としないバックエンドを要求するAPIがあります。）しかし、あなたは自分のシステムについてより多くの情報を持っています！</span></p>
+<p data-translated="true"><span class="original-text">You can force keyring usage by requesting a keyring provider other than <code class="docutils literal notranslate"><span class="pre">auto</span></code>
+(or <code class="docutils literal notranslate"><span class="pre">disabled</span></code>). Leaving <code class="docutils literal notranslate"><span class="pre">import</span></code> and <code class="docutils literal notranslate"><span class="pre">subprocess</span></code>. You do this by passing
+<code class="docutils literal notranslate"><span class="pre">--keyring-provider</span> <span class="pre">import</span></code> or one of the following methods:</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">keyringの使用を強制するには、<code class="docutils literal notranslate"><span class="pre">auto</span></code>（または<code class="docutils literal notranslate"><span class="pre">disabled</span></code>）以外のkeyringプロバイダーを要求します。<code class="docutils literal notranslate"><span class="pre">import</span></code>と<code class="docutils literal notranslate"><span class="pre">subprocess</span></code>を残します。これは、<code class="docutils literal notranslate"><span class="pre">--keyring-provider</span> <span class="pre">import</span></code>を渡すか、以下の方法のいずれかを使用することで行います。</span></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre id="codecell7"><span></span><span class="c1"># via config file, possibly with --user, --global or --site</span>
+$<span class="w"> </span>pip<span class="w"> </span>config<span class="w"> </span><span class="nb">set</span><span class="w"> </span>global.keyring-provider<span class="w"> </span>subprocess
+<span class="c1"># or via environment variable</span>
+$<span class="w"> </span><span class="nb">export</span><span class="w"> </span><span class="nv">PIP_KEYRING_PROVIDER</span><span class="o">=</span>import
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell7">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+<div class="admonition warning">
+<p class="admonition-title" data-translated="true"><span class="original-text">Warning</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">警告</span></p>
+<p data-translated="true"><span class="original-text">Be careful when doing this since it could cause tools such as pipx and Pipenv
+to appear to hang. They show their own progress indicator while hiding output
+from the subprocess in which they run Pip. You won’t know whether the keyring
+backend is waiting the user input or not in such situations.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">これを行う際には注意が必要です。なぜなら、pipxやPipenvなどのツールがハングしているように見える可能性があるからです。これらのツールは独自の進行状況インジケーターを表示し、Pipを実行するサブプロセスからの出力を隠します。そのような状況では、keyringバックエンドがユーザー入力を待っているかどうかはわかりません。</span></p>
+</div>
+<p data-translated="true"><span class="original-text">Note that <code class="docutils literal notranslate"><span class="pre">keyring</span></code> (the Python package) needs to be installed separately from
+pip. This can create a bootstrapping issue if you need the credentials stored in
+the keyring to download and install keyring.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><code class="docutils literal notranslate"><span class="pre">keyring</span></code>（Pythonパッケージ）はpipとは別にインストールする必要があることに注意してください。これは、keyringに保存された資格情報を使用してkeyringをダウンロードおよびインストールする必要がある場合にブートストラップの問題を引き起こす可能性があります。</span></p>
+<p data-translated="true"><span class="original-text">It is, thus, expected that users that wish to use pip’s keyring support have
+some mechanism for downloading and installing <a class="reference external" href="https://pypi.org/project/keyring">keyring</a>.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">したがって、pipのkeyringサポートを使用したいユーザーは、<a class="reference external" href="https://pypi.org/project/keyring">keyring</a>をダウンロードおよびインストールするためのメカニズムを持っていることが期待されます。</span></p>
+</section>
+</section>
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          <a class="next-page" href="../caching/index.html">
+              <div class="page-info">
+                <div class="context">
+                  <span>Next</span>
+                </div>
+                <div class="title">Caching</div>
+              </div>
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+            </a>
+          <a class="prev-page" href="../index.html">
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+              <div class="page-info">
+                <div class="context">
+                  <span>Previous</span>
+                </div>
+                
+                <div class="title">Topic Guides</div>
+                
+              </div>
+            </a>
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">
+                <a href="../../copyright/index.html">Copyright</a> © The pip developers
+            </div>
+            Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
+            
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">Authentication</a><ul>
+<li><a class="reference internal" href="#basic-http-authentication">Basic HTTP authentication</a><ul>
+<li data-translated="true"><span class="original-text"><a class="reference internal" href="#percent-encoding-special-characters">Percent-encoding special characters</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="#percent-encoding-special-characters">特殊文字のパーセントエンコーディング</a></span></li>
+</ul>
+</li>
+<li data-translated="true"><span class="original-text"><a class="reference internal" href="#netrc-support">netrc support</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="#netrc-support">netrc サポート</a></span></li>
+<li><a class="reference internal" href="#keyring-support">Keyring Support</a><ul>
+<li data-translated="true"><span class="original-text"><a class="reference internal" href="#configuring-pip-s-keyring-usage">Configuring pip’s keyring usage</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="#configuring-pip-s-keyring-usage">pip のキーチェーン使用の設定</a></span></li>
+<li data-translated="true"><span class="original-text"><a class="reference internal" href="#using-keyring-s-python-module">Using keyring’s Python module</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="#using-keyring-s-python-module">keyring の Python モジュールの使用</a></span></li>
+<li data-translated="true"><span class="original-text"><a class="reference internal" href="#using-keyring-as-a-command-line-application">Using keyring as a command line application</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="#using-keyring-as-a-command-line-application">keyring をコマンドラインアプリケーションとして使用する</a></span></li>
+<li data-translated="true"><span class="original-text"><a class="reference internal" href="#here-be-dragons">Here be dragons</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="#here-be-dragons">ここにはドラゴンがいます</a></span></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div><script src="../../_static/documentation_options.js%253Fv=9365a088"></script>
+    <script src="../../_static/doctools.js%253Fv=9a2dae69"></script>
+    <script src="../../_static/sphinx_highlight.js%253Fv=dc90522c"></script>
+    <script src="../../_static/scripts/furo.js%253Fv=46bd48cc"></script>
+    <script src="../../_static/clipboard.min.js%253Fv=a7894cd8"></script>
+    <script src="../../_static/copybutton.js%253Fv=80126f2a"></script>
+    <script src="../../_static/tabs.js%253Fv=3ee01567"></script>
+    
+<button id="ai-toggle-btn">原文を表示</button><script>
+                document.getElementById('ai-toggle-btn').onclick = function() {
+                    const body = document.body;
+                    const btn = document.getElementById('ai-toggle-btn');
+                    const currentMode = body.getAttribute('data-view-mode');
+                    if (currentMode === 'translation-only') {
+                        body.removeAttribute('data-view-mode');
+                        btn.textContent = '原文を非表示';
+                    } else {
+                        body.setAttribute('data-view-mode', 'translation-only');
+                        btn.textContent = '原文を表示';
+                    }
+                };
+            </script></body></html>

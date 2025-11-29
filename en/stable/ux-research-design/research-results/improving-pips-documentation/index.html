@@ -1,0 +1,1038 @@
+<!DOCTYPE html><html class="" lang="en" data-content_root="../../../" data-readthedocs-tool="sphinx" data-readthedocs-tool-theme="furo"><head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="search" title="Search" href="../../../search/index.html"><link rel="copyright" title="Copyright" href="../../../copyright/index.html"><link rel="next" title="Changelog" href="../../../news/index.html"><link rel="prev" title="pip Upgrade Conflict" href="../pip-upgrade-conflict/index.html">
+
+    <!-- Generated with Sphinx 7.4.7 and Furo 2025.09.25 -->
+        <title>Improving pip’s Documentation - pip documentation v25.3</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css%253Fv=d111a655.css">
+    <link rel="stylesheet" type="text/css" href="../../../_static/styles/furo.css%253Fv=580074bf.css">
+    <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css%253Fv=76b2166b.css">
+    <link rel="stylesheet" type="text/css" href="../../../_static/tabs.css%253Fv=4c969af8.css">
+    <link rel="stylesheet" type="text/css" href="../../../_static/styles/furo-extensions.css%253Fv=8dab3a3b.css">
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #f2f2f2;
+  --color-code-foreground: #1e1e1e;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+      }
+    }
+  }
+</style><script async="" type="text/javascript" src="../../../../../_/static/javascript/readthedocs-addons.js"></script><meta name="readthedocs-project-slug" content="pip"><meta name="readthedocs-version-slug" content="stable"><meta name="readthedocs-resolver-filename" content="/ux-research-design/research-results/improving-pips-documentation/"><meta name="readthedocs-http-status" content="200"><style id="ai-toggle-style">
+                .original-text { transition: opacity 0.3s; }
+                body[data-view-mode="translation-only"] .original-text { display: none !important; }
+                
+                #ai-toggle-btn {
+                    position: fixed;
+                    bottom: 20px;
+                    right: 20px;
+                    z-index: 9999;
+                    background: #007bff;
+                    color: white;
+                    border: none;
+                    border-radius: 50px;
+                    padding: 10px 20px;
+                    font-family: sans-serif;
+                    font-size: 14px;
+                    cursor: pointer;
+                    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+                    transition: transform 0.2s, background 0.2s;
+                }
+                #ai-toggle-btn:hover { transform: scale(1.05); background: #0056b3; }
+                #ai-toggle-btn:active { transform: scale(0.95); }
+            </style></head>
+  <body data-theme="auto" data-view-mode="translation-only">
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"></path>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z"></path>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"></path>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"></line>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"></line>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"></line>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"></line>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"></line>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"></line>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"></line>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"></line>
+      <circle cx="14.5" cy="9.55" r="3.6"></circle>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"></path>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"></line>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"></line>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"></line>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"></line>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"></line>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"></line>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"></line>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"></line>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"></circle>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4"></path>
+      <path d="M13.5 6.5l4 4"></path>
+      <path d="M20 21l2 -2l-2 -2"></path>
+      <path d="M17 17l-2 2l2 2"></path>
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0"></path>
+      <path d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008"></path>
+      <path d="M20 21l2 -2l-2 -2"></path>
+      <path d="M17 17l-2 2l2 2"></path>
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="../../../index.html"><div class="brand">pip documentation v25.3</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="../../../index.html">
+  
+  <span class="sidebar-brand-text">pip documentation v25.3</span>
+  
+</a><form class="sidebar-search-container" method="get" action="../../../search/index.html" role="search">
+  <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <ul>
+<li class="toctree-l1" data-translated="true"><span class="original-text"><a class="reference internal" href="../../../getting-started/index.html">Getting Started</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../../getting-started/index.html">はじめに</a></span></li>
+<li class="toctree-l1" data-translated="true"><span class="original-text"><a class="reference internal" href="../../../installation/index.html">Installation</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../../installation/index.html">インストール</a></span></li>
+<li class="toctree-l1" data-translated="true"><span class="original-text"><a class="reference internal" href="../../../user_guide/index.html">User Guide</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../../user_guide/index.html">ユーザーガイド</a></span></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../topics/index.html">Topic Guides</a><input aria-label="Toggle navigation of Topic Guides" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../../topics/authentication/index.html">Authentication</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../../topics/authentication/index.html">認証</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../../topics/caching/index.html">Caching</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../../topics/caching/index.html">キャッシング</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../../topics/configuration/index.html">Configuration</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../../topics/configuration/index.html">設定</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../../topics/dependency-resolution/index.html">Dependency Resolution</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../../topics/dependency-resolution/index.html">依存関係の解決</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../../topics/more-dependency-resolution/index.html">More on Dependency Resolution</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../../topics/more-dependency-resolution/index.html">依存関係の解決についてさらに</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../../topics/https-certificates/index.html">HTTPS Certificates</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../../topics/https-certificates/index.html">HTTPS証明書</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../../topics/local-project-installs/index.html">Local project installs</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../../topics/local-project-installs/index.html">ローカルプロジェクトのインストール</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../../topics/repeatable-installs/index.html">Repeatable Installs</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../../topics/repeatable-installs/index.html">再現可能なインストール</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../../topics/secure-installs/index.html">Secure installs</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../../topics/secure-installs/index.html">セキュアインストール</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../../topics/vcs-support/index.html">VCS Support</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../../topics/vcs-support/index.html">VCSサポート</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../../topics/python-option/index.html">Managing a different Python interpreter</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../../topics/python-option/index.html">異なるPythonインタープリタの管理</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../../topics/workflow/index.html">Pip is not a workflow management tool</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../../topics/workflow/index.html">Pipはワークフロー管理ツールではありません</a></span></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../reference/index.html">Reference</a><input aria-label="Toggle navigation of Reference" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"><label for="toctree-checkbox-2"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../../reference/build-system/index.html">Build System Interface</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../../reference/build-system/index.html">ビルドシステムインターフェース</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../../reference/requirement-specifiers/index.html">Requirement Specifiers</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../../reference/requirement-specifiers/index.html">要件指定子</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../../reference/requirements-file-format/index.html">Requirements File Format</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../../reference/requirements-file-format/index.html">要件ファイルフォーマット</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../../reference/installation-report/index.html">Installation Report</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../../reference/installation-report/index.html">インストールレポート</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../../reference/inspect-report/index.html"><code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">inspect</span></code> JSON output specification</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../../reference/inspect-report/index.html"><code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">inspect</span></code> JSON出力仕様</a></span></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../cli/index.html">Commands</a><input aria-label="Toggle navigation of Commands" class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" role="switch" type="checkbox"><label for="toctree-checkbox-3"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../../cli/pip/index.html">pip</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../../cli/pip/index.html">pip</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../../cli/pip_install/index.html">pip install</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../../cli/pip_install/index.html">pip install</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../../cli/pip_uninstall/index.html">pip uninstall</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../../cli/pip_uninstall/index.html">pip uninstall</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../../cli/pip_inspect/index.html">pip inspect</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../../cli/pip_inspect/index.html">pip inspect</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../../cli/pip_list/index.html">pip list</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../../cli/pip_list/index.html">pip list</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../../cli/pip_show/index.html">pip show</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../../cli/pip_show/index.html">pip show</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../../cli/pip_freeze/index.html">pip freeze</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../../cli/pip_freeze/index.html">pip freeze</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../../cli/pip_check/index.html">pip check</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../../cli/pip_check/index.html">pip check</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../../cli/pip_lock/index.html">pip lock</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../../cli/pip_lock/index.html">pip lock</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../../cli/pip_download/index.html">pip download</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../../cli/pip_download/index.html">pip download</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../../cli/pip_wheel/index.html">pip wheel</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../../cli/pip_wheel/index.html">pip wheel</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../../cli/pip_hash/index.html">pip hash</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../../cli/pip_hash/index.html">pip hash</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../../cli/pip_search/index.html">pip search</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../../cli/pip_search/index.html">pip search</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../../cli/pip_index/index.html">pip index</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../../cli/pip_index/index.html">pip index</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../../cli/pip_cache/index.html">pip cache</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../../cli/pip_cache/index.html">pip cache</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../../cli/pip_config/index.html">pip config</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../../cli/pip_config/index.html">pip config</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../../cli/pip_debug/index.html">pip debug</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../../cli/pip_debug/index.html">pip debug</a></span></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading" data-translated="true"><span class="original-text"><span class="caption-text">Project</span></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><span class="caption-text">プロジェクト</span></span></p>
+<ul class="current">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../development/index.html">Development</a><input aria-label="Toggle navigation of Development" class="toctree-checkbox" id="toctree-checkbox-4" name="toctree-checkbox-4" role="switch" type="checkbox"><label for="toctree-checkbox-4"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../../development/getting-started/index.html">Getting Started</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../../development/getting-started/index.html">はじめに</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../../development/contributing/index.html">Contributing</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../../development/contributing/index.html">貢献</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../../development/ci/index.html">Continuous Integration</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../../development/ci/index.html">継続的インテグレーション</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../../development/issue-triage/index.html">Issue Triage</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../../development/issue-triage/index.html">課題トリアージ</a></span></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../development/architecture/index.html">Architecture of pip’s internals</a><input aria-label="Toggle navigation of Architecture of pip’s internals" class="toctree-checkbox" id="toctree-checkbox-5" name="toctree-checkbox-5" role="switch" type="checkbox"><label for="toctree-checkbox-5"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3" data-translated="true"><span class="original-text"><a class="reference internal" href="../../../development/architecture/overview/index.html">Broad functionality overview</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../../development/architecture/overview/index.html">広範な機能の概要</a></span></li>
+<li class="toctree-l3" data-translated="true"><span class="original-text"><a class="reference internal" href="../../../development/architecture/anatomy/index.html">Repository anatomy &amp; directory structure</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../../development/architecture/anatomy/index.html">リポジトリの構造とディレクトリ構成</a></span></li>
+<li class="toctree-l3" data-translated="true"><span class="original-text"><a class="reference internal" href="../../../development/architecture/configuration-files/index.html">Configuration File Handling</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../../development/architecture/configuration-files/index.html">設定ファイルの取り扱い</a></span></li>
+<li class="toctree-l3" data-translated="true"><span class="original-text"><a class="reference internal" href="../../../development/architecture/package-finding/index.html">Finding and choosing files (<code class="docutils literal notranslate"><span class="pre">index</span></code> and <code class="docutils literal notranslate"><span class="pre">PackageFinder</span></code>)</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../../development/architecture/package-finding/index.html">ファイルの検索と選択 (<code class="docutils literal notranslate"><span class="pre">index</span></code> と <code class="docutils literal notranslate"><span class="pre">PackageFinder</span></code>)</a></span></li>
+<li class="toctree-l3" data-translated="true"><span class="original-text"><a class="reference internal" href="../../../development/architecture/command-line-interface/index.html">Command Line Interface</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../../development/architecture/command-line-interface/index.html">コマンドラインインターフェース</a></span></li>
+<li class="toctree-l3" data-translated="true"><span class="original-text"><a class="reference internal" href="../../../development/architecture/upgrade-options/index.html">Options that control the installation process</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../../development/architecture/upgrade-options/index.html">インストールプロセスを制御するオプション</a></span></li>
+</ul>
+</li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../../development/release-process/index.html">Release process</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../../development/release-process/index.html">リリースプロセス</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../../development/vendoring-policy/index.html">Vendoring Policy</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../../development/vendoring-policy/index.html">ベンダリングポリシー</a></span></li>
+</ul>
+</li>
+<li class="toctree-l1 current has-children"><a class="reference internal" href="../../index.html">UX Research &amp; Design</a><input aria-label="Toggle navigation of UX Research &amp; Design" checked="" class="toctree-checkbox" id="toctree-checkbox-6" name="toctree-checkbox-6" role="switch" type="checkbox"><label for="toctree-checkbox-6"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../contribute/index.html">How to Contribute</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../contribute/index.html">貢献方法</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../guidance/index.html">UX Guidance</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../guidance/index.html">UXガイダンス</a></span></li>
+<li class="toctree-l2 current has-children"><a class="reference internal" href="../index.html">UX Research Results</a><input aria-label="Toggle navigation of UX Research Results" checked="" class="toctree-checkbox" id="toctree-checkbox-7" name="toctree-checkbox-7" role="switch" type="checkbox"><label for="toctree-checkbox-7"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l3" data-translated="true"><span class="original-text"><a class="reference internal" href="../about-our-users/index.html">About pip’s Users</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../about-our-users/index.html">pipのユーザーについて</a></span></li>
+<li class="toctree-l3" data-translated="true"><span class="original-text"><a class="reference internal" href="../mental-models/index.html">How Users Understand pip</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../mental-models/index.html">ユーザーがpipを理解する方法</a></span></li>
+<li class="toctree-l3" data-translated="true"><span class="original-text"><a class="reference internal" href="../users-and-security/index.html">How pip users think about security</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../users-and-security/index.html">pipユーザーがセキュリティについて考える方法</a></span></li>
+<li class="toctree-l3" data-translated="true"><span class="original-text"><a class="reference internal" href="../ci-cd/index.html">How pip is used in interactive environments (i.e. CI, CD)</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../ci-cd/index.html">インタラクティブ環境（CI、CDなど）でのpipの使用方法</a></span></li>
+<li class="toctree-l3" data-translated="true"><span class="original-text"><a class="reference internal" href="../personas/index.html">pip Personas</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../personas/index.html">pipペルソナ</a></span></li>
+<li class="toctree-l3" data-translated="true"><span class="original-text"><a class="reference internal" href="../prioritizing-features/index.html">Prioritizing pip Features</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../prioritizing-features/index.html">pip機能の優先順位付け</a></span></li>
+<li class="toctree-l3" data-translated="true"><span class="original-text"><a class="reference internal" href="../override-conflicting-dependencies/index.html">Providing an override to install packages with conflicting dependencies</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../override-conflicting-dependencies/index.html">依存関係が競合するパッケージをインストールするためのオーバーライドの提供</a></span></li>
+<li class="toctree-l3" data-translated="true"><span class="original-text"><a class="reference internal" href="../pip-force-reinstall/index.html">pip --force-reinstall</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../pip-force-reinstall/index.html">pip --force-reinstall</a></span></li>
+<li class="toctree-l3" data-translated="true"><span class="original-text"><a class="reference internal" href="../pip-search/index.html">pip search</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../pip-search/index.html">pip search</a></span></li>
+<li class="toctree-l3" data-translated="true"><span class="original-text"><a class="reference internal" href="../pip-upgrade-conflict/index.html">pip Upgrade Conflict</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../pip-upgrade-conflict/index.html">pip アップグレードの競合</a></span></li>
+<li class="toctree-l3 current current-page" data-translated="true"><span class="original-text"><a class="current reference internal" href="#">Improving pip’s Documentation</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="current reference internal" href="#">pipのドキュメントの改善</a></span></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1" data-translated="true"><span class="original-text"><a class="reference internal" href="../../../news/index.html">Changelog</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../../news/index.html">変更履歴</a></span></li>
+<li class="toctree-l1" data-translated="true"><span class="original-text"><a class="reference external" href="https://github.com/pypa/.github/blob/main/CODE_OF_CONDUCT.md">Code of Conduct</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference external" href="https://github.com/pypa/.github/blob/main/CODE_OF_CONDUCT.md">行動規範</a></span></li>
+<li class="toctree-l1" data-translated="true"><span class="original-text"><a class="reference external" href="https://github.com/pypa/pip">GitHub</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference external" href="https://github.com/pypa/pip">GitHub</a></span></li>
+</ul>
+
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          <div class="view-this-page">
+  <a class="muted-link" href="../../../_sources/ux-research-design/research-results/improving-pips-documentation.md.txt" title="View this page">
+    <svg><use href="#svg-eye"></use></svg>
+    <span class="visually-hidden">View this page</span>
+  </a>
+</div>
+<div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <section id="improving-pip-s-documentation">
+<h1 data-translated="true"><span class="original-text">Improving pip’s Documentation<a class="headerlink" href="#improving-pip-s-documentation" title="Link to this heading">¶</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">pipのドキュメントの改善<a class="headerlink" href="#improving-pip-s-documentation" title="この見出しへのリンク">¶</a></span></h1>
+<section id="problem">
+<h2 data-translated="true"><span class="original-text">Problem<a class="headerlink" href="#problem" title="Link to this heading">¶</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">問題<a class="headerlink" href="#problem" title="Link to this heading">¶</a></span></h2>
+<p data-translated="true"><span class="original-text">We want to establish whether or not the <a class="reference external" href="../../../index.html">official pip documentation</a> helps users to solve their pip problems. We also want to identify possible improvements to the content and structure of the docs.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">私たちは、<a class="reference external" href="../../../index.html">公式のpipドキュメント</a>がユーザーがpipの問題を解決するのに役立つかどうかを確認したいと考えています。また、ドキュメントの内容と構造に関する改善点を特定したいとも考えています。</span></p>
+<p data-translated="true"><span class="original-text"><a class="reference internal" href="#recommendations">Skip to recommendations</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="#recommendations">推奨事項にスキップ</a></span></p>
+</section>
+<section id="research">
+<h2 data-translated="true"><span class="original-text">Research<a class="headerlink" href="#research" title="Link to this heading">¶</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">研究<a class="headerlink" href="#research" title="Link to this heading">¶</a></span></h2>
+<section id="interviews">
+<h3 data-translated="true"><span class="original-text">Interviews<a class="headerlink" href="#interviews" title="Link to this heading">¶</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">インタビュー<a class="headerlink" href="#interviews" title="この見出しへのリンク">¶</a></span></h3>
+<p data-translated="true"><span class="original-text">We conducted interviews with pip users specifically discussing documentation. During these interviews we asked about:</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">私たちは、pipユーザーとのインタビューを行い、特にドキュメントについて話し合いました。これらのインタビューでは、次のことについて尋ねました：</span></p>
+<ul class="simple">
+<li><p data-translated="true"><span class="original-text">Problems they had experienced while using pip, and how they solved them (with a focus on what information sources they used)</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">pipを使用している際に経験した問題と、それをどのように解決したか（どの情報源を使用したかに焦点を当てて）</span></p></li>
+<li><p data-translated="true"><span class="original-text">How they rate pip’s documentation, and what we could do to make the docs more useful</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">pipのドキュメントをどのように評価しているか、そしてドキュメントをより有用にするために私たちができること</span></p></li>
+<li><p data-translated="true"><span class="original-text">What documentation (from other projects or languages) they find valuable, and why</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">他のプロジェクトや言語のドキュメントで価値があると感じるもの、そしてその理由</span></p></li>
+</ul>
+</section>
+<section id="surveys">
+<h3 data-translated="true"><span class="original-text">Surveys<a class="headerlink" href="#surveys" title="Link to this heading">¶</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">調査<a class="headerlink" href="#surveys" title="この見出しへのリンク">¶</a></span></h3>
+<p data-translated="true"><span class="original-text">We collected documentation feedback via two surveys:</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">私たちは2つの調査を通じてドキュメントのフィードバックを収集しました：</span></p>
+<ul class="simple">
+<li><p data-translated="true"><span class="original-text">In our survey that profiled pip users, we asked “What would be your ideal way of getting help with pip?”</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">pipユーザーをプロファイリングした調査では、「pipに関して助けを得るための理想的な方法は何ですか？」と尋ねました。</span></p></li>
+<li><p data-translated="true"><span class="original-text">We also published a survey specific to pip’s docs:</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">また、pipのドキュメントに特化した調査も公開しました：</span></p></li>
+</ul>
+<p><img alt="Screenshot of survey" src="https://i.imgur.com/dtTnTQJ.png"></p>
+</section>
+<section id="keyword-research">
+<h3 data-translated="true"><span class="original-text">Keyword research<a class="headerlink" href="#keyword-research" title="Link to this heading">¶</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">キーワードリサーチ<a class="headerlink" href="#keyword-research" title="この見出しへのリンク">¶</a></span></h3>
+<p data-translated="true"><span class="original-text">We used keyword research tools to understand what words (“keywords”) people use when using search engines to troubleshoot pip problems.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">私たちはキーワードリサーチツールを使用して、検索エンジンを使用してpipの問題を解決する際に人々が使用する言葉（「キーワード」）を理解しました。</span></p>
+</section>
+<section id="other-research-methods">
+<h3 data-translated="true"><span class="original-text">Other research methods<a class="headerlink" href="#other-research-methods" title="Link to this heading">¶</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">その他のリサーチ方法<a class="headerlink" href="#other-research-methods" title="この見出しへのリンク">¶</a></span></h3>
+<p data-translated="true"><span class="original-text">We also:</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">私たちはまた、</span></p>
+<ol class="arabic simple">
+<li><p data-translated="true"><span class="original-text">Asked for volunteers to participate in a diary study, documenting their experience solving pip problems. Unfortunately this was not completed due to lack of interest from the community.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">日記研究に参加するボランティアを募り、pipの問題を解決する際の経験を文書化しました。残念ながら、コミュニティからの関心が薄いため、これは完了しませんでした。</span></p></li>
+<li><p data-translated="true"><span class="original-text">Asked for user feedback on the pip documentation site:
+<img alt="screenshot of user feedback mechanism on pip docs" src="https://i.imgur.com/WJVjl8N.png">
+Unfortunately, we did not gather any useful feedback via this effort</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">pipのドキュメントサイトに対するユーザーフィードバックを求めました：
+<img alt="pipドキュメントのユーザーフィードバックメカニズムのスクリーンショット" src="https://i.imgur.com/WJVjl8N.png">
+残念ながら、この取り組みを通じて有用なフィードバックは得られませんでした。</span></p></li>
+<li><p data-translated="true"><span class="original-text"><a class="reference external" href="https://github.com/pypa/pip/pull/9146">Installed analytics on the pip docs</a>. We are waiting for this to be merged and start providing useful data.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference external" href="https://github.com/pypa/pip/pull/9146">pipドキュメントに分析ツールをインストールしました</a>。これがマージされ、有用なデータを提供し始めるのを待っています。</span></p></li>
+</ol>
+</section>
+</section>
+<section id="results">
+<h2 data-translated="true"><span class="original-text">Results<a class="headerlink" href="#results" title="Link to this heading">¶</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">結果<a class="headerlink" href="#results" title="Link to this heading">¶</a></span></h2>
+<p data-translated="true"><span class="original-text">In total, we:</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">合計で、私たちは：</span></p>
+<ul class="simple">
+<li><p data-translated="true"><span class="original-text">Conducted 5 user interviews about pip’s documentation</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">pipのドキュメントに関する5件のユーザーインタビューを実施しました。</span></p></li>
+<li><p data-translated="true"><span class="original-text">Received 141 responses to the question “What would be your ideal way of getting help with pip?”</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">「pipのヘルプを得る理想的な方法は何ですか？」という質問に141件の回答を受け取りました。</span></p></li>
+<li><p data-translated="true"><span class="original-text">Received 159 responses to the documentation survey</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">ドキュメント調査に159件の回答を受け取りました</span></p></li>
+</ul>
+<p data-translated="true"><span class="original-text">In general, we found that pip’s documentation is underutilized by the community, with many users not knowing that it exists. Instead, most users turn to common tools (Google, Stack Overflow) to solve their pip problems.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">一般的に、pipのドキュメントはコミュニティによって十分に活用されておらず、多くのユーザーがその存在を知らないことがわかりました。その代わりに、ほとんどのユーザーは一般的なツール（Google、Stack Overflow）を使ってpipの問題を解決しています。</span></p>
+<p data-translated="true"><span class="original-text">In response to the question “When you have a problem using pip, what do you do?” (multiselect):</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">「pipを使用して問題が発生した場合、あなたは何をしますか？」という質問に対する回答（複数選択可）：</span></p>
+<ul class="simple">
+<li><p data-translated="true"><span class="original-text">81.9% of respondents Google it</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">回答者の81.9%がGoogleで検索します</span></p></li>
+<li><p data-translated="true"><span class="original-text">56.9% of respondents search or ask on Stack Overflow</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">回答者の56.9%がStack Overflowで検索または質問します</span></p></li>
+<li><p data-translated="true"><span class="original-text">33.8% of respondents use pip help from the command line</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">回答者の33.8%がコマンドラインからpip helpを使用します</span></p></li>
+<li><p data-translated="true"><span class="original-text"><strong>25.6% of respondents go to the pip docs</strong></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><strong>回答者の25.6%がpipのドキュメントを参照します</strong></span></p></li>
+<li><p data-translated="true"><span class="original-text">20.6% of respondents go the the Python Packaging User Guide</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">回答者の20.6%がPython Packaging User Guideを参照します</span></p></li>
+<li><p data-translated="true"><span class="original-text">8.1% of respondents ask on a forum, community board, or chat channel</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">回答者の8.1%がフォーラム、コミュニティボード、またはチャットチャンネルで質問します</span></p></li>
+</ul>
+<p><img alt="screenshot of survey results" src="https://i.imgur.com/qlt1b4n.png"></p>
+<p data-translated="true"><span class="original-text">Based on survey results, users find pip’s docs:</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">調査結果に基づいて、ユーザーはpipのドキュメントを次のように評価しています：</span></p>
+<ul class="simple">
+<li><p data-translated="true"><span class="original-text">Marginally more useful than not useful</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">あまり役に立たないよりは役に立つ</span></p></li>
+<li><p data-translated="true"><span class="original-text">Marginally more clear than unclear</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">あまり不明瞭ではなく、やや明確</span></p></li>
+<li><p data-translated="true"><span class="original-text">Not opinionated enough</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">意見が十分ではない</span></p></li>
+</ul>
+<p data-translated="true"><span class="original-text">Common feedback that emerged from both surveys and user interviews includes:</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">両方の調査とユーザーインタビューから浮かび上がった一般的なフィードバックには、以下が含まれます：</span></p>
+<ul class="simple">
+<li><p data-translated="true"><span class="original-text">The documentation performs poorly in search engine results</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">ドキュメントは検索エンジンの結果でパフォーマンスが悪い</span></p></li>
+<li><p data-translated="true"><span class="original-text">The style and layout is dated (note: this feedback was collected before the <a class="reference external" href="https://github.com/pypa/pip/pull/9012">new theme was deployed</a>)</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">スタイルとレイアウトが古い（注：このフィードバックは、<a class="reference external" href="https://github.com/pypa/pip/pull/9012">新しいテーマが展開される前</a>に収集されました）</span></p></li>
+<li><p data-translated="true"><span class="original-text">There is not enough guidance/examples on how to resolve common problems, or achieve specific goals</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">一般的な問題を解決する方法や特定の目標を達成するためのガイダンス/例が不足している</span></p></li>
+<li><p data-translated="true"><span class="original-text">The documentation information architecture is difficult to navigate (the monolithic structure of the user guide is a problem) and does not prioritise the most useful content</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">ドキュメントの情報アーキテクチャはナビゲートが難しく（ユーザーガイドのモノリシックな構造が問題）、最も役に立つコンテンツを優先していない</span></p></li>
+<li><p data-translated="true"><span class="original-text">There should be more instructions specific to each user’s different situation (e.g. what operating system they are using)</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">各ユーザーの異なる状況（例：使用しているオペレーティングシステム）に特有の指示がもっと必要</span></p></li>
+<li><p data-translated="true"><span class="original-text">The scope of the documentation is unclear</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">ドキュメントの範囲が不明確</span></p></li>
+<li><p data-translated="true"><span class="original-text">The documentation should recognise that pip exists within an ecosystem of other packaging tools</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">ドキュメントは、pipが他のパッケージツールのエコシステム内に存在することを認識する必要があります。</span></p></li>
+<li><p data-translated="true"><span class="original-text"><a class="reference external" href="https://www.python.org/dev/peps/pep-0020/">“There should be one-- and preferably only one --obvious way to do it.”</a> - i.e. the documentation should provide stronger recommendations</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference external" href="https://www.python.org/dev/peps/pep-0020/">「一つの明白な方法があるべきで、できればそれだけであるべきだ。」</a> - つまり、ドキュメントはより強い推奨を提供する必要があります。</span></p></li>
+</ul>
+<p data-translated="true"><span class="original-text">While some users mentioned that video would be helpful, more said that video was too long, or inappropriate for the kind of problems they experience using pip.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">一部のユーザーはビデオが役立つと述べましたが、より多くのユーザーはビデオが長すぎるか、pipを使用する際に直面する問題には不適切だと感じています。</span></p>
+<p data-translated="true"><span class="original-text">Some users mentioned that in person support, forums or chat would be helpful, with many unaware of existing support / community channels.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">一部のユーザーは、対面サポート、フォーラム、またはチャットが役立つと述べており、多くの人が既存のサポート/コミュニティチャネルを知らないことに気づきました。</span></p>
+<p data-translated="true"><span class="original-text">Several users also noted that improving pip’s error messages would reduce the need for better documentation.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">複数のユーザーが、pipのエラーメッセージを改善することで、より良いドキュメントの必要性が減ると指摘しました。</span></p>
+<p data-translated="true"><span class="original-text">From our keyword research we identified seven <em>query types</em>: “about pip”, “install pip”, “uninstall pip” “update pip”, “using pip”, “errors”, and “other”.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">私たちのキーワード調査から、7つの<em>クエリタイプ</em>を特定しました：「pipについて」、「pipをインストール」、「pipをアンインストール」、「pipを更新」、「pipの使用」、「エラー」、および「その他」。</span></p>
+<details><summary> See keyword research results</summary>
+<section id="about-pip">
+<h3>About pip<a class="headerlink" href="#about-pip" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p>what is pip</p></li>
+<li><p>what is pip in python</p></li>
+<li><p>what is pip python</p></li>
+<li><p>what does pip mean</p></li>
+<li><p>what does pip stand for</p></li>
+<li><p>what does pip stand for python</p></li>
+<li><p>pip meaning</p></li>
+</ul>
+</section>
+<section id="install-pip">
+<h3>Install pip<a class="headerlink" href="#install-pip" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p>get pip</p></li>
+<li><p>python install pip</p></li>
+<li><p>install pip</p></li>
+<li><p>installing pip</p></li>
+<li><p>how to install pip python</p></li>
+<li><p>how to install pip</p></li>
+<li><p>how to download pip</p></li>
+<li><p>how to get pip</p></li>
+<li><p>how to check if pip is installed</p></li>
+<li><p>install pip mac</p></li>
+<li><p>how to install pip on mac</p></li>
+<li><p>install pip on mac</p></li>
+<li><p>install pip linux</p></li>
+<li><p>how to install pip linux</p></li>
+<li><p>how to install pip on linux</p></li>
+<li><p>how to install pip in ubuntu</p></li>
+<li><p>how to install pip ubuntu</p></li>
+<li><p>install pip ubuntu</p></li>
+<li><p>ubuntu install pip</p></li>
+<li><p>pip windows</p></li>
+<li><p>install pip windows</p></li>
+<li><p>pip install windows</p></li>
+<li><p>how to install pip windows</p></li>
+<li><p>how to install pip in windows</p></li>
+<li><p>how to install pip on windows</p></li>
+<li><p>how to pip install on windows</p></li>
+<li><p>how to install pip on windows 10</p></li>
+<li><p>how to run pip on windows</p></li>
+</ul>
+</section>
+<section id="uninstall-pip">
+<h3>Uninstall pip<a class="headerlink" href="#uninstall-pip" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p>how to uninstall pip</p></li>
+<li><p>uninstall pip</p></li>
+<li><p>pip uninstall</p></li>
+</ul>
+</section>
+<section id="update-pip">
+<h3>Update pip<a class="headerlink" href="#update-pip" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p>how to update pip</p></li>
+<li><p>how to upgrade pip</p></li>
+<li><p>pip update</p></li>
+<li><p>pip upgrade</p></li>
+<li><p>upgrade pip</p></li>
+<li><p>how to upgrade pip on windows</p></li>
+</ul>
+</section>
+<section id="using-pip">
+<h3>Using pip<a class="headerlink" href="#using-pip" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p>how to use pip</p></li>
+<li><p>how to use pip install</p></li>
+<li><p>how to pip install</p></li>
+<li><p>how to use pip python</p></li>
+<li><p>how to install with pip</p></li>
+<li><p>how to run pip</p></li>
+<li><p>python how to use pip</p></li>
+<li><p>pip install requirements.txt</p></li>
+<li><p>pip requirements.txt</p></li>
+<li><p>pip freeze</p></li>
+<li><p>pip update package</p></li>
+<li><p>pip install specific version</p></li>
+<li><p>pip upgrade package</p></li>
+<li><p>pip uninstall package</p></li>
+</ul>
+</section>
+<section id="errors">
+<h3>Errors<a class="headerlink" href="#errors" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p>no module named pip</p></li>
+<li><p>pip command not found</p></li>
+<li><p>pip is not recognized</p></li>
+<li><p>‘pip’ is not recognized as an internal or external command, operable program or batch file.</p></li>
+<li><p>-bash: pip: command not found</p></li>
+<li><p>pip is not recognized as an internal or external command</p></li>
+<li><p>pip install invalid syntax</p></li>
+</ul>
+</section>
+<section id="other">
+<h3>Other<a class="headerlink" href="#other" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p>how to add pip to path</p></li>
+<li><p>how to check pip version</p></li>
+<li><p>how does pip work</p></li>
+<li><p>where does pip install packages</p></li>
+<li><p>pip vs pip3</p></li>
+<li><p>where is pip installed</p></li>
+</ul>
+</section></details>
+<br>
+<p data-translated="true"><span class="original-text">The prevalence of “install pip” queries strongly suggests that the current installation documentation should be improved and that users are searching for solutions specific to their operating system.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">「pipをインストール」というクエリの多さは、現在のインストールドキュメントを改善する必要があることを強く示唆しており、ユーザーが自分のオペレーティングシステムに特有の解決策を探していることを示しています。</span></p>
+<p data-translated="true"><span class="original-text">The “about pip” queries also suggest that beginners would benefit from documentation that better explains pip basics - e.g. what pip is and what it does.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">「pipについて」というクエリは、初心者がpipの基本をよりよく説明するドキュメントから利益を得ることができることを示唆しています - 例えば、pipとは何か、何をするのか。</span></p>
+</section>
+</section>
+<section id="recommendations">
+<h2 data-translated="true"><span class="original-text">Recommendations<a class="headerlink" href="#recommendations" title="Link to this heading">¶</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">推奨事項<a class="headerlink" href="#recommendations" title="Link to this heading">¶</a></span></h2>
+<p data-translated="true"><span class="original-text">Based on our research, we recommend that the pip team:</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">私たちの調査に基づいて、pipチームに次のことを推奨します：</span></p>
+<ul class="simple">
+<li><p data-translated="true"><span class="original-text">Revise the structure of the documentation:</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">ドキュメントの構造を見直すこと：</span></p>
+<ul>
+<li><p data-translated="true"><span class="original-text">Break monolithic pages into standalone pages on different subjects, with appropriate meta tags. This will help the docs appear higher in search results for the 81.9% of users who use Google to troubleshoot their pip problems.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">モノリシックなページを異なる主題のスタンドアロンページに分割し、適切なメタタグを付けます。これにより、pipの問題を解決するためにGoogleを使用する81.9%のユーザーに対して、ドキュメントが検索結果で上位に表示されるのに役立ちます。</span></p></li>
+<li><p data-translated="true"><span class="original-text">Prioritise most used features (see “<a class="reference internal" href="../prioritizing-features/index.html"><span class="doc std std-doc">buy a feature</span></a>” results for guidance)</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">最も使用される機能を優先します（ガイダンスのために「<a class="reference internal" href="../prioritizing-features/index.html"><span class="doc std std-doc">機能を購入する</span></a>」の結果を参照してください）</span></p></li>
+</ul>
+</li>
+<li><p data-translated="true"><span class="original-text">Add a “troubleshooting” section to the documentation that addresses common questions, explains error messages and tells users where they can find more help</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">一般的な質問に対処し、エラーメッセージを説明し、ユーザーがさらに助けを見つける場所を伝える「トラブルシューティング」セクションをドキュメントに追加します。</span></p></li>
+<li><p data-translated="true"><span class="original-text">Provide more context about pip’s role in the Python packaging ecosystem by:</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">pipのPythonパッケージングエコシステムにおける役割について、より多くのコンテキストを提供します：</span></p>
+<ul>
+<li><p data-translated="true"><span class="original-text">Introducing packaging concepts that users need to understand in order to use pip</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">ユーザーがpipを使用するために理解する必要があるパッケージングの概念を紹介する</span></p></li>
+<li><p data-translated="true"><span class="original-text">Explaining pip’s role/scope within the packaging ecosystem</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">パッケージングエコシステム内でのpipの役割/範囲を説明する</span></p></li>
+<li><p data-translated="true"><span class="original-text">Comparing pip to other tools</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">他のツールとpipを比較する</span></p></li>
+</ul>
+</li>
+<li><p data-translated="true"><span class="original-text">Develop a beginner’s guide that walks new pip users through everything they need to know to use pip’s most basic functionality. This should include addressing concepts outside of pip’s scope (e.g. how to open and use a terminal, how to set up a virtual environment), that may block users from being successful</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">新しいpipユーザーがpipの最も基本的な機能を使用するために知っておくべきすべてを案内する初心者向けガイドを作成します。これには、ユーザーが成功するのを妨げる可能性のあるpipの範囲外の概念（例：ターミナルの開き方と使用方法、仮想環境の設定方法）に対処することが含まれるべきです。</span></p></li>
+<li><p data-translated="true"><span class="original-text">For each page, (where appropriate), add sections for:</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">各ページに対して、（適切な場合）以下のセクションを追加します：</span></p>
+<ul>
+<li><p data-translated="true"><span class="original-text">“tips and tricks” - things to know / gotchas</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">「ヒントとコツ」 - 知っておくべきこと / 注意点</span></p></li>
+<li><p data-translated="true"><span class="original-text">“troubleshooting” - possible error messages and recommended solutions. Where appropriate, this should link to content in the troubleshooting section.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">「トラブルシューティング」 - 可能なエラーメッセージと推奨される解決策。適切な場合は、トラブルシューティングセクションのコンテンツにリンクする必要があります。</span></p></li>
+<li><p data-translated="true"><span class="original-text">“see also” (links to external resources - e.g. useful stack overflow questions, blog articles, etc.)</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">「参照」(外部リソースへのリンク - 例：役立つStack Overflowの質問、ブログ記事など)</span></p></li>
+</ul>
+</li>
+<li><p data-translated="true"><span class="original-text">In general, write content that:</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">一般的に、次のようなコンテンツを書くこと：</span></p>
+<ul>
+<li><p data-translated="true"><span class="original-text">Is opinionated. Prioritize solutions that will work in the majority of cases, while pointing to possible edge cases and workarounds in “tips and tricks”, “troubleshooting” and “see also” content</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">意見が明確であること。大多数のケースで機能する解決策を優先し、「ヒントとコツ」、「トラブルシューティング」および「参照」コンテンツで可能なエッジケースや回避策を指摘する。</span></p></li>
+<li><p data-translated="true"><span class="original-text">Uses keywords to increase search results visibility</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">検索結果の可視性を高めるためにキーワードを使用する。</span></p></li>
+<li><p data-translated="true"><span class="original-text">Provides instructions for different contexts - e.g. for users on Windows, Linux, MacOSX</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">異なるコンテキストに対する指示を提供する - 例：Windows、Linux、MacOSXのユーザー向け。</span></p></li>
+<li><p data-translated="true"><span class="original-text">Increases interlinking with external sources, including packaging.python.org</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">packaging.python.orgを含む外部ソースとの相互リンクを増やす。</span></p></li>
+</ul>
+</li>
+</ul>
+<section id="suggested-site-map">
+<h3 data-translated="true"><span class="original-text">Suggested site map<a class="headerlink" href="#suggested-site-map" title="Link to this heading">¶</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">提案されたサイトマップ<a class="headerlink" href="#suggested-site-map" title="この見出しへのリンク">¶</a></span></h3>
+<p data-translated="true"><span class="original-text">Based on the above user input, we have developed a proposed <a class="reference external" href="https://i.imgur.com/UP5q09W.png">site map</a> (link opens larger format image) to help guide the redevelopment of pip’s documentation in line with the above recommendations.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">上記のユーザー入力に基づいて、上記の推奨事項に従ってpipのドキュメントの再開発を支援するための提案された<a class="reference external" href="https://i.imgur.com/UP5q09W.png">サイトマップ</a>（リンクをクリックすると大きな形式の画像が開きます）を作成しました。</span></p>
+<p><img alt="sitemap. for details see summary below" src="https://i.imgur.com/UP5q09W.png"></p>
+<details><summary> See notes for this site map</summary>
+<section id="node-1-0-quick-reference">
+<h4>Node 1.0: Quick reference<a class="headerlink" href="#node-1-0-quick-reference" title="Link to this heading">¶</a></h4>
+<p><em>Page purpose:</em></p>
+<ul class="simple">
+<li><p>To give pip users a quick overview of how to install pip, and use pip’s main functionality</p></li>
+<li><p>To link to other (more detailed) areas of the documentation</p></li>
+</ul>
+<p><em>Suggested content:</em></p>
+<ul class="simple">
+<li><p>Quick installation guide, including how to use a virtual environment. This is necessary for user who want to install more than one Python project on their machine.</p></li>
+<li><p>Common commands / tasks (based on <a class="reference internal" href="../prioritizing-features/index.html"><span class="doc std std-doc">buy a feature</span></a> data)</p></li>
+</ul>
+</section>
+<hr class="docutils">
+<section id="node-2-0-about-pip">
+<h4>Node 2.0: About pip<a class="headerlink" href="#node-2-0-about-pip" title="Link to this heading">¶</a></h4>
+<p><em>Page purpose:</em></p>
+<ul class="simple">
+<li><p>To introduce pip to new users</p></li>
+</ul>
+<p><em>Suggested content:</em></p>
+<ul class="simple">
+<li><p>Introduce pip as a command line program</p></li>
+<li><p>Explain what the command line is and how to use it in different operating systems</p></li>
+<li><p>Explain what pip is/does, and what it stands for</p></li>
+<li><p>Link to packaging concepts (node 2.1)</p></li>
+<li><p>Explain pip’s scope (e.g. to install and uninstall packages) and link to other tools (node 2.2)</p></li>
+</ul>
+</section>
+<section id="node-2-1-packaging-concepts">
+<h4>Node 2.1: Packaging concepts<a class="headerlink" href="#node-2-1-packaging-concepts" title="Link to this heading">¶</a></h4>
+<p><em>Page purpose:</em></p>
+<ul class="simple">
+<li><p>To introduce packaging concepts for new pip users</p></li>
+</ul>
+<p><em>Suggested content:</em></p>
+<ul class="simple">
+<li><p>What is a package?</p></li>
+<li><p>What types of packages are there? e.g. file types</p></li>
+<li><p>What is package versioning / what are requirement specifiers? (note: talk about potential dependency conflicts here)</p></li>
+<li><p>Where do I get packages from?</p></li>
+<li><p>How should I control how packages are installed on my system (e.g. virtualenv and environment isolation)</p></li>
+<li><p>How can I reproduce an environment / ensure repeatability? (e.g requirements files)</p></li>
+<li><p>What do I need to know about security? (e.g. hash checking, PyPI name squatting)</p></li>
+<li><p>Link to node 2.2 (“pip vs other packaging tools”)</p></li>
+</ul>
+</section>
+<section id="node-2-2-pip-vs-other-packaging-tools">
+<h4>Node 2.2: pip vs other packaging tools<a class="headerlink" href="#node-2-2-pip-vs-other-packaging-tools" title="Link to this heading">¶</a></h4>
+<p><em>Page purpose:</em></p>
+<ul class="simple">
+<li><p>To compare pip to other tools with the same scope</p></li>
+<li><p>To highlight that pip exists within a <em>packaging ecosystem</em> and link to other packaging tools</p></li>
+</ul>
+<p><em>Suggested content:</em></p>
+<ul class="simple">
+<li><p>Compare pip to other installation tools - e.g. poetry, pipenv, conda. What are the features, pros and cons of each? Why do packaging users choose one over the other?</p></li>
+<li><p>Briefly introduce other packaging projects. Link to https://packaging.python.org/key_projects/</p></li>
+</ul>
+</section>
+<hr class="docutils">
+<section id="node-3-0-installing-pip">
+<h4>Node 3.0: Installing pip<a class="headerlink" href="#node-3-0-installing-pip" title="Link to this heading">¶</a></h4>
+<p><em>Page purpose:</em></p>
+<ul class="simple">
+<li><p>To help pip users install pip</p></li>
+</ul>
+<p><em>Suggested content:</em></p>
+<ul class="simple">
+<li><p>Refactor current page, emphasising pathways for different operating systems</p></li>
+<li><p>Add “tips and tricks”, “troubleshooting” and “see also” (link to external resources) sections to provide additional help</p></li>
+</ul>
+</section>
+<hr class="docutils">
+<section id="node-4-0-tutorials">
+<h4>Node 4.0: Tutorials<a class="headerlink" href="#node-4-0-tutorials" title="Link to this heading">¶</a></h4>
+<p><em>Page purpose:</em></p>
+<ul class="simple">
+<li><p>To provide a jumping off place into pip’s tutorials</p></li>
+</ul>
+<p><em>Suggested content:</em></p>
+<ul class="simple">
+<li><p>Link to tutorials, including sub pages, where appropriate</p></li>
+</ul>
+</section>
+<section id="node-4-1-using-pip-to-install-your-first-package">
+<h4>Node 4.1: Using pip to install your first package<a class="headerlink" href="#node-4-1-using-pip-to-install-your-first-package" title="Link to this heading">¶</a></h4>
+<p><em>Page purpose:</em></p>
+<ul class="simple">
+<li><p>To help new pip users get started with pip</p></li>
+</ul>
+<p><em>Suggested content:</em>
+Step by step tutorial (possibly broken into several pages) that covers:</p>
+<ul class="simple">
+<li><p>Using the command line</p></li>
+<li><p>Installing pip (or checking pip is installed)</p></li>
+<li><p>Creating/activating a virtual env (use venv for this, but point to alternatives)</p></li>
+<li><p>Installing a package</p></li>
+<li><p>Showing where the package has been installed</p></li>
+<li><p>Deactivating/reactivating virtualenv</p></li>
+<li><p>Uninstalling a package</p></li>
+</ul>
+</section>
+<section id="node-4-2-advanced-tutorial-using-pip-behind-a-proxy">
+<h4>Node 4.2: Advanced tutorial - using pip behind a proxy<a class="headerlink" href="#node-4-2-advanced-tutorial-using-pip-behind-a-proxy" title="Link to this heading">¶</a></h4>
+<p><em>Page purpose:</em></p>
+<ul class="simple">
+<li><p>To help advanced pip users achieve specific goals</p></li>
+</ul>
+<p><em>Suggested content:</em></p>
+<ul class="simple">
+<li><p>Step by step tutorial for using pip behind a proxy</p></li>
+</ul>
+<p>NB: other advanced tutorials should be added as identified by the team and/or requested by the community.</p>
+</section>
+<hr class="docutils">
+<section id="id1">
+<h4>5.0: Using pip<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h4>
+<p><em>Page purpose:</em></p>
+<ul class="simple">
+<li><p>To provide a jumping off point for the user guide and reference guide</p></li>
+</ul>
+<p><em>Suggested content:</em></p>
+<ul class="simple">
+<li><p>Link to each subject in the user guide</p></li>
+<li><p>Link to reference guide</p></li>
+</ul>
+</section>
+<section id="user-guide">
+<h4>5.1: User guide<a class="headerlink" href="#user-guide" title="Link to this heading">¶</a></h4>
+<p><em>Page purpose:</em></p>
+<ul class="simple">
+<li><p>To provide users with specific detailed instructions on pip’s key features</p></li>
+</ul>
+<p><em>Suggested content:</em>
+Break down current user guide into separate pages, or pages linked by subject. Suggested order:</p>
+<ul class="simple">
+<li><p>Running pip</p></li>
+<li><p>Installing Packages</p></li>
+<li><p>Uninstalling Packages</p></li>
+<li><p>Environment recreation with requirements files</p>
+<ul>
+<li><p>sub heading: “pinned version numbers”</p></li>
+<li><p>sub heading: “hash checking mode”</p></li>
+</ul>
+</li>
+<li><p>Listing Packages</p></li>
+<li><p>Searching for Packages</p></li>
+<li><p>Installing from local packages</p></li>
+<li><p>Installing from Wheels</p></li>
+<li><p>Wheel bundles</p></li>
+<li><p>“Only if needed” Recursive Upgrade</p></li>
+<li><p>Configuration</p></li>
+<li><p>User Installs</p></li>
+<li><p>Command Completion</p></li>
+<li><p>Basic Authentication Credentials</p></li>
+<li><p>Using a Proxy Server (includes link to tutorial)</p></li>
+<li><p>Constraints Files</p></li>
+<li><p>Using pip from your program</p></li>
+</ul>
+<p>Where possible, each page should include:</p>
+<ul class="simple">
+<li><p>“tips and tricks” for workarounds, common <em>gotchas</em> and edge use cases</p></li>
+<li><p>“troubleshooting” information, linking to content in node 6.2 (“Troubleshooting error messages”) where applicable</p></li>
+<li><p>“see also”, linking to external resources (e.g. stack overflow questions, useful threads on message boards, blogs posts, etc.</p></li>
+</ul>
+<p>Note: the following content should be moved:</p>
+<ul class="simple">
+<li><p>Fixing conflicting dependencies (move to node 6.2 - “Troubleshooting error messages”)</p></li>
+<li><p>Dependency resolution backtracking (move to node 6.2 - “Troubleshooting error messages”)</p></li>
+<li><p>Changes to the pip dependency resolver in 20.3 (move to node 7.0 - “News, changelog and roadmap”)</p></li>
+</ul>
+</section>
+<section id="reference-guide">
+<h4>5.2: Reference guide<a class="headerlink" href="#reference-guide" title="Link to this heading">¶</a></h4>
+<p><em>Page purpose:</em></p>
+<ul class="simple">
+<li><p>To document pip’s CLI</p></li>
+</ul>
+<p><em>Suggested content:</em></p>
+<ul class="simple">
+<li><p>https://pip.pypa.io/en/stable/reference/</p></li>
+</ul>
+</section>
+<hr class="docutils">
+<section id="help">
+<h4>6.0: Help<a class="headerlink" href="#help" title="Link to this heading">¶</a></h4>
+<p><em>Page purpose:</em></p>
+<ul class="simple">
+<li><p>To provide a jumping off place for users to find answers to their pip questions</p></li>
+</ul>
+<p><em>Suggested content:</em></p>
+<ul class="simple">
+<li><p>Links to</p>
+<ul>
+<li><p>6.1 “FAQs”</p></li>
+<li><p>6.2 “Troubleshooting error messages”</p></li>
+<li><p>6.3 “Finding more help”</p></li>
+</ul>
+</li>
+</ul>
+</section>
+<section id="faqs">
+<h4>6.1: FAQs<a class="headerlink" href="#faqs" title="Link to this heading">¶</a></h4>
+<p><em>Page purpose:</em></p>
+<ul class="simple">
+<li><p>To answer common pip questions / search terms</p></li>
+</ul>
+<p><em>Suggested content:</em></p>
+<ul class="simple">
+<li><p>What is the difference between pip and pip3?</p></li>
+<li><p>Where does pip install packages?</p></li>
+<li><p>How can I check pip’s version?</p></li>
+<li><p>How can I add pip to my path?</p></li>
+<li><p>Where is pip installed?</p></li>
+<li><p>What does pip stand for?</p></li>
+</ul>
+<p>See <a class="reference external" href="https://stackoverflow.com/search?q=pip&amp;amp;s=ec4ee117-277a-4c5d-a3f5-c921ca6c5da6">popular questions on Stack Overflow</a> for more examples.</p>
+</section>
+<section id="troubleshooting-error-messages">
+<h4>6.2: Troubleshooting error messages<a class="headerlink" href="#troubleshooting-error-messages" title="Link to this heading">¶</a></h4>
+<p><em>Page purpose:</em></p>
+<ul class="simple">
+<li><p>To help pip users solve their problem when they experience an error using pip</p></li>
+</ul>
+<p><em>Suggested content:</em>
+For each (common) error message:</p>
+<ul class="simple">
+<li><p>Explain what happened</p></li>
+<li><p>Explain why it happened</p></li>
+<li><p>Explain what the user can do to resolve the problem</p></li>
+</ul>
+<p>Note: the <a class="reference external" href="../../../user_guide/index.html#fixing-conflicting-dependencies">ResolutionImpossible</a> and <a class="reference external" href="../../../user_guide/index.html#dependency-resolution-backtracking">dependency resolution backtracking</a>
+documentation should both be moved here.</p>
+</section>
+<section id="finding-more-help">
+<h4>6.3: Finding more help<a class="headerlink" href="#finding-more-help" title="Link to this heading">¶</a></h4>
+<p><em>Page purpose:</em></p>
+<ul class="simple">
+<li><p>To point pip users to other resources if they cannot find the information they need within the pip documentation</p></li>
+</ul>
+<p><em>Suggested content:</em></p>
+<ul class="simple">
+<li><p>See <a class="reference external" href="../../../user_guide/index.html#getting-help">getting help</a></p></li>
+</ul>
+</section>
+<hr class="docutils">
+<section id="news-changelog-and-roadmap">
+<h4>7.0: News, changelog and roadmap<a class="headerlink" href="#news-changelog-and-roadmap" title="Link to this heading">¶</a></h4>
+<p><em>Page purpose:</em></p>
+<ul class="simple">
+<li><p>To share information about:</p>
+<ul>
+<li><p>Recent changes to pip</p></li>
+<li><p>Upcoming changes to pip</p></li>
+<li><p>Ideas for improving pip, specifically highlighting where funding would be useful</p></li>
+</ul>
+</li>
+</ul>
+<p><em>Suggested content:</em></p>
+<ul class="simple">
+<li><p><a class="reference external" href="../../../user_guide/index.html#changes-to-the-pip-dependency-resolver-in-20-3-2020">Changes to the pip dependency resolver in 20.3 (2020)</a></p></li>
+<li><p>Links to PSF blog posts about pip</p></li>
+<li><p>Link to <a class="reference external" href="https://github.com/psf/fundable-packaging-improvements/blob/master/FUNDABLES.md">fundable packaging improvements</a></p></li>
+</ul>
+</section>
+<hr class="docutils">
+<section id="contributing">
+<h4>8.0: Contributing<a class="headerlink" href="#contributing" title="Link to this heading">¶</a></h4>
+<p><em>Page purpose:</em></p>
+<ul class="simple">
+<li><p>To encourage new people to contribute to the pip project</p></li>
+<li><p>To demonstrate that the project values different <em>types</em> of contributions, e.g. not just development</p></li>
+<li><p>To recognise past and current contributors</p></li>
+</ul>
+<p><em>Suggested content:</em></p>
+<ul class="simple">
+<li><p>Introduction to pip as an open source project</p></li>
+<li><p>Contributors code of conduct</p></li>
+<li><p>Recognition of the different types of contributions that are valued</p></li>
+<li><p>Credit list of contributors, including pip maintainers</p></li>
+</ul>
+</section>
+<section id="development">
+<h4>8.1: Development<a class="headerlink" href="#development" title="Link to this heading">¶</a></h4>
+<p><em>Page purpose:</em></p>
+<ul class="simple">
+<li><p>To onboard people who want to contribute code to pip</p></li>
+</ul>
+<p><em>Suggested content:</em></p>
+<ul class="simple">
+<li><p>https://pip.pypa.io/en/stable/development/</p></li>
+</ul>
+</section>
+<section id="ux-design">
+<h4>8.2: UX design<a class="headerlink" href="#ux-design" title="Link to this heading">¶</a></h4>
+<p><em>Page purpose:</em></p>
+<ul class="simple">
+<li><p>To onboard people who want to contribute UX (research or design) to pip</p></li>
+<li><p>To share UX knowledge and research results with the pip team</p></li>
+</ul>
+<p><em>Suggested content:</em></p>
+<ul class="simple">
+<li><p>UX guidelines, and how they apply to the pip project</p></li>
+<li><p>Current UX initiatives (e.g. open surveys, interview slots, etc.)</p></li>
+<li><p>Previous research and results, including UX artifacts (e.g. personas)</p></li>
+</ul>
+</section>
+<section id="documentation">
+<h4>8.3: Documentation<a class="headerlink" href="#documentation" title="Link to this heading">¶</a></h4>
+<p><em>Page purpose:</em></p>
+<ul class="simple">
+<li><p>To onboard people who want to contribute to pip’s docs</p></li>
+<li><p>To share previous research and recommendations related to pip’s docs</p></li>
+</ul>
+<p><em>Suggested content:</em></p>
+<ul class="simple">
+<li><p>This guide</p></li>
+<li><p>Writing styleguide / glossary of terms - see the <a class="reference external" href="https://warehouse.readthedocs.io/ui-principles.html#write-clearly-with-consistent-style-and-terminology#write-clearly-with-consistent-style-and-terminology">Warehouse documentation</a> for an example.</p></li>
+</ul>
+</section></details>
+</section>
+</section>
+<section id="future-research-suggestions">
+<h3 data-translated="true"><span class="original-text">Future research suggestions<a class="headerlink" href="#future-research-suggestions" title="Link to this heading">¶</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">今後の研究提案<a class="headerlink" href="#future-research-suggestions" title="この見出しへのリンク">¶</a></span></h3>
+<p data-translated="true"><span class="original-text">To continue to improve pip’s documentation, we suggest:</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">pipのドキュメントを引き続き改善するために、以下を提案します：</span></p>
+<ul class="simple">
+<li><p data-translated="true"><span class="original-text">Conducting <a class="reference external" href="https://www.nngroup.com/articles/card-sorting-definition/">card sorting</a> with pip users to establish the ideal order and grouping of pages</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">pipユーザーとの<a class="reference external" href="https://www.nngroup.com/articles/card-sorting-definition/">カードソーティング</a>を実施し、ページの理想的な順序とグループ化を確立すること</span></p></li>
+<li><p data-translated="true"><span class="original-text">Regularly reviewing the documentation analytics, to understand those pages which are most/least visited</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">ドキュメントの分析を定期的にレビューし、最も訪問されているページと最も訪問されていないページを理解すること</span></p></li>
+<li><p data-translated="true"><span class="original-text">Regularly reviewing Stack Overflow to identify questions for the FAQ</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">Stack Overflowを定期的にレビューし、FAQのための質問を特定すること</span></p></li>
+<li><p data-translated="true"><span class="original-text">Setting up a mechanism for collecting user feedback while users are on the documentation site</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">ユーザーがドキュメントサイトにいる間にフィードバックを収集するためのメカニズムを設定すること</span></p></li>
+</ul>
+</section>
+
+
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          <a class="next-page" href="../../../news/index.html">
+              <div class="page-info">
+                <div class="context">
+                  <span>Next</span>
+                </div>
+                <div class="title">Changelog</div>
+              </div>
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+            </a>
+          <a class="prev-page" href="../pip-upgrade-conflict/index.html">
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+              <div class="page-info">
+                <div class="context">
+                  <span>Previous</span>
+                </div>
+                
+                <div class="title">pip Upgrade Conflict</div>
+                
+              </div>
+            </a>
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">
+                <a href="../../../copyright/index.html">Copyright</a> © The pip developers
+            </div>
+            Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
+            
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">Improving pip’s Documentation</a><ul>
+<li data-translated="true"><span class="original-text"><a class="reference internal" href="#problem">Problem</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="#problem">問題</a></span></li>
+<li><a class="reference internal" href="#research">Research</a><ul>
+<li data-translated="true"><span class="original-text"><a class="reference internal" href="#interviews">Interviews</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="#interviews">インタビュー</a></span></li>
+<li data-translated="true"><span class="original-text"><a class="reference internal" href="#surveys">Surveys</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="#surveys">調査</a></span></li>
+<li data-translated="true"><span class="original-text"><a class="reference internal" href="#keyword-research">Keyword research</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="#keyword-research">キーワードリサーチ</a></span></li>
+<li data-translated="true"><span class="original-text"><a class="reference internal" href="#other-research-methods">Other research methods</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="#other-research-methods">その他の研究方法</a></span></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#results">Results</a><ul>
+<li data-translated="true"><span class="original-text"><a class="reference internal" href="#about-pip">About pip</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="#about-pip">pipについて</a></span></li>
+<li data-translated="true"><span class="original-text"><a class="reference internal" href="#install-pip">Install pip</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="#install-pip">pipのインストール</a></span></li>
+<li data-translated="true"><span class="original-text"><a class="reference internal" href="#uninstall-pip">Uninstall pip</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="#uninstall-pip">pipのアンインストール</a></span></li>
+<li data-translated="true"><span class="original-text"><a class="reference internal" href="#update-pip">Update pip</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="#update-pip">pipのアップデート</a></span></li>
+<li data-translated="true"><span class="original-text"><a class="reference internal" href="#using-pip">Using pip</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="#using-pip">pipの使用</a></span></li>
+<li data-translated="true"><span class="original-text"><a class="reference internal" href="#errors">Errors</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="#errors">エラー</a></span></li>
+<li data-translated="true"><span class="original-text"><a class="reference internal" href="#other">Other</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="#other">その他</a></span></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#recommendations">Recommendations</a><ul>
+<li><a class="reference internal" href="#suggested-site-map">Suggested site map</a><ul>
+<li data-translated="true"><span class="original-text"><a class="reference internal" href="#node-1-0-quick-reference">Node 1.0: Quick reference</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="#node-1-0-quick-reference">Node 1.0: クイックリファレンス</a></span></li>
+<li data-translated="true"><span class="original-text"><a class="reference internal" href="#node-2-0-about-pip">Node 2.0: About pip</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="#node-2-0-about-pip">Node 2.0: pipについて</a></span></li>
+<li data-translated="true"><span class="original-text"><a class="reference internal" href="#node-2-1-packaging-concepts">Node 2.1: Packaging concepts</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="#node-2-1-packaging-concepts">Node 2.1: パッケージングの概念</a></span></li>
+<li data-translated="true"><span class="original-text"><a class="reference internal" href="#node-2-2-pip-vs-other-packaging-tools">Node 2.2: pip vs other packaging tools</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="#node-2-2-pip-vs-other-packaging-tools">Node 2.2: pipと他のパッケージングツール</a></span></li>
+<li data-translated="true"><span class="original-text"><a class="reference internal" href="#node-3-0-installing-pip">Node 3.0: Installing pip</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="#node-3-0-installing-pip">ノード 3.0: pipのインストール</a></span></li>
+<li data-translated="true"><span class="original-text"><a class="reference internal" href="#node-4-0-tutorials">Node 4.0: Tutorials</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="#node-4-0-tutorials">ノード 4.0: チュートリアル</a></span></li>
+<li data-translated="true"><span class="original-text"><a class="reference internal" href="#node-4-1-using-pip-to-install-your-first-package">Node 4.1: Using pip to install your first package</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="#node-4-1-using-pip-to-install-your-first-package">ノード 4.1: pipを使用して最初のパッケージをインストールする</a></span></li>
+<li data-translated="true"><span class="original-text"><a class="reference internal" href="#node-4-2-advanced-tutorial-using-pip-behind-a-proxy">Node 4.2: Advanced tutorial - using pip behind a proxy</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="#node-4-2-advanced-tutorial-using-pip-behind-a-proxy">ノード 4.2: 高度なチュートリアル - プロキシの背後でpipを使用する</a></span></li>
+<li data-translated="true"><span class="original-text"><a class="reference internal" href="#id1">5.0: Using pip</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="#id1">5.0: pipの使用</a></span></li>
+<li data-translated="true"><span class="original-text"><a class="reference internal" href="#user-guide">5.1: User guide</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="#user-guide">5.1: ユーザーガイド</a></span></li>
+<li data-translated="true"><span class="original-text"><a class="reference internal" href="#reference-guide">5.2: Reference guide</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="#reference-guide">5.2: 参考ガイド</a></span></li>
+<li data-translated="true"><span class="original-text"><a class="reference internal" href="#help">6.0: Help</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="#help">6.0: ヘルプ</a></span></li>
+<li data-translated="true"><span class="original-text"><a class="reference internal" href="#faqs">6.1: FAQs</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="#faqs">6.1: よくある質問</a></span></li>
+<li data-translated="true"><span class="original-text"><a class="reference internal" href="#troubleshooting-error-messages">6.2: Troubleshooting error messages</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="#troubleshooting-error-messages">6.2: エラーメッセージのトラブルシューティング</a></span></li>
+<li data-translated="true"><span class="original-text"><a class="reference internal" href="#finding-more-help">6.3: Finding more help</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="#finding-more-help">6.3: さらなるヘルプの見つけ方</a></span></li>
+<li data-translated="true"><span class="original-text"><a class="reference internal" href="#news-changelog-and-roadmap">7.0: News, changelog and roadmap</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="#news-changelog-and-roadmap">7.0: ニュース、変更履歴、ロードマップ</a></span></li>
+<li data-translated="true"><span class="original-text"><a class="reference internal" href="#contributing">8.0: Contributing</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="#contributing">8.0: 貢献</a></span></li>
+<li data-translated="true"><span class="original-text"><a class="reference internal" href="#development">8.1: Development</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="#development">8.1: 開発</a></span></li>
+<li data-translated="true"><span class="original-text"><a class="reference internal" href="#ux-design">8.2: UX design</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="#ux-design">8.2: UXデザイン</a></span></li>
+<li data-translated="true"><span class="original-text"><a class="reference internal" href="#documentation">8.3: Documentation</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="#documentation">8.3: ドキュメント</a></span></li>
+</ul>
+</li>
+<li data-translated="true"><span class="original-text"><a class="reference internal" href="#future-research-suggestions">Future research suggestions</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="#future-research-suggestions">将来の研究提案</a></span></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div><script src="../../../_static/documentation_options.js%253Fv=9365a088"></script>
+    <script src="../../../_static/doctools.js%253Fv=9a2dae69"></script>
+    <script src="../../../_static/sphinx_highlight.js%253Fv=dc90522c"></script>
+    <script src="../../../_static/scripts/furo.js%253Fv=46bd48cc"></script>
+    <script src="../../../_static/clipboard.min.js%253Fv=a7894cd8"></script>
+    <script src="../../../_static/copybutton.js%253Fv=80126f2a"></script>
+    <script src="../../../_static/tabs.js%253Fv=3ee01567"></script>
+    
+<button id="ai-toggle-btn">原文を表示</button><script>
+                document.getElementById('ai-toggle-btn').onclick = function() {
+                    const body = document.body;
+                    const btn = document.getElementById('ai-toggle-btn');
+                    const currentMode = body.getAttribute('data-view-mode');
+                    if (currentMode === 'translation-only') {
+                        body.removeAttribute('data-view-mode');
+                        btn.textContent = '原文を非表示';
+                    } else {
+                        body.setAttribute('data-view-mode', 'translation-only');
+                        btn.textContent = '原文を表示';
+                    }
+                };
+            </script></body></html>

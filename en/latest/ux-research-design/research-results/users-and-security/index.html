@@ -1,0 +1,651 @@
+<!DOCTYPE html><html class="" lang="en" data-content_root="../../../" data-readthedocs-tool="sphinx" data-readthedocs-tool-theme="furo"><head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="search" title="Search" href="../../../search/index.html"><link rel="copyright" title="Copyright" href="../../../copyright/index.html"><link rel="next" title="How pip is used in interactive environments (i.e. CI, CD)" href="../ci-cd/index.html"><link rel="prev" title="How Users Understand pip" href="../mental-models/index.html">
+
+    <!-- Generated with Sphinx 7.4.7 and Furo 2025.09.25 -->
+        <title>How pip users think about security - pip documentation v26.0.dev0</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css%253Fv=d111a655.css">
+    <link rel="stylesheet" type="text/css" href="../../../_static/styles/furo.css%253Fv=580074bf.css">
+    <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css%253Fv=76b2166b.css">
+    <link rel="stylesheet" type="text/css" href="../../../_static/tabs.css%253Fv=4c969af8.css">
+    <link rel="stylesheet" type="text/css" href="../../../_static/styles/furo-extensions.css%253Fv=8dab3a3b.css">
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #f2f2f2;
+  --color-code-foreground: #1e1e1e;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+      }
+    }
+  }
+</style><script async="" type="text/javascript" src="../../../../../_/static/javascript/readthedocs-addons.js"></script><meta name="readthedocs-project-slug" content="pip"><meta name="readthedocs-version-slug" content="latest"><meta name="readthedocs-resolver-filename" content="/ux-research-design/research-results/users-and-security/"><meta name="readthedocs-http-status" content="200"><style id="ai-toggle-style">
+                .original-text { transition: opacity 0.3s; }
+                body[data-view-mode="translation-only"] .original-text { display: none !important; }
+                
+                #ai-toggle-btn {
+                    position: fixed;
+                    bottom: 20px;
+                    right: 20px;
+                    z-index: 9999;
+                    background: #007bff;
+                    color: white;
+                    border: none;
+                    border-radius: 50px;
+                    padding: 10px 20px;
+                    font-family: sans-serif;
+                    font-size: 14px;
+                    cursor: pointer;
+                    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+                    transition: transform 0.2s, background 0.2s;
+                }
+                #ai-toggle-btn:hover { transform: scale(1.05); background: #0056b3; }
+                #ai-toggle-btn:active { transform: scale(0.95); }
+            </style></head>
+  <body data-theme="auto" data-view-mode="translation-only">
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"></path>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z"></path>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"></path>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"></line>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"></line>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"></line>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"></line>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"></line>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"></line>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"></line>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"></line>
+      <circle cx="14.5" cy="9.55" r="3.6"></circle>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"></path>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"></line>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"></line>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"></line>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"></line>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"></line>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"></line>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"></line>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"></line>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"></circle>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4"></path>
+      <path d="M13.5 6.5l4 4"></path>
+      <path d="M20 21l2 -2l-2 -2"></path>
+      <path d="M17 17l-2 2l2 2"></path>
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0"></path>
+      <path d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008"></path>
+      <path d="M20 21l2 -2l-2 -2"></path>
+      <path d="M17 17l-2 2l2 2"></path>
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="../../../index.html"><div class="brand">pip documentation v26.0.dev0</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="../../../index.html">
+  
+  <span class="sidebar-brand-text">pip documentation v26.0.dev0</span>
+  
+</a><form class="sidebar-search-container" method="get" action="../../../search/index.html" role="search">
+  <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <ul>
+<li class="toctree-l1" data-translated="true"><span class="original-text"><a class="reference internal" href="../../../getting-started/index.html">Getting Started</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../../getting-started/index.html">はじめに</a></span></li>
+<li class="toctree-l1" data-translated="true"><span class="original-text"><a class="reference internal" href="../../../installation/index.html">Installation</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../../installation/index.html">インストール</a></span></li>
+<li class="toctree-l1" data-translated="true"><span class="original-text"><a class="reference internal" href="../../../user_guide/index.html">User Guide</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../../user_guide/index.html">ユーザーガイド</a></span></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../topics/index.html">Topic Guides</a><input aria-label="Toggle navigation of Topic Guides" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../../topics/authentication/index.html">Authentication</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../../topics/authentication/index.html">認証</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../../topics/caching/index.html">Caching</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../../topics/caching/index.html">キャッシング</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../../topics/configuration/index.html">Configuration</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../../topics/configuration/index.html">設定</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../../topics/dependency-resolution/index.html">Dependency Resolution</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../../topics/dependency-resolution/index.html">依存関係の解決</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../../topics/more-dependency-resolution/index.html">More on Dependency Resolution</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../../topics/more-dependency-resolution/index.html">依存関係の解決についてさらに</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../../topics/https-certificates/index.html">HTTPS Certificates</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../../topics/https-certificates/index.html">HTTPS証明書</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../../topics/local-project-installs/index.html">Local project installs</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../../topics/local-project-installs/index.html">ローカルプロジェクトのインストール</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../../topics/repeatable-installs/index.html">Repeatable Installs</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../../topics/repeatable-installs/index.html">再現可能なインストール</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../../topics/secure-installs/index.html">Secure installs</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../../topics/secure-installs/index.html">セキュアインストール</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../../topics/vcs-support/index.html">VCS Support</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../../topics/vcs-support/index.html">VCSサポート</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../../topics/python-option/index.html">Managing a different Python interpreter</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../../topics/python-option/index.html">異なるPythonインタープリタの管理</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../../topics/workflow/index.html">Pip is not a workflow management tool</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../../topics/workflow/index.html">Pipはワークフロー管理ツールではありません</a></span></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../reference/index.html">Reference</a><input aria-label="Toggle navigation of Reference" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"><label for="toctree-checkbox-2"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../../reference/build-system/index.html">Build System Interface</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../../reference/build-system/index.html">ビルドシステムインターフェース</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../../reference/requirement-specifiers/index.html">Requirement Specifiers</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../../reference/requirement-specifiers/index.html">要件指定子</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../../reference/requirements-file-format/index.html">Requirements File Format</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../../reference/requirements-file-format/index.html">要件ファイルフォーマット</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../../reference/installation-report/index.html">Installation Report</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../../reference/installation-report/index.html">インストールレポート</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../../reference/inspect-report/index.html"><code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">inspect</span></code> JSON output specification</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../../reference/inspect-report/index.html"><code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">inspect</span></code> JSON出力仕様</a></span></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../cli/index.html">Commands</a><input aria-label="Toggle navigation of Commands" class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" role="switch" type="checkbox"><label for="toctree-checkbox-3"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../../cli/pip/index.html">pip</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../../cli/pip/index.html">pip</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../../cli/pip_install/index.html">pip install</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../../cli/pip_install/index.html">pip install</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../../cli/pip_uninstall/index.html">pip uninstall</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../../cli/pip_uninstall/index.html">pip uninstall</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../../cli/pip_inspect/index.html">pip inspect</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../../cli/pip_inspect/index.html">pip inspect</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../../cli/pip_list/index.html">pip list</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../../cli/pip_list/index.html">pip list</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../../cli/pip_show/index.html">pip show</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../../cli/pip_show/index.html">pip show</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../../cli/pip_freeze/index.html">pip freeze</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../../cli/pip_freeze/index.html">pip freeze</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../../cli/pip_check/index.html">pip check</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../../cli/pip_check/index.html">pip check</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../../cli/pip_lock/index.html">pip lock</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../../cli/pip_lock/index.html">pip lock</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../../cli/pip_download/index.html">pip download</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../../cli/pip_download/index.html">pip download</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../../cli/pip_wheel/index.html">pip wheel</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../../cli/pip_wheel/index.html">pip wheel</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../../cli/pip_hash/index.html">pip hash</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../../cli/pip_hash/index.html">pip hash</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../../cli/pip_search/index.html">pip search</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../../cli/pip_search/index.html">pip search</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../../cli/pip_index/index.html">pip index</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../../cli/pip_index/index.html">pip index</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../../cli/pip_cache/index.html">pip cache</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../../cli/pip_cache/index.html">pip cache</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../../cli/pip_config/index.html">pip config</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../../cli/pip_config/index.html">pip config</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../../cli/pip_debug/index.html">pip debug</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../../cli/pip_debug/index.html">pip debug</a></span></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading" data-translated="true"><span class="original-text"><span class="caption-text">Project</span></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><span class="caption-text">プロジェクト</span></span></p>
+<ul class="current">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../development/index.html">Development</a><input aria-label="Toggle navigation of Development" class="toctree-checkbox" id="toctree-checkbox-4" name="toctree-checkbox-4" role="switch" type="checkbox"><label for="toctree-checkbox-4"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../../development/getting-started/index.html">Getting Started</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../../development/getting-started/index.html">はじめに</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../../development/contributing/index.html">Contributing</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../../development/contributing/index.html">貢献</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../../development/ci/index.html">Continuous Integration</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../../development/ci/index.html">継続的インテグレーション</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../../development/issue-triage/index.html">Issue Triage</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../../development/issue-triage/index.html">課題トリアージ</a></span></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../development/architecture/index.html">Architecture of pip’s internals</a><input aria-label="Toggle navigation of Architecture of pip’s internals" class="toctree-checkbox" id="toctree-checkbox-5" name="toctree-checkbox-5" role="switch" type="checkbox"><label for="toctree-checkbox-5"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3" data-translated="true"><span class="original-text"><a class="reference internal" href="../../../development/architecture/overview/index.html">Broad functionality overview</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../../development/architecture/overview/index.html">広範な機能の概要</a></span></li>
+<li class="toctree-l3" data-translated="true"><span class="original-text"><a class="reference internal" href="../../../development/architecture/anatomy/index.html">Repository anatomy &amp; directory structure</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../../development/architecture/anatomy/index.html">リポジトリの構造とディレクトリ構成</a></span></li>
+<li class="toctree-l3" data-translated="true"><span class="original-text"><a class="reference internal" href="../../../development/architecture/configuration-files/index.html">Configuration File Handling</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../../development/architecture/configuration-files/index.html">設定ファイルの取り扱い</a></span></li>
+<li class="toctree-l3" data-translated="true"><span class="original-text"><a class="reference internal" href="../../../development/architecture/package-finding/index.html">Finding and choosing files (<code class="docutils literal notranslate"><span class="pre">index</span></code> and <code class="docutils literal notranslate"><span class="pre">PackageFinder</span></code>)</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../../development/architecture/package-finding/index.html">ファイルの検索と選択 (<code class="docutils literal notranslate"><span class="pre">index</span></code> と <code class="docutils literal notranslate"><span class="pre">PackageFinder</span></code>)</a></span></li>
+<li class="toctree-l3" data-translated="true"><span class="original-text"><a class="reference internal" href="../../../development/architecture/command-line-interface/index.html">Command Line Interface</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../../development/architecture/command-line-interface/index.html">コマンドラインインターフェース</a></span></li>
+<li class="toctree-l3" data-translated="true"><span class="original-text"><a class="reference internal" href="../../../development/architecture/upgrade-options/index.html">Options that control the installation process</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../../development/architecture/upgrade-options/index.html">インストールプロセスを制御するオプション</a></span></li>
+</ul>
+</li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../../development/release-process/index.html">Release process</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../../development/release-process/index.html">リリースプロセス</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../../development/vendoring-policy/index.html">Vendoring Policy</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../../development/vendoring-policy/index.html">ベンダリングポリシー</a></span></li>
+</ul>
+</li>
+<li class="toctree-l1 current has-children"><a class="reference internal" href="../../index.html">UX Research &amp; Design</a><input aria-label="Toggle navigation of UX Research &amp; Design" checked="" class="toctree-checkbox" id="toctree-checkbox-6" name="toctree-checkbox-6" role="switch" type="checkbox"><label for="toctree-checkbox-6"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../contribute/index.html">How to Contribute</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../contribute/index.html">貢献方法</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../guidance/index.html">UX Guidance</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../guidance/index.html">UXガイダンス</a></span></li>
+<li class="toctree-l2 current has-children"><a class="reference internal" href="../index.html">UX Research Results</a><input aria-label="Toggle navigation of UX Research Results" checked="" class="toctree-checkbox" id="toctree-checkbox-7" name="toctree-checkbox-7" role="switch" type="checkbox"><label for="toctree-checkbox-7"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l3" data-translated="true"><span class="original-text"><a class="reference internal" href="../about-our-users/index.html">About pip’s Users</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../about-our-users/index.html">pipのユーザーについて</a></span></li>
+<li class="toctree-l3" data-translated="true"><span class="original-text"><a class="reference internal" href="../mental-models/index.html">How Users Understand pip</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../mental-models/index.html">ユーザーがpipを理解する方法</a></span></li>
+<li class="toctree-l3 current current-page" data-translated="true"><span class="original-text"><a class="current reference internal" href="#">How pip users think about security</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="current reference internal" href="#">pipユーザーがセキュリティについて考えること</a></span></li>
+<li class="toctree-l3" data-translated="true"><span class="original-text"><a class="reference internal" href="../ci-cd/index.html">How pip is used in interactive environments (i.e. CI, CD)</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../ci-cd/index.html">インタラクティブ環境（CI、CDなど）でのpipの使用方法</a></span></li>
+<li class="toctree-l3" data-translated="true"><span class="original-text"><a class="reference internal" href="../personas/index.html">pip Personas</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../personas/index.html">pipペルソナ</a></span></li>
+<li class="toctree-l3" data-translated="true"><span class="original-text"><a class="reference internal" href="../prioritizing-features/index.html">Prioritizing pip Features</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../prioritizing-features/index.html">pip機能の優先順位付け</a></span></li>
+<li class="toctree-l3" data-translated="true"><span class="original-text"><a class="reference internal" href="../override-conflicting-dependencies/index.html">Providing an override to install packages with conflicting dependencies</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../override-conflicting-dependencies/index.html">依存関係が競合するパッケージをインストールするためのオーバーライドの提供</a></span></li>
+<li class="toctree-l3" data-translated="true"><span class="original-text"><a class="reference internal" href="../pip-force-reinstall/index.html">pip --force-reinstall</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../pip-force-reinstall/index.html">pip --force-reinstall</a></span></li>
+<li class="toctree-l3" data-translated="true"><span class="original-text"><a class="reference internal" href="../pip-search/index.html">pip search</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../pip-search/index.html">pip search</a></span></li>
+<li class="toctree-l3" data-translated="true"><span class="original-text"><a class="reference internal" href="../pip-upgrade-conflict/index.html">pip Upgrade Conflict</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../pip-upgrade-conflict/index.html">pip アップグレードの競合</a></span></li>
+<li class="toctree-l3" data-translated="true"><span class="original-text"><a class="reference internal" href="../improving-pips-documentation/index.html">Improving pip’s Documentation</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../improving-pips-documentation/index.html">pipのドキュメントの改善</a></span></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1" data-translated="true"><span class="original-text"><a class="reference internal" href="../../../news/index.html">Changelog</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../../news/index.html">変更履歴</a></span></li>
+<li class="toctree-l1" data-translated="true"><span class="original-text"><a class="reference external" href="https://github.com/pypa/.github/blob/main/CODE_OF_CONDUCT.md">Code of Conduct</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference external" href="https://github.com/pypa/.github/blob/main/CODE_OF_CONDUCT.md">行動規範</a></span></li>
+<li class="toctree-l1" data-translated="true"><span class="original-text"><a class="reference external" href="https://github.com/pypa/pip">GitHub</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference external" href="https://github.com/pypa/pip">GitHub</a></span></li>
+</ul>
+
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          <div class="view-this-page">
+  <a class="muted-link" href="../../../_sources/ux-research-design/research-results/users-and-security.md.txt" title="View this page">
+    <svg><use href="#svg-eye"></use></svg>
+    <span class="visually-hidden">View this page</span>
+  </a>
+</div>
+<div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <section id="how-pip-users-think-about-security">
+<h1 data-translated="true"><span class="original-text">How pip users think about security<a class="headerlink" href="#how-pip-users-think-about-security" title="Link to this heading">¶</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">pipユーザーがセキュリティについて考えること<a class="headerlink" href="#how-pip-users-think-about-security" title="この見出しへのリンク">¶</a></span></h1>
+<section id="problem">
+<h2 data-translated="true"><span class="original-text">Problem<a class="headerlink" href="#problem" title="Link to this heading">¶</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">問題<a class="headerlink" href="#problem" title="Link to this heading">¶</a></span></h2>
+<p data-translated="true"><span class="original-text">We wanted to understand how pip users think about security when installing packages with pip.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">私たちは、pipを使用してパッケージをインストールする際に、pipユーザーがセキュリティについてどのように考えているかを理解したいと考えました。</span></p>
+<p data-translated="true"><span class="original-text"><a class="reference internal" href="#recommendations">Skip to recommendations</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="#recommendations">推奨事項にスキップ</a></span></p>
+</section>
+<section id="research">
+<h2 data-translated="true"><span class="original-text">Research<a class="headerlink" href="#research" title="Link to this heading">¶</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">研究<a class="headerlink" href="#research" title="Link to this heading">¶</a></span></h2>
+<p data-translated="true"><span class="original-text">We asked participants about their behaviours and practices in terms of the security and integrity of the Python packages they install with pip, and of the software they create.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">私たちは参加者に、pipを使用してインストールするPythonパッケージのセキュリティと整合性、そして彼らが作成するソフトウェアに関する行動や実践について尋ねました。</span></p>
+<p data-translated="true"><span class="original-text">We asked participants to tell us how often they:</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">私たちは参加者に、どのくらいの頻度で以下のことを行うかを教えてもらいました：</span></p>
+<ol class="arabic simple">
+<li><p data-translated="true"><span class="original-text">Carry out a code audit of the Python software they install with pip</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">pipを使用してインストールするPythonソフトウェアのコード監査を行う</span></p></li>
+<li><p data-translated="true"><span class="original-text">Think about the security and integrity of the (Python) software they install (with pip)</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">インストールする（Python）ソフトウェアのセキュリティと整合性について考える（pipを使用して）</span></p></li>
+<li><p data-translated="true"><span class="original-text">Think about the security and integrity of the (Python) code they create</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">作成する（Python）コードのセキュリティと整合性について考える</span></p></li>
+</ol>
+</section>
+<section id="results">
+<h2 data-translated="true"><span class="original-text">Results<a class="headerlink" href="#results" title="Link to this heading">¶</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">結果<a class="headerlink" href="#results" title="Link to this heading">¶</a></span></h2>
+<p data-translated="true"><span class="original-text">While the security and integrity of the software users install (51%) and make (71%) is important to research participants, less than 7% do code audits of the packages or code they install with pip.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">ユーザーがインストールするソフトウェアのセキュリティと整合性（51%）および作成するソフトウェアのセキュリティと整合性（71%）は研究参加者にとって重要ですが、pipを使用してインストールするパッケージやコードのコード監査を行うのは7%未満です。</span></p>
+<p data-translated="true"><span class="original-text">This is due to lack of time to audit large packages, lack of expertise, reliance on widely adopted Python packages, the expectation that pip automatically checks hashes, and reliance of the wider Python community to act as canary in the coalmine.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">これは、大きなパッケージを監査する時間がないこと、専門知識の不足、広く採用されているPythonパッケージへの依存、pipが自動的にハッシュをチェックするという期待、そして広範なPythonコミュニティがカナリアとして機能することへの依存によるものです。</span></p>
+<p data-translated="true"><span class="original-text">This behaviour was common across all user types, and baselines of software development experience.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">この行動はすべてのユーザータイプに共通しており、ソフトウェア開発経験のベースラインが示されています。</span></p>
+<p data-translated="true"><span class="original-text">These results - particularly the lack of expertise in auditing packages fits in with the overall findings that the majority of pip users are not “classically trained” (i.e. having formally learned software development) software developers and so lack the expertise and/or formal training in software development practices.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">これらの結果、特にパッケージの監査に関する専門知識の欠如は、pipユーザーの大多数が「古典的に訓練された」(すなわち、正式にソフトウェア開発を学んだ)ソフトウェア開発者ではなく、ソフトウェア開発の実践における専門知識や正式な訓練を欠いているという全体的な調査結果と一致しています。</span></p>
+<p data-translated="true"><span class="original-text">There is a gulf between what the maintainers expect users to think, and worry about, and what the users actually worry and think about. Right now, pip leaves users to “fend for themselves” in terms of providing them with assurance of the software they install. This isn’t meant as a criticism, but an observation.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">メンテナがユーザーに期待する思考や心配と、ユーザーが実際に心配し考えていることとの間には大きな隔たりがあります。現在、pipはユーザーにインストールするソフトウェアの保証を提供することに関して「自分で何とかしろ」と任せています。これは批判としてではなく、観察としての意図です。</span></p>
+<section id="responses-to-question-before-i-install-any-python-software-with-pip-i-carry-out-a-code-audit">
+<h3 data-translated="true"><span class="original-text">Responses to question: before I install any Python software with pip, I carry out a code audit<a class="headerlink" href="#responses-to-question-before-i-install-any-python-software-with-pip-i-carry-out-a-code-audit" title="Link to this heading">¶</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">質問への回答: pipでPythonソフトウェアをインストールする前に、コード監査を行います<a class="headerlink" href="#responses-to-question-before-i-install-any-python-software-with-pip-i-carry-out-a-code-audit" title="この見出しへのリンク">¶</a></span></h3>
+<p data-translated="true"><span class="original-text">The vast majority of participants, 82%, do not (rarely or never) do a code audit of the software packages they install using pip, the reasons are explained below.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">参加者の大多数、82%は、pipを使用してインストールするソフトウェアパッケージのコード監査を行わない（ほとんど行わないか、決して行わない）理由は以下に説明されています。</span></p>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p data-translated="true"><span class="original-text">Before I install any Python software with pip, I carry out a code audit:</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">pipでPythonソフトウェアをインストールする前に、コード監査を行います:</span></p></th>
+<th class="head"><p data-translated="true"><span class="original-text">Number of responses</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">回答数</span></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p data-translated="true"><span class="original-text">Always</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">常に</span></p></td>
+<td><p>3</p></td>
+</tr>
+<tr class="row-odd"><td><p data-translated="true"><span class="original-text">Frequently</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">頻繁に</span></p></td>
+<td><p>9</p></td>
+</tr>
+<tr class="row-even"><td><p data-translated="true"><span class="original-text">Rarely</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">まれに</span></p></td>
+<td><p>66</p></td>
+</tr>
+<tr class="row-odd"><td><p data-translated="true"><span class="original-text">Never</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">決して</span></p></td>
+<td><p>68</p></td>
+</tr>
+<tr class="row-even"><td><p data-translated="true"><span class="original-text">I’m not sure what this means</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">これが何を意味するのかはわかりません</span></p></td>
+<td><p>5</p></td>
+</tr>
+<tr class="row-odd"><td><p data-translated="true"><span class="original-text">No opinion</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">意見なし</span></p></td>
+<td><p>13</p></td>
+</tr>
+<tr class="row-even"><td><p data-translated="true"><span class="original-text"><strong>Total number of participants</strong></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><strong>参加者の総数</strong></span></p></td>
+<td><p><strong>164</strong></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="responses-to-question-i-think-about-the-security-and-integrity-of-the-software-i-install">
+<h3 data-translated="true"><span class="original-text">Responses to question: I think about the security and integrity of the software I install<a class="headerlink" href="#responses-to-question-i-think-about-the-security-and-integrity-of-the-software-i-install" title="Link to this heading">¶</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">質問への回答: 私はインストールするソフトウェアのセキュリティと完全性について考えます<a class="headerlink" href="#responses-to-question-i-think-about-the-security-and-integrity-of-the-software-i-install" title="この見出しへのリンク">¶</a></span></h3>
+<p><img alt="screenshot of responses to question about security" src="https://i.imgur.com/wy4lGwJ.png"></p>
+<p data-translated="true"><span class="original-text">The vast majority of participants did think about the security and integrity of the software they installed - and unlike responses about code audits, in some cases participants made attempts to verify the security and integrity of the software they installed.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">参加者の大多数は、インストールしたソフトウェアのセキュリティと完全性について考えていました - そして、コード監査に関する回答とは異なり、場合によっては参加者がインストールしたソフトウェアのセキュリティと完全性を確認しようと試みました。</span></p>
+<p data-translated="true"><span class="original-text">Most attempts were made by those who had experience in software development, however in some cases, people gave up.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">ほとんどの試みはソフトウェア開発の経験がある人々によって行われましたが、場合によっては人々があきらめました。</span></p>
+<p data-translated="true"><span class="original-text">Those who were not classically trained software developers did not know where to start.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">従来のトレーニングを受けていないソフトウェア開発者は、どこから始めればよいかわかりませんでした。</span></p>
+<p data-translated="true"><span class="original-text">Both of these groups identified their “sphere of influence” and did their best to cover this.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">これらの2つのグループはそれぞれの「影響範囲」を特定し、これをカバーするために最善を尽くしました。</span></p>
+</section>
+<section id="user-thoughts-about-security">
+<h3 data-translated="true"><span class="original-text">User thoughts about security<a class="headerlink" href="#user-thoughts-about-security" title="Link to this heading">¶</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">セキュリティに関するユーザーの考え<a class="headerlink" href="#user-thoughts-about-security" title="この見出しへのリンク">¶</a></span></h3>
+<p data-translated="true"><span class="original-text">Selected quotes from research participants</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">研究参加者からの選ばれた引用</span></p>
+<section id="responsibility-as-author">
+<h4 data-translated="true"><span class="original-text">Responsibility as author<a class="headerlink" href="#responsibility-as-author" title="Link to this heading">¶</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">著者としての責任<a class="headerlink" href="#responsibility-as-author" title="この見出しへのリンク">¶</a></span></h4>
+<p data-translated="true"><span class="original-text">Participants who spent a lot of their time writing Python code - either for community or as part of their job - expressed a responsibility to their users for the code they wrote - people who wrote code which was made public expressed a stronger responsibility.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">コミュニティのためや仕事の一環としてPythonコードを書くことに多くの時間を費やした参加者は、自分が書いたコードに対してユーザーに責任を感じていると表現しました。公開されたコードを書いた人々は、より強い責任を感じていました。</span></p>
+<p data-translated="true"><span class="original-text">They thought about where the software would be used, who would use it, and possible attack surfaces.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">彼らはソフトウェアがどこで使用されるか、誰が使用するか、そして可能な攻撃面について考えました。</span></p>
+<blockquote>
+<div><p data-translated="true"><span class="original-text">“On the basic point, I have to think about attack surfaces. If I am writing the thing (software), I have to give a crap. I have to answer the emails! In the code I push to<a class="reference external" href="http://pypi.org/"> pypi.org</a> I think about it doubley. What could people do with this code? Whether I do a good job, that’s different! I am aware of it when publishing it or making it [publicly] available. Whether I do a good job, that’s different! I am aware of it when publishing it or making it [publicly] available. I rely on community resources - Python security related, I follow security people blogs, Twitter. I use Hypothesis for fuzz-testing. I also rely on having security policies in place and a reporting mechanism. I steer clear of crypto, I rely on other peoples. There’s a certain amount of knowledge in the Python community, I am actively involved in it. If something happens, I will hear about it. I use Twitter, if something happens, in the morning it can take me awhile to figure out what’s happened. I have a lot of trust in the ecosystem to be self healing. As long as you don’t stray too far-off the reservation (into using odd or uncommon or new packages), it’s a better sense of security.” <strong>- Participant (data scientist turned Python developer)</strong></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">「基本的な点として、攻撃面について考えなければなりません。もし私がそのもの（ソフトウェア）を書いているなら、気にしなければなりません。メールに返信しなければなりません！私が<a class="reference external" href="http://pypi.org/">pypi.org</a>にプッシュするコードについては、二重に考えます。このコードで人々が何をする可能性があるのか？私が良い仕事をしているかどうかは別の話です！公開したり[公に]利用可能にしたりする際には、それを意識しています。私が良い仕事をしているかどうかは別の話です！公開したり[公に]利用可能にしたりする際には、それを意識しています。私はコミュニティのリソースに依存しています - Pythonのセキュリティ関連、セキュリティの人々のブログやTwitterをフォローしています。私はファズテストのためにHypothesisを使用しています。また、セキュリティポリシーを整備し、報告メカニズムを持つことにも依存しています。暗号には手を出さず、他の人に依存しています。Pythonコミュニティには一定の知識がありますが、私はそれに積極的に関与しています。何かが起こった場合、私はそれを聞きます。Twitterを使用しており、何かが起こった場合、朝には何が起こったのかを理解するのに時間がかかることがあります。私はエコシステムが自己修復することに大いに信頼を置いています。あまりにも奇妙な、または一般的でない、新しいパッケージを使用しない限り、より良いセキュリティ感があります。」 <strong>- 参加者（データサイエンティストからPython開発者に転身）</strong></span></p>
+</div></blockquote>
+<blockquote>
+<div><p data-translated="true"><span class="original-text">Yes, because I’m liable for that. If the problem is my code, and I deliver something and they get attacked. I’m screwed. <strong>- Participant (professional Python developer and trainer)</strong></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">はい、なぜなら私はそれに対して責任があるからです。もし問題が私のコードにあり、何かを提供して攻撃を受けたら、私は困ります。 <strong>- 参加者（プロのPython開発者およびトレーナー）</strong></span></p>
+</div></blockquote>
+</section>
+<section id="reliance-on-software-packages">
+<h4 data-translated="true"><span class="original-text">Reliance on software packages<a class="headerlink" href="#reliance-on-software-packages" title="Link to this heading">¶</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">ソフトウェアパッケージへの依存<a class="headerlink" href="#reliance-on-software-packages" title="この見出しへのリンク">¶</a></span></h4>
+<p data-translated="true"><span class="original-text">Participants also explained they rely on code security scanning and checking software packages.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">参加者は、コードのセキュリティスキャンとソフトウェアパッケージのチェックに依存していることも説明しました。</span></p>
+<blockquote>
+<div><p data-translated="true"><span class="original-text">“I use linters (Bandit), I scan the code I have created and when there is an issue I raise a red flag.”</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">「私はリンター（Bandit）を使用し、作成したコードをスキャンし、問題がある場合は赤旗を上げます。」</span></p>
+</div></blockquote>
+<blockquote>
+<div><p data-translated="true"><span class="original-text">“I use Hypothesis for fuzz-testing.”</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">「私はファズテストのためにHypothesisを使用しています。」</span></p>
+</div></blockquote>
+</section>
+<section id="reliance-on-good-software-development-practices">
+<h4 data-translated="true"><span class="original-text">Reliance on good software development practices<a class="headerlink" href="#reliance-on-good-software-development-practices" title="Link to this heading">¶</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">良いソフトウェア開発慣行への依存<a class="headerlink" href="#reliance-on-good-software-development-practices" title="この見出しへのリンク">¶</a></span></h4>
+<p data-translated="true"><span class="original-text">A small number of participants explained they have good software practices in place, which help with writing secure software.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">少数の参加者は、セキュアなソフトウェアを書くのに役立つ良いソフトウェアプラクティスが整っていると説明しました。</span></p>
+<blockquote>
+<div><p data-translated="true"><span class="original-text">“We have a book about ethics of code - we have mandatory certification.”</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">「私たちはコードの倫理に関する本を持っており、必須の認証があります。」</span></p>
+</div></blockquote>
+<blockquote>
+<div><p data-translated="true"><span class="original-text">“I also rely on having security policies in place and a reporting mechanism. I steer clear of crypto, I rely on other peoples.”</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">「私はセキュリティポリシーと報告メカニズムを持つことに依存しています。暗号には手を出さず、他の人のものに頼っています。」</span></p>
+</div></blockquote>
+<p data-translated="true"><span class="original-text">Of the users who have used pip’s hash checking functionality:</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">pipのハッシュチェック機能を使用したユーザーのうち、</span></p>
+<ul class="simple">
+<li><p data-translated="true"><span class="original-text">One finds the error messages “too annoying and loud”, and has difficulty matching the file name to the hash</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">1人はエラーメッセージが「うるさすぎて煩わしい」と感じ、ファイル名とハッシュを一致させるのに苦労しています。</span></p></li>
+<li><p data-translated="true"><span class="original-text">Another finds the process of explicitly pinning hashes to be too tiresome (especially for dependencies)</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">別のユーザーは、ハッシュを明示的にピン留めするプロセスが（特に依存関係に対して）あまりにも面倒だと感じています。</span></p></li>
+</ul>
+<p data-translated="true"><span class="original-text">One user mentioned that he likes <a class="reference external" href="https://docs.npmjs.com/cli/v6/commands/npm-audit">NPM audit</a> and would like to see something similar in the Python ecosystem.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">1人のユーザーは、<a class="reference external" href="https://docs.npmjs.com/cli/v6/commands/npm-audit">NPM audit</a>が好きで、Pythonエコシステムにも同様のものを見たいと述べました。</span></p>
+</section>
+<section id="lack-of-time">
+<h4 data-translated="true"><span class="original-text">Lack of time<a class="headerlink" href="#lack-of-time" title="Link to this heading">¶</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">時間の不足<a class="headerlink" href="#lack-of-time" title="Link to this heading">¶</a></span></h4>
+<p data-translated="true"><span class="original-text">The lack of time to carry out the audit of the package code, and that of the dependencies, was cited as a very common reason. In most cases participants used Python code as a means to achieving their goal.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">パッケージコードおよびその依存関係の監査を実施するための時間が不足していることが非常に一般的な理由として挙げられました。ほとんどの場合、参加者は目標を達成する手段としてPythonコードを使用しました。</span></p>
+</section>
+<section id="lack-of-expertise-to-carry-out-the-audit">
+<h4 data-translated="true"><span class="original-text">Lack of expertise to carry out the audit<a class="headerlink" href="#lack-of-expertise-to-carry-out-the-audit" title="Link to this heading">¶</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">監査を実施するための専門知識の不足<a class="headerlink" href="#lack-of-expertise-to-carry-out-the-audit" title="Link to this heading">¶</a></span></h4>
+<p data-translated="true"><span class="original-text">The lack of expertise or knowledge of auditing software was mainly due to participants expertise not being software development. However, in the case participants were “classically” software developers, lack of expertise was also a commonly given reason for not carrying out audits.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">監査ソフトウェアに関する専門知識や知識の欠如は、主に参加者の専門性がソフトウェア開発ではなかったためです。しかし、参加者が「古典的な」ソフトウェア開発者であった場合、専門知識の欠如も監査を実施しない一般的な理由として挙げられました。</span></p>
+</section>
+<section id="use-of-only-widely-used-well-established-packages">
+<h4 data-translated="true"><span class="original-text">Use of only widely used, well-established packages<a class="headerlink" href="#use-of-only-widely-used-well-established-packages" title="Link to this heading">¶</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">広く使用されている、確立されたパッケージのみの使用<a class="headerlink" href="#use-of-only-widely-used-well-established-packages" title="Link to this heading">¶</a></span></h4>
+<p data-translated="true"><span class="original-text">Use of well-established, high-quality packages was a common reason amongst all types of participants - professional Python software developers and those who used Python as a tool.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">確立された高品質のパッケージの使用は、すべてのタイプの参加者 - プロのPythonソフトウェア開発者とPythonをツールとして使用する人々の間で一般的な理由でした。</span></p>
+<p data-translated="true"><span class="original-text">“Well-established, high-quality packages” were defined by users as packages that:</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">「確立された高品質のパッケージ」は、ユーザーによって次のように定義されました：</span></p>
+<ul class="simple">
+<li><p data-translated="true"><span class="original-text">have been in existence for many years</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">長年存在している</span></p></li>
+<li><p data-translated="true"><span class="original-text">are popular, or commonly used by those in their community or industry</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">人気がある、またはそのコミュニティや業界で一般的に使用されている</span></p></li>
+<li><p data-translated="true"><span class="original-text">have responsive maintainers</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">反応の良いメンテイナーがいる</span></p></li>
+<li><p data-translated="true"><span class="original-text">maintained by people the participant has heard of</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">参加者が聞いたことのある人々によって維持されている</span></p></li>
+<li><p data-translated="true"><span class="original-text">have many hundreds or thousands of users</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">数百または数千のユーザーがいる</span></p></li>
+<li><p data-translated="true"><span class="original-text">are in active development (many open issues, many forks, Github stars)</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">アクティブに開発されている（多くのオープンな問題、多くのフォーク、Githubスター）</span></p></li>
+<li><p data-translated="true"><span class="original-text">are developed in the open, and transparently</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">オープンに開発され、透明性があります</span></p></li>
+<li><p data-translated="true"><span class="original-text">their history is known, or can be found out publicly</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">その履歴は知られているか、公開されている情報から見つけることができます</span></p></li>
+</ul>
+</section>
+<section id="reliance-on-the-python-community-to-find-issues">
+<h4 data-translated="true"><span class="original-text">Reliance on the Python community to find issues<a class="headerlink" href="#reliance-on-the-python-community-to-find-issues" title="Link to this heading">¶</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">問題を見つけるためのPythonコミュニティへの依存<a class="headerlink" href="#reliance-on-the-python-community-to-find-issues" title="Link to this heading">¶</a></span></h4>
+<p data-translated="true"><span class="original-text">There was a reliance on the community to find issues and make them know publicly - “Many eyes shallow bugs”.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">問題を見つけて公に知らしめるためにコミュニティに依存していました - 「多くの目が浅いバグを見つける」。</span></p>
+<blockquote>
+<div><p data-translated="true"><span class="original-text">“I rarely do code audits. Most of the time I rely on the opinions of the community. I look at how many maintainers there are. Maybe it’s not good practice but I don’t have time to go through the code.” <strong>- Participant 240315091</strong></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">「私はコード監査をほとんど行いません。ほとんどの時間、私はコミュニティの意見に依存しています。メンテナーがどれだけいるかを見ます。おそらく良いプラクティスではありませんが、コードをじっくり見る時間がありません。」 <strong>- 参加者 240315091</strong></span></p>
+</div></blockquote>
+</section>
+<section id="use-of-only-internal-packages">
+<h4 data-translated="true"><span class="original-text">Use of only internal packages<a class="headerlink" href="#use-of-only-internal-packages" title="Link to this heading">¶</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">内部パッケージのみの使用<a class="headerlink" href="#use-of-only-internal-packages" title="Link to this heading">¶</a></span></h4>
+<blockquote>
+<div><p data-translated="true"><span class="original-text">“I only install internal packages, so I don’t need to worry about this.”</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">「私は内部パッケージのみをインストールするので、これについて心配する必要はありません。」</span></p>
+</div></blockquote>
+<p data-translated="true"><span class="original-text">This theme was not that common, mainly in large software development environments or where security was of high importance.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">このテーマはあまり一般的ではなく、主に大規模なソフトウェア開発環境やセキュリティが重要な場合に見られました。</span></p>
+</section>
+<section id="expectation-that-pip-audits-packages">
+<h4 data-translated="true"><span class="original-text">Expectation that pip audits packages<a class="headerlink" href="#expectation-that-pip-audits-packages" title="Link to this heading">¶</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">pipがパッケージを監査することへの期待<a class="headerlink" href="#expectation-that-pip-audits-packages" title="Link to this heading">¶</a></span></h4>
+<p data-translated="true"><span class="original-text">Some users expect/assume that pip (and PyPI) should “protect” them from malicious actors - e.g. by automatically checking hashes, or detecting malicious packages.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">一部のユーザーは、pip（およびPyPI）が悪意のある行為者から「保護」してくれることを期待/仮定しています - 例えば、ハッシュを自動的にチェックしたり、悪意のあるパッケージを検出したりすることによって。</span></p>
+<blockquote>
+<div><p data-translated="true"><span class="original-text">“If I was downloading a package on my own I check the hash, if it’s installed by pip, then no. I expect pip to do it. If it doesn’t do it, it does surprise me. Every package manager checks the hash against what it downloads. The hashes are already known on pypi.” <strong>- Participant 240312164 (Nuclear physicist)</strong></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">「自分でパッケージをダウンロードする場合はハッシュを確認しますが、pipでインストールする場合は確認しません。pipがそれを行うことを期待しています。もしそれを行わない場合は驚きます。すべてのパッケージマネージャーは、ダウンロードしたものとハッシュを照合します。ハッシュはすでにpypiに知られています。」 <strong>- 参加者 240312164 (核物理学者)</strong></span></p>
+</div></blockquote>
+</section>
+<section id="other-notable-comments">
+<h4 data-translated="true"><span class="original-text">Other notable comments<a class="headerlink" href="#other-notable-comments" title="Link to this heading">¶</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">その他の注目すべきコメント<a class="headerlink" href="#other-notable-comments" title="この見出しへのリンク">¶</a></span></h4>
+<blockquote>
+<div><p data-translated="true"><span class="original-text">“Never. I should but I never do [audit code]. I don’t stray, I am risk adverse. I install packages that are good already. I consider my risk surface small. I don’t have time or resources to audit them. I have sufficient faith in the ecosystem to be self-auditing. If something turned up in a well known package, the community is well known for making a stink. And anyway a code audit wouldn’t pick it up.” <strong>- Participant 240326752 (professional Python developer)</strong></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">「決して。すべきだとは思いますが、実際にはやりません [コード監査]。私は逸脱せず、リスクを避けます。すでに良いパッケージをインストールします。リスクの表面は小さいと考えています。監査するための時間やリソースがありません。エコシステムに十分な信頼を持っており、自己監査ができると考えています。よく知られたパッケージに問題が発生した場合、コミュニティは騒ぎ立てることで知られています。そして、コード監査ではそれを見つけることはできません。」 <strong>- 参加者 240326752 (プロのPython開発者)</strong></span></p>
+</div></blockquote>
+<blockquote>
+<div><p data-translated="true"><span class="original-text">“On the private level (work) the code is developed internally. I don’t audit the code on pypi - due to lack of time auditing the dependencies, and I trust it. I know they had a security breach a few years ago, but it doesn’t happen that often. I know they don’t audit anything but I still don’t audit the code.”</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">「プライベートレベル（仕事）では、コードは内部で開発されています。pypiのコードを監査することはありません - 依存関係の監査に時間がないため、信頼しています。数年前にセキュリティ侵害があったことは知っていますが、それはそれほど頻繁には起こりません。何も監査しないことは知っていますが、それでもコードを監査することはありません。」</span></p>
+</div></blockquote>
+<blockquote>
+<div><p data-translated="true"><span class="original-text">“I wouldn’t know how to [audit code], also I’m writing this stuff for myself. It’ll work or not. Sometimes I end up installing 2 or 3 packages and find out that I need to install something else. I move on if it doesn’t work. The last resort is I will write the code myself.”</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">「どうやって [コードを監査する] のか分かりません。また、これは自分のために書いているものです。動くかどうかです。時々、2つか3つのパッケージをインストールして、別のものをインストールする必要があることが分かります。動かない場合は次に進みます。最後の手段は、自分でコードを書くことです。」</span></p>
+</div></blockquote>
+<blockquote>
+<div><p data-translated="true"><span class="original-text">“I’m quite trusting - Python is open source, I’m assuming that if a package is on<a class="reference external" href="http://pypi.org/"> pypi.org</a> - it must be alright. I install the package first, then I look at it. I find a package by figuring out - we need to do a certain task, we search for it on the Internet, look at the documentation, we install it and then see if it is what we want” <strong>- Participant 240278297</strong></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">「私はかなり信頼しています - Pythonはオープンソースであり、パッケージが<a class="reference external" href="http://pypi.org/">pypi.org</a>にある場合、それは大丈夫だと仮定しています。最初にパッケージをインストールし、その後で確認します。特定のタスクを実行する必要があると考え、インターネットで検索し、ドキュメントを見て、インストールして、それが私たちが望むものであるかどうかを確認します。」 <strong>- 参加者 240278297</strong></span></p>
+</div></blockquote>
+<blockquote>
+<div><p data-translated="true"><span class="original-text">“If I want to install a package, it’s for a reason. I want to calculate the azimuth and elevation of the moon with PyEphem. Do a code audit? Pffff. Most of the stuff I do is banal. It needs to meet a dependency, so I install it. I’m not going to do a code audit. I don’t care. Never, but this is one of the things - is the package on pypi the exact source I see on Github? You could end up with files that are distributed differently. Probably (I don’t do it) because I am too scared to look. There is this thing that pip verifies (the packages) hash - so that is a feature to guard against this. What is the hash of? No idea. It’s located in the local python install.” <strong>- Participant 240426799 (systems administrator)</strong></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">「パッケージをインストールしたい理由があります。PyEphemを使って月の方位角と高度を計算したいのです。コード監査を行いますか？プフッ。私が行うことのほとんどは平凡です。依存関係を満たす必要があるので、インストールします。コード監査は行いません。気にしません。決して、しかしこれは一つのことです - pypiのパッケージは、私がGithubで見る正確なソースですか？異なる方法で配布されるファイルがあるかもしれません。おそらく（私はそれをしません）なぜなら、見るのが怖すぎるからです。pipが（パッケージの）ハッシュを検証するということがあります - それはこのことに対する保護機能です。ハッシュは何のためのものですか？全く分かりません。ローカルのPythonインストールにあります。」 <strong>- 参加者 240426799 (システム管理者)</strong></span></p>
+</div></blockquote>
+<blockquote>
+<div><p data-translated="true"><span class="original-text">“No [I don’t audit code]. [laughs] Coz, I’m not going to read thousands of lines of code before I install a package. Oh my God. [..] I wouldn’t be able to find it. I’m trading off - honestly how popular the package is, number of stars on GH. pypi doesn’t have any UI way to tell me how many downloads it has. If it did I would use that.” <strong>- Participant 240386315 (IT administrator)</strong></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">「いいえ [私はコードを監査しません]。[笑] パッケージをインストールする前に何千行ものコードを読むつもりはありません。ああ、神様。[..] 見つけることができないでしょう。私はトレードオフをしています - 正直に言うと、そのパッケージがどれだけ人気があるか、GHの星の数です。pypiには、どれだけダウンロードされたかを教えてくれるUIがありません。もしあったら、それを使います。」 <strong>- 参加者 240386315 (IT管理者)</strong></span></p>
+</div></blockquote>
+<blockquote>
+<div><p data-translated="true"><span class="original-text">“Well, I don’t have the background to do a code audit of something like Numerical Python. Most packages I use are huge. Most people aren’t doing code of those packages, except the maintainer. I am relying on whatever is built into pip to do package security. I also assume if there is an exploit someone will find it and let the world now. I’m really lazy.” <strong>- Participant 240312164 (Nuclear physicist)</strong></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">「Numerical Pythonのようなもののコード監査を行うためのバックグラウンドはありません。私が使用するほとんどのパッケージは巨大です。ほとんどの人は、そのパッケージのコードを作成していません、メンテナが除いて。私はpipに組み込まれているパッケージセキュリティに依存しています。また、もし脆弱性があれば誰かがそれを見つけて世界に知らせてくれるだろうと仮定しています。私は本当に怠惰です。」 <strong>- 参加者 240312164 (核物理学者)</strong></span></p>
+</div></blockquote>
+<blockquote>
+<div><p data-translated="true"><span class="original-text">“I would like some security advisor, <a class="reference external" href="https://docs.npmjs.com/auditing-package-dependencies-for-security-vulnerabilities">like in npm</a> - it works very well, when you install a package “there are security vulns. with this package - 1 low, 5 medium, 8 high. I haven’t come across security issues with Python packages.” <strong>- CZI convening research participant</strong></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">「npmのようなセキュリティアドバイザーが欲しいです。<a class="reference external" href="https://docs.npmjs.com/auditing-package-dependencies-for-security-vulnerabilities">npmでは非常にうまく機能します</a>。パッケージをインストールすると、「このパッケージにはセキュリティ脆弱性があります - 1つは低、5つは中、8つは高です」と表示されます。Pythonパッケージでセキュリティの問題に遭遇したことはありません。」 <strong>- CZI研究参加者</strong></span></p>
+</div></blockquote>
+</section>
+</section>
+</section>
+<section id="recommendations">
+<h2 data-translated="true"><span class="original-text">Recommendations<a class="headerlink" href="#recommendations" title="Link to this heading">¶</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">推奨事項<a class="headerlink" href="#recommendations" title="Link to this heading">¶</a></span></h2>
+<section id="provide-package-security-guidance-or-auditing-mechanism">
+<h3 data-translated="true"><span class="original-text">Provide package security guidance or auditing mechanism<a class="headerlink" href="#provide-package-security-guidance-or-auditing-mechanism" title="Link to this heading">¶</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">パッケージセキュリティガイダンスまたは監査メカニズムを提供する<a class="headerlink" href="#provide-package-security-guidance-or-auditing-mechanism" title="Link to this heading">¶</a></span></h3>
+<p data-translated="true"><span class="original-text">A small number of participants (3-4) over the research period mentioned the<a class="reference external" href="https://docs.npmjs.com/auditing-package-dependencies-for-security-vulnerabilities"> NPM audit command</a> as an example of a good way to assess package security. It may provide a model for how to approach this user need.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">研究期間中に参加者の少数（3-4人）が<a class="reference external" href="https://docs.npmjs.com/auditing-package-dependencies-for-security-vulnerabilities">NPM auditコマンド</a>をパッケージセキュリティを評価する良い方法の例として挙げました。これは、このユーザーニーズに対するアプローチのモデルを提供するかもしれません。</span></p>
+</section>
+<section id="automatically-check-package-hashes">
+<h3 data-translated="true"><span class="original-text">Automatically check package hashes<a class="headerlink" href="#automatically-check-package-hashes" title="Link to this heading">¶</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">パッケージハッシュを自動的にチェックする<a class="headerlink" href="#automatically-check-package-hashes" title="Link to this heading">¶</a></span></h3>
+<p data-translated="true"><span class="original-text">pip should <strong>by default</strong> check packages hashes during install, providing a way for users to turn this behaviour off.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">pipは<strong>デフォルトで</strong>インストール中にパッケージのハッシュをチェックする必要があり、ユーザーがこの動作をオフにする方法を提供します。</span></p>
+<p data-translated="true"><span class="original-text">In the case of no hash being available, pip should warn users and provide recommendations for users - from simplest to most advanced.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">ハッシュが利用できない場合、pipはユーザーに警告し、最も簡単なものから最も高度なものまでの推奨事項を提供する必要があります。</span></p>
+</section>
+<section id="mechanism-to-report-suspicious-packages">
+<h3 data-translated="true"><span class="original-text">Mechanism to report suspicious packages<a class="headerlink" href="#mechanism-to-report-suspicious-packages" title="Link to this heading">¶</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">疑わしいパッケージを報告するメカニズム<a class="headerlink" href="#mechanism-to-report-suspicious-packages" title="Link to this heading">¶</a></span></h3>
+<p data-translated="true"><span class="original-text">Users should have a mechanism to report suspicious, or malicious, packages/behaviour. Where this mechanism should exist is open to discussion. The minimum should be a mechanism for users to flag packages on pypi.org.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">ユーザーは疑わしい、または悪意のあるパッケージ/行動を報告するメカニズムを持つべきです。このメカニズムがどこに存在すべきかは議論の余地があります。最低限、ユーザーがpypi.orgでパッケージをフラグ付けできるメカニズムが必要です。</span></p>
+</section>
+<section id="improve-the-output-of-pips-activities-easier-to-understand">
+<h3 data-translated="true"><span class="original-text">Improve the output of pips activities easier to understand<a class="headerlink" href="#improve-the-output-of-pips-activities-easier-to-understand" title="Link to this heading">¶</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">pipの活動の出力を理解しやすく改善する<a class="headerlink" href="#improve-the-output-of-pips-activities-easier-to-understand" title="Link to this heading">¶</a></span></h3>
+<p data-translated="true"><span class="original-text">Right now pip’s output is overwhelming and while it contains a lot of information, little of it is perceivable to the user - meaning is lost in “the wall of text”.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">現在、pipの出力は圧倒的で、多くの情報が含まれていますが、そのほとんどはユーザーには認識できず、「テキストの壁」の中で意味が失われています。</span></p>
+<p data-translated="true"><span class="original-text">Pip’s output must be redesigned to provide users with the right information - including security warnings - at the right time.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">pipの出力は、ユーザーに適切な情報 - セキュリティ警告を含む - を適切なタイミングで提供するように再設計される必要があります。</span></p>
+</section>
+</section>
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          <a class="next-page" href="../ci-cd/index.html">
+              <div class="page-info">
+                <div class="context">
+                  <span>Next</span>
+                </div>
+                <div class="title">How pip is used in interactive environments (i.e. CI, CD)</div>
+              </div>
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+            </a>
+          <a class="prev-page" href="../mental-models/index.html">
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+              <div class="page-info">
+                <div class="context">
+                  <span>Previous</span>
+                </div>
+                
+                <div class="title">How Users Understand pip</div>
+                
+              </div>
+            </a>
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">
+                <a href="../../../copyright/index.html">Copyright</a> © The pip developers
+            </div>
+            Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
+            
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">How pip users think about security</a><ul>
+<li data-translated="true"><span class="original-text"><a class="reference internal" href="#problem">Problem</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="#problem">問題</a></span></li>
+<li data-translated="true"><span class="original-text"><a class="reference internal" href="#research">Research</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="#research">研究</a></span></li>
+<li><a class="reference internal" href="#results">Results</a><ul>
+<li data-translated="true"><span class="original-text"><a class="reference internal" href="#responses-to-question-before-i-install-any-python-software-with-pip-i-carry-out-a-code-audit">Responses to question: before I install any Python software with pip, I carry out a code audit</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="#responses-to-question-before-i-install-any-python-software-with-pip-i-carry-out-a-code-audit">質問への回答: pipでPythonソフトウェアをインストールする前に、コード監査を行います</a></span></li>
+<li data-translated="true"><span class="original-text"><a class="reference internal" href="#responses-to-question-i-think-about-the-security-and-integrity-of-the-software-i-install">Responses to question: I think about the security and integrity of the software I install</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="#responses-to-question-i-think-about-the-security-and-integrity-of-the-software-i-install">質問への回答: インストールするソフトウェアのセキュリティと整合性について考えます</a></span></li>
+<li><a class="reference internal" href="#user-thoughts-about-security">User thoughts about security</a><ul>
+<li data-translated="true"><span class="original-text"><a class="reference internal" href="#responsibility-as-author">Responsibility as author</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="#responsibility-as-author">著者としての責任</a></span></li>
+<li data-translated="true"><span class="original-text"><a class="reference internal" href="#reliance-on-software-packages">Reliance on software packages</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="#reliance-on-software-packages">ソフトウェアパッケージへの依存</a></span></li>
+<li data-translated="true"><span class="original-text"><a class="reference internal" href="#reliance-on-good-software-development-practices">Reliance on good software development practices</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="#reliance-on-good-software-development-practices">良好なソフトウェア開発慣行への依存</a></span></li>
+<li data-translated="true"><span class="original-text"><a class="reference internal" href="#lack-of-time">Lack of time</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="#lack-of-time">時間の不足</a></span></li>
+<li data-translated="true"><span class="original-text"><a class="reference internal" href="#lack-of-expertise-to-carry-out-the-audit">Lack of expertise to carry out the audit</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="#lack-of-expertise-to-carry-out-the-audit">監査を実施するための専門知識の不足</a></span></li>
+<li data-translated="true"><span class="original-text"><a class="reference internal" href="#use-of-only-widely-used-well-established-packages">Use of only widely used, well-established packages</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="#use-of-only-widely-used-well-established-packages">広く使用されている確立されたパッケージのみを使用する</a></span></li>
+<li data-translated="true"><span class="original-text"><a class="reference internal" href="#reliance-on-the-python-community-to-find-issues">Reliance on the Python community to find issues</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="#reliance-on-the-python-community-to-find-issues">問題を見つけるためのPythonコミュニティへの依存</a></span></li>
+<li data-translated="true"><span class="original-text"><a class="reference internal" href="#use-of-only-internal-packages">Use of only internal packages</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="#use-of-only-internal-packages">内部パッケージのみを使用する</a></span></li>
+<li data-translated="true"><span class="original-text"><a class="reference internal" href="#expectation-that-pip-audits-packages">Expectation that pip audits packages</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="#expectation-that-pip-audits-packages">pipがパッケージを監査するという期待</a></span></li>
+<li data-translated="true"><span class="original-text"><a class="reference internal" href="#other-notable-comments">Other notable comments</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="#other-notable-comments">その他の注目すべきコメント</a></span></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a class="reference internal" href="#recommendations">Recommendations</a><ul>
+<li data-translated="true"><span class="original-text"><a class="reference internal" href="#provide-package-security-guidance-or-auditing-mechanism">Provide package security guidance or auditing mechanism</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="#provide-package-security-guidance-or-auditing-mechanism">パッケージのセキュリティガイダンスまたは監査メカニズムを提供する</a></span></li>
+<li data-translated="true"><span class="original-text"><a class="reference internal" href="#automatically-check-package-hashes">Automatically check package hashes</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="#automatically-check-package-hashes">パッケージのハッシュを自動的にチェックする</a></span></li>
+<li data-translated="true"><span class="original-text"><a class="reference internal" href="#mechanism-to-report-suspicious-packages">Mechanism to report suspicious packages</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="#mechanism-to-report-suspicious-packages">疑わしいパッケージを報告するためのメカニズム</a></span></li>
+<li data-translated="true"><span class="original-text"><a class="reference internal" href="#improve-the-output-of-pips-activities-easier-to-understand">Improve the output of pips activities easier to understand</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="#improve-the-output-of-pips-activities-easier-to-understand">pipの活動の出力をより理解しやすく改善する</a></span></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div><script src="../../../_static/documentation_options.js%253Fv=1d8822be"></script>
+    <script src="../../../_static/doctools.js%253Fv=9a2dae69"></script>
+    <script src="../../../_static/sphinx_highlight.js%253Fv=dc90522c"></script>
+    <script src="../../../_static/scripts/furo.js%253Fv=46bd48cc"></script>
+    <script src="../../../_static/clipboard.min.js%253Fv=a7894cd8"></script>
+    <script src="../../../_static/copybutton.js%253Fv=80126f2a"></script>
+    <script src="../../../_static/tabs.js%253Fv=3ee01567"></script>
+    
+<button id="ai-toggle-btn">原文を表示</button><script>
+                document.getElementById('ai-toggle-btn').onclick = function() {
+                    const body = document.body;
+                    const btn = document.getElementById('ai-toggle-btn');
+                    const currentMode = body.getAttribute('data-view-mode');
+                    if (currentMode === 'translation-only') {
+                        body.removeAttribute('data-view-mode');
+                        btn.textContent = '原文を非表示';
+                    } else {
+                        body.setAttribute('data-view-mode', 'translation-only');
+                        btn.textContent = '原文を表示';
+                    }
+                };
+            </script></body></html>

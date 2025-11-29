@@ -1,0 +1,711 @@
+<!DOCTYPE html><html class="" lang="en" data-content_root="../../" data-readthedocs-tool="sphinx" data-readthedocs-tool-theme="furo"><head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="search" title="Search" href="../../search/index.html"><link rel="copyright" title="Copyright" href="../../copyright/index.html"><link rel="next" title="Dependency Resolution" href="../dependency-resolution/index.html"><link rel="prev" title="Caching" href="../caching/index.html">
+
+    <!-- Generated with Sphinx 7.4.7 and Furo 2025.09.25 -->
+        <title>Configuration - pip documentation v25.3</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css%253Fv=d111a655.css">
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/furo.css%253Fv=580074bf.css">
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css%253Fv=76b2166b.css">
+    <link rel="stylesheet" type="text/css" href="../../_static/tabs.css%253Fv=4c969af8.css">
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/furo-extensions.css%253Fv=8dab3a3b.css">
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #f2f2f2;
+  --color-code-foreground: #1e1e1e;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+      }
+    }
+  }
+</style><script async="" type="text/javascript" src="../../../../_/static/javascript/readthedocs-addons.js"></script><meta name="readthedocs-project-slug" content="pip"><meta name="readthedocs-version-slug" content="stable"><meta name="readthedocs-resolver-filename" content="/topics/configuration/"><meta name="readthedocs-http-status" content="200"><style id="ai-toggle-style">
+                .original-text { transition: opacity 0.3s; }
+                body[data-view-mode="translation-only"] .original-text { display: none !important; }
+                
+                #ai-toggle-btn {
+                    position: fixed;
+                    bottom: 20px;
+                    right: 20px;
+                    z-index: 9999;
+                    background: #007bff;
+                    color: white;
+                    border: none;
+                    border-radius: 50px;
+                    padding: 10px 20px;
+                    font-family: sans-serif;
+                    font-size: 14px;
+                    cursor: pointer;
+                    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+                    transition: transform 0.2s, background 0.2s;
+                }
+                #ai-toggle-btn:hover { transform: scale(1.05); background: #0056b3; }
+                #ai-toggle-btn:active { transform: scale(0.95); }
+            </style></head>
+  <body data-theme="auto" data-view-mode="translation-only">
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"></path>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z"></path>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"></path>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"></line>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"></line>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"></line>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"></line>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"></line>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"></line>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"></line>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"></line>
+      <circle cx="14.5" cy="9.55" r="3.6"></circle>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"></path>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"></line>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"></line>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"></line>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"></line>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"></line>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"></line>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"></line>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"></line>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"></circle>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4"></path>
+      <path d="M13.5 6.5l4 4"></path>
+      <path d="M20 21l2 -2l-2 -2"></path>
+      <path d="M17 17l-2 2l2 2"></path>
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0"></path>
+      <path d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008"></path>
+      <path d="M20 21l2 -2l-2 -2"></path>
+      <path d="M17 17l-2 2l2 2"></path>
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="../../index.html"><div class="brand">pip documentation v25.3</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="../../index.html">
+  
+  <span class="sidebar-brand-text">pip documentation v25.3</span>
+  
+</a><form class="sidebar-search-container" method="get" action="../../search/index.html" role="search">
+  <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <ul class="current">
+<li class="toctree-l1" data-translated="true"><span class="original-text"><a class="reference internal" href="../../getting-started/index.html">Getting Started</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../getting-started/index.html">はじめに</a></span></li>
+<li class="toctree-l1" data-translated="true"><span class="original-text"><a class="reference internal" href="../../installation/index.html">Installation</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../installation/index.html">インストール</a></span></li>
+<li class="toctree-l1" data-translated="true"><span class="original-text"><a class="reference internal" href="../../user_guide/index.html">User Guide</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../user_guide/index.html">ユーザーガイド</a></span></li>
+<li class="toctree-l1 current has-children"><a class="reference internal" href="../index.html">Topic Guides</a><input aria-label="Toggle navigation of Topic Guides" checked="" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../authentication/index.html">Authentication</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../authentication/index.html">認証</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../caching/index.html">Caching</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../caching/index.html">キャッシング</a></span></li>
+<li class="toctree-l2 current current-page" data-translated="true"><span class="original-text"><a class="current reference internal" href="#">Configuration</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="current reference internal" href="#">設定</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../dependency-resolution/index.html">Dependency Resolution</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../dependency-resolution/index.html">依存関係の解決</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../more-dependency-resolution/index.html">More on Dependency Resolution</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../more-dependency-resolution/index.html">依存関係の解決についての詳細</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../https-certificates/index.html">HTTPS Certificates</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../https-certificates/index.html">HTTPS証明書</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../local-project-installs/index.html">Local project installs</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../local-project-installs/index.html">ローカルプロジェクトのインストール</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../repeatable-installs/index.html">Repeatable Installs</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../repeatable-installs/index.html">再現可能なインストール</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../secure-installs/index.html">Secure installs</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../secure-installs/index.html">安全なインストール</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../vcs-support/index.html">VCS Support</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../vcs-support/index.html">VCSサポート</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../python-option/index.html">Managing a different Python interpreter</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../python-option/index.html">異なるPythonインタプリタの管理</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../workflow/index.html">Pip is not a workflow management tool</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../workflow/index.html">Pipはワークフロー管理ツールではありません</a></span></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../reference/index.html">Reference</a><input aria-label="Toggle navigation of Reference" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"><label for="toctree-checkbox-2"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../reference/build-system/index.html">Build System Interface</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../reference/build-system/index.html">ビルドシステムインターフェース</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../reference/requirement-specifiers/index.html">Requirement Specifiers</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../reference/requirement-specifiers/index.html">要件指定子</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../reference/requirements-file-format/index.html">Requirements File Format</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../reference/requirements-file-format/index.html">要件ファイルフォーマット</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../reference/installation-report/index.html">Installation Report</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../reference/installation-report/index.html">インストールレポート</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../reference/inspect-report/index.html"><code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">inspect</span></code> JSON output specification</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../reference/inspect-report/index.html"><code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">inspect</span></code> JSON出力仕様</a></span></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../cli/index.html">Commands</a><input aria-label="Toggle navigation of Commands" class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" role="switch" type="checkbox"><label for="toctree-checkbox-3"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../cli/pip/index.html">pip</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../cli/pip/index.html">pip</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../cli/pip_install/index.html">pip install</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../cli/pip_install/index.html">pip install</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../cli/pip_uninstall/index.html">pip uninstall</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../cli/pip_uninstall/index.html">pip uninstall</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../cli/pip_inspect/index.html">pip inspect</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../cli/pip_inspect/index.html">pip inspect</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../cli/pip_list/index.html">pip list</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../cli/pip_list/index.html">pip list</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../cli/pip_show/index.html">pip show</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../cli/pip_show/index.html">pip show</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../cli/pip_freeze/index.html">pip freeze</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../cli/pip_freeze/index.html">pip freeze</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../cli/pip_check/index.html">pip check</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../cli/pip_check/index.html">pip check</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../cli/pip_lock/index.html">pip lock</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../cli/pip_lock/index.html">pip lock</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../cli/pip_download/index.html">pip download</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../cli/pip_download/index.html">pip download</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../cli/pip_wheel/index.html">pip wheel</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../cli/pip_wheel/index.html">pip wheel</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../cli/pip_hash/index.html">pip hash</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../cli/pip_hash/index.html">pip hash</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../cli/pip_search/index.html">pip search</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../cli/pip_search/index.html">pip search</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../cli/pip_index/index.html">pip index</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../cli/pip_index/index.html">pip index</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../cli/pip_cache/index.html">pip cache</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../cli/pip_cache/index.html">pip cache</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../cli/pip_config/index.html">pip config</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../cli/pip_config/index.html">pip config</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../cli/pip_debug/index.html">pip debug</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../cli/pip_debug/index.html">pip debug</a></span></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading" data-translated="true"><span class="original-text"><span class="caption-text">Project</span></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><span class="caption-text">プロジェクト</span></span></p>
+<ul>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../development/index.html">Development</a><input aria-label="Toggle navigation of Development" class="toctree-checkbox" id="toctree-checkbox-4" name="toctree-checkbox-4" role="switch" type="checkbox"><label for="toctree-checkbox-4"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../development/getting-started/index.html">Getting Started</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../development/getting-started/index.html">はじめに</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../development/contributing/index.html">Contributing</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../development/contributing/index.html">貢献</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../development/ci/index.html">Continuous Integration</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../development/ci/index.html">継続的インテグレーション</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../development/issue-triage/index.html">Issue Triage</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../development/issue-triage/index.html">課題トリアージ</a></span></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../development/architecture/index.html">Architecture of pip’s internals</a><input aria-label="Toggle navigation of Architecture of pip’s internals" class="toctree-checkbox" id="toctree-checkbox-5" name="toctree-checkbox-5" role="switch" type="checkbox"><label for="toctree-checkbox-5"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3" data-translated="true"><span class="original-text"><a class="reference internal" href="../../development/architecture/overview/index.html">Broad functionality overview</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../development/architecture/overview/index.html">広範な機能の概要</a></span></li>
+<li class="toctree-l3" data-translated="true"><span class="original-text"><a class="reference internal" href="../../development/architecture/anatomy/index.html">Repository anatomy &amp; directory structure</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../development/architecture/anatomy/index.html">リポジトリの構造とディレクトリ構造</a></span></li>
+<li class="toctree-l3" data-translated="true"><span class="original-text"><a class="reference internal" href="../../development/architecture/configuration-files/index.html">Configuration File Handling</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../development/architecture/configuration-files/index.html">設定ファイルの取り扱い</a></span></li>
+<li class="toctree-l3" data-translated="true"><span class="original-text"><a class="reference internal" href="../../development/architecture/package-finding/index.html">Finding and choosing files (<code class="docutils literal notranslate"><span class="pre">index</span></code> and <code class="docutils literal notranslate"><span class="pre">PackageFinder</span></code>)</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../development/architecture/package-finding/index.html">ファイルの検索と選択 (<code class="docutils literal notranslate"><span class="pre">index</span></code> と <code class="docutils literal notranslate"><span class="pre">PackageFinder</span></code>)</a></span></li>
+<li class="toctree-l3" data-translated="true"><span class="original-text"><a class="reference internal" href="../../development/architecture/command-line-interface/index.html">Command Line Interface</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../development/architecture/command-line-interface/index.html">コマンドラインインターフェース</a></span></li>
+<li class="toctree-l3" data-translated="true"><span class="original-text"><a class="reference internal" href="../../development/architecture/upgrade-options/index.html">Options that control the installation process</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../development/architecture/upgrade-options/index.html">インストールプロセスを制御するオプション</a></span></li>
+</ul>
+</li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../development/release-process/index.html">Release process</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../development/release-process/index.html">リリースプロセス</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../development/vendoring-policy/index.html">Vendoring Policy</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../development/vendoring-policy/index.html">ベンダリングポリシー</a></span></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../ux-research-design/index.html">UX Research &amp; Design</a><input aria-label="Toggle navigation of UX Research &amp; Design" class="toctree-checkbox" id="toctree-checkbox-6" name="toctree-checkbox-6" role="switch" type="checkbox"><label for="toctree-checkbox-6"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../ux-research-design/contribute/index.html">How to Contribute</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../ux-research-design/contribute/index.html">貢献する方法</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../ux-research-design/guidance/index.html">UX Guidance</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../ux-research-design/guidance/index.html">UX ガイダンス</a></span></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../ux-research-design/research-results/index.html">UX Research Results</a><input aria-label="Toggle navigation of UX Research Results" class="toctree-checkbox" id="toctree-checkbox-7" name="toctree-checkbox-7" role="switch" type="checkbox"><label for="toctree-checkbox-7"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3" data-translated="true"><span class="original-text"><a class="reference internal" href="../../ux-research-design/research-results/about-our-users/index.html">About pip’s Users</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../ux-research-design/research-results/about-our-users/index.html">pipのユーザーについて</a></span></li>
+<li class="toctree-l3" data-translated="true"><span class="original-text"><a class="reference internal" href="../../ux-research-design/research-results/mental-models/index.html">How Users Understand pip</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../ux-research-design/research-results/mental-models/index.html">ユーザーがpipを理解する方法</a></span></li>
+<li class="toctree-l3" data-translated="true"><span class="original-text"><a class="reference internal" href="../../ux-research-design/research-results/users-and-security/index.html">How pip users think about security</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../ux-research-design/research-results/users-and-security/index.html">pipユーザーのセキュリティに対する考え方</a></span></li>
+<li class="toctree-l3" data-translated="true"><span class="original-text"><a class="reference internal" href="../../ux-research-design/research-results/ci-cd/index.html">How pip is used in interactive environments (i.e. CI, CD)</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../ux-research-design/research-results/ci-cd/index.html">インタラクティブな環境（CI、CD）でのpipの使用方法</a></span></li>
+<li class="toctree-l3" data-translated="true"><span class="original-text"><a class="reference internal" href="../../ux-research-design/research-results/personas/index.html">pip Personas</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../ux-research-design/research-results/personas/index.html">pip ペルソナ</a></span></li>
+<li class="toctree-l3" data-translated="true"><span class="original-text"><a class="reference internal" href="../../ux-research-design/research-results/prioritizing-features/index.html">Prioritizing pip Features</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../ux-research-design/research-results/prioritizing-features/index.html">pip 機能の優先順位付け</a></span></li>
+<li class="toctree-l3" data-translated="true"><span class="original-text"><a class="reference internal" href="../../ux-research-design/research-results/override-conflicting-dependencies/index.html">Providing an override to install packages with conflicting dependencies</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../ux-research-design/research-results/override-conflicting-dependencies/index.html">依存関係の競合を解決するためのオーバーライドの提供</a></span></li>
+<li class="toctree-l3" data-translated="true"><span class="original-text"><a class="reference internal" href="../../ux-research-design/research-results/pip-force-reinstall/index.html">pip --force-reinstall</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../ux-research-design/research-results/pip-force-reinstall/index.html">pip --force-reinstall</a></span></li>
+<li class="toctree-l3" data-translated="true"><span class="original-text"><a class="reference internal" href="../../ux-research-design/research-results/pip-search/index.html">pip search</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../ux-research-design/research-results/pip-search/index.html">pip search</a></span></li>
+<li class="toctree-l3" data-translated="true"><span class="original-text"><a class="reference internal" href="../../ux-research-design/research-results/pip-upgrade-conflict/index.html">pip Upgrade Conflict</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../ux-research-design/research-results/pip-upgrade-conflict/index.html">pipアップグレードの競合</a></span></li>
+<li class="toctree-l3" data-translated="true"><span class="original-text"><a class="reference internal" href="../../ux-research-design/research-results/improving-pips-documentation/index.html">Improving pip’s Documentation</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../ux-research-design/research-results/improving-pips-documentation/index.html">pipのドキュメントの改善</a></span></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1" data-translated="true"><span class="original-text"><a class="reference internal" href="../../news/index.html">Changelog</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../news/index.html">変更履歴</a></span></li>
+<li class="toctree-l1" data-translated="true"><span class="original-text"><a class="reference external" href="https://github.com/pypa/.github/blob/main/CODE_OF_CONDUCT.md">Code of Conduct</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference external" href="https://github.com/pypa/.github/blob/main/CODE_OF_CONDUCT.md">行動規範</a></span></li>
+<li class="toctree-l1" data-translated="true"><span class="original-text"><a class="reference external" href="https://github.com/pypa/pip">GitHub</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference external" href="https://github.com/pypa/pip">GitHub</a></span></li>
+</ul>
+
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          <div class="view-this-page">
+  <a class="muted-link" href="../../_sources/topics/configuration.md.txt" title="View this page">
+    <svg><use href="#svg-eye"></use></svg>
+    <span class="visually-hidden">View this page</span>
+  </a>
+</div>
+<div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <section id="configuration">
+<span id="id1"></span><h1 data-translated="true"><span class="original-text">Configuration<a class="headerlink" href="#configuration" title="Link to this heading">¶</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">設定<a class="headerlink" href="#configuration" title="この見出しへのリンク">¶</a></span></h1>
+<p data-translated="true"><span class="original-text">pip allows a user to change its behaviour via 3 mechanisms:</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">pipはユーザーが3つのメカニズムを通じて動作を変更できるようにします:</span></p>
+<ul class="simple">
+<li><p data-translated="true"><span class="original-text">command line options</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">コマンドラインオプション</span></p></li>
+<li><p data-translated="true"><span class="original-text">environment variables</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">環境変数</span></p></li>
+<li><p data-translated="true"><span class="original-text">configuration files</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">設定ファイル</span></p></li>
+</ul>
+<p data-translated="true"><span class="original-text">This page explains how the configuration files and environment variables work,
+and how they are related to pip’s various command line options.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">このページでは、設定ファイルと環境変数の動作、およびそれらがpipのさまざまなコマンドラインオプションとどのように関連しているかを説明します。</span></p>
+<div class="admonition seealso">
+<p class="admonition-title" data-translated="true"><span class="original-text">See also</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">関連情報</span></p>
+<p data-translated="true"><span class="original-text"><a class="reference internal" href="../../cli/pip_config/index.html"><span class="doc">pip config</span></a> command, which helps manage pip’s configuration.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../cli/pip_config/index.html"><span class="doc">pip config</span></a> コマンドは、pipの設定を管理するのに役立ちます。</span></p>
+</div>
+<section id="configuration-files">
+<span id="config-file"></span><h2 data-translated="true"><span class="original-text">Configuration Files<a class="headerlink" href="#configuration-files" title="Link to this heading">¶</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">設定ファイル<a class="headerlink" href="#configuration-files" title="Link to this heading">¶</a></span></h2>
+<p data-translated="true"><span class="original-text">Configuration files can change the default values for command line options.
+The files are written using standard INI format.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">設定ファイルは、コマンドラインオプションのデフォルト値を変更できます。
+ファイルは標準のINI形式で記述されています。</span></p>
+<p data-translated="true"><span class="original-text">pip has 3 “levels” of configuration files:</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">pipには3つの「レベル」の設定ファイルがあります:</span></p>
+<ul class="simple">
+<li><p data-translated="true"><span class="original-text"><code class="docutils literal notranslate"><span class="pre">global</span></code>: system-wide configuration file, shared across users.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><code class="docutils literal notranslate"><span class="pre">global</span></code>: システム全体の設定ファイルで、ユーザー間で共有されます。</span></p></li>
+<li><p data-translated="true"><span class="original-text"><code class="docutils literal notranslate"><span class="pre">user</span></code>: per-user configuration file.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><code class="docutils literal notranslate"><span class="pre">user</span></code>: ユーザーごとの設定ファイルです。</span></p></li>
+<li><p data-translated="true"><span class="original-text"><code class="docutils literal notranslate"><span class="pre">site</span></code>: per-environment configuration file; i.e. per-virtualenv.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><code class="docutils literal notranslate"><span class="pre">site</span></code>: 環境ごとの設定ファイル; すなわち、仮想環境ごとの設定です。</span></p></li>
+</ul>
+<p data-translated="true"><span class="original-text">Additionally, environment variables can be specified which will override any of the above.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">さらに、上記の設定を上書きする環境変数を指定することもできます。</span></p>
+<section id="location">
+<h3 data-translated="true"><span class="original-text">Location<a class="headerlink" href="#location" title="Link to this heading">¶</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">場所<a class="headerlink" href="#location" title="Link to this heading">¶</a></span></h3>
+<p data-translated="true"><span class="original-text">pip’s configuration files are located in fairly standard locations. This
+location is different on different operating systems, and has some additional
+complexity for backwards compatibility reasons. Note that if user config files
+exist in both the legacy and current locations, values in the current file
+will override values in the legacy file.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">pipの設定ファイルは、かなり標準的な場所にあります。この場所はオペレーティングシステムによって異なり、後方互換性の理由から追加の複雑さがあります。ユーザー設定ファイルがレガシーと現在の両方の場所に存在する場合、現在のファイルの値がレガシーファイルの値を上書きすることに注意してください。</span></p>
+<div class="tab-set docutils">
+<input checked="True" class="tab-input" id="tab-set--0-input--1" name="tab-set--0" type="radio"><label class="tab-label" for="tab-set--0-input--1">Unix</label><div class="tab-content docutils">
+<dl class="simple myst">
+<dt data-translated="true"><span class="original-text">Global</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">グローバル</span></dt><dd><p data-translated="true"><span class="original-text">In a “pip” subdirectory of any of the paths set in the environment variable
+<code class="docutils literal notranslate"><span class="pre">XDG_CONFIG_DIRS</span></code> (if it exists), for example <code class="file docutils literal notranslate"><span class="pre">/etc/xdg/pip/pip.conf</span></code>.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">環境変数<code class="docutils literal notranslate"><span class="pre">XDG_CONFIG_DIRS</span></code>に設定されたパスのいずれかの「pip」サブディレクトリ内（存在する場合）、例えば<code class="file docutils literal notranslate"><span class="pre">/etc/xdg/pip/pip.conf</span></code>です。</span></p>
+<p data-translated="true"><span class="original-text">This will be followed by loading <code class="file docutils literal notranslate"><span class="pre">/etc/pip.conf</span></code>.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">次に、<code class="file docutils literal notranslate"><span class="pre">/etc/pip.conf</span></code>が読み込まれます。</span></p>
+</dd>
+<dt data-translated="true"><span class="original-text">User</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">ユーザー</span></dt><dd><p data-translated="true"><span class="original-text"><code class="file docutils literal notranslate"><span class="pre">$HOME/.config/pip/pip.conf</span></code>, which respects the <code class="docutils literal notranslate"><span class="pre">XDG_CONFIG_HOME</span></code> environment variable.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><code class="file docutils literal notranslate"><span class="pre">$HOME/.config/pip/pip.conf</span></code>は、<code class="docutils literal notranslate"><span class="pre">XDG_CONFIG_HOME</span></code>環境変数を尊重します。</span></p>
+<p data-translated="true"><span class="original-text">The legacy “per-user” configuration file is also loaded, if it exists: <code class="file docutils literal notranslate"><span class="pre">$HOME/.pip/pip.conf</span></code>.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">レガシーの「ユーザーごとの」設定ファイルも存在する場合は読み込まれます: <code class="file docutils literal notranslate"><span class="pre">$HOME/.pip/pip.conf</span></code>。</span></p>
+</dd>
+<dt data-translated="true"><span class="original-text">Site</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">サイト</span></dt><dd><p data-translated="true"><span class="original-text"><code class="file docutils literal notranslate"><span class="pre">$VIRTUAL_ENV/pip.conf</span></code></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><code class="file docutils literal notranslate"><span class="pre">$VIRTUAL_ENV/pip.conf</span></code></span></p>
+</dd>
+</dl>
+</div>
+<input class="tab-input" id="tab-set--0-input--2" name="tab-set--0" type="radio"><label class="tab-label" for="tab-set--0-input--2">MacOS</label><div class="tab-content docutils">
+<dl class="simple myst">
+<dt data-translated="true"><span class="original-text">Global</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">グローバル</span></dt><dd><p data-translated="true"><span class="original-text"><code class="file docutils literal notranslate"><span class="pre">/Library/Application</span> <span class="pre">Support/pip/pip.conf</span></code></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><code class="file docutils literal notranslate"><span class="pre">/Library/Application</span> <span class="pre">Support/pip/pip.conf</span></code></span></p>
+</dd>
+<dt data-translated="true"><span class="original-text">User</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">ユーザー</span></dt><dd><p data-translated="true"><span class="original-text"><code class="file docutils literal notranslate"><span class="pre">$HOME/Library/Application</span> <span class="pre">Support/pip/pip.conf</span></code>
+if directory <code class="docutils literal notranslate"><span class="pre">$HOME/Library/Application</span> <span class="pre">Support/pip</span></code> exists
+else <code class="file docutils literal notranslate"><span class="pre">$HOME/.config/pip/pip.conf</span></code></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><code class="file docutils literal notranslate"><span class="pre">$HOME/Library/Application</span> <span class="pre">Support/pip/pip.conf</span></code>
+ディレクトリ <code class="docutils literal notranslate"><span class="pre">$HOME/Library/Application</span> <span class="pre">Support/pip</span></code> が存在する場合
+それ以外の場合は <code class="file docutils literal notranslate"><span class="pre">$HOME/.config/pip/pip.conf</span></code></span></p>
+<p data-translated="true"><span class="original-text">The legacy “per-user” configuration file is also loaded, if it exists: <code class="file docutils literal notranslate"><span class="pre">$HOME/.pip/pip.conf</span></code>.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">レガシーの「ユーザーごとの」設定ファイルも存在する場合は読み込まれます: <code class="file docutils literal notranslate"><span class="pre">$HOME/.pip/pip.conf</span></code>。</span></p>
+</dd>
+<dt data-translated="true"><span class="original-text">Site</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">サイト</span></dt><dd><p data-translated="true"><span class="original-text"><code class="file docutils literal notranslate"><span class="pre">$VIRTUAL_ENV/pip.conf</span></code></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><code class="file docutils literal notranslate"><span class="pre">$VIRTUAL_ENV/pip.conf</span></code></span></p>
+</dd>
+</dl>
+</div>
+<input class="tab-input" id="tab-set--0-input--3" name="tab-set--0" type="radio"><label class="tab-label" for="tab-set--0-input--3">Windows</label><div class="tab-content docutils">
+<dl class="simple myst">
+<dt data-translated="true"><span class="original-text">Global</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">グローバル</span></dt><dd><ul class="simple">
+<li><p data-translated="true"><span class="original-text">On Windows 7 and later: <code class="file docutils literal notranslate"><span class="pre">C:\ProgramData\pip\pip.ini</span></code>
+(hidden but writeable)</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">Windows 7以降: <code class="file docutils literal notranslate"><span class="pre">C:\ProgramData\pip\pip.ini</span></code>
+(隠されていますが、書き込み可能です)</span></p></li>
+<li><p data-translated="true"><span class="original-text">On Windows Vista: Global configuration is not supported.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">Windows Vista: グローバル設定はサポートされていません。</span></p></li>
+<li><p data-translated="true"><span class="original-text">On Windows XP:
+<code class="file docutils literal notranslate"><span class="pre">C:\Documents</span> <span class="pre">and</span> <span class="pre">Settings\All</span> <span class="pre">Users\Application</span> <span class="pre">Data\pip\pip.ini</span></code></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">Windows XP:
+<code class="file docutils literal notranslate"><span class="pre">C:\Documents</span> <span class="pre">and</span> <span class="pre">Settings\All</span> <span class="pre">Users\Application</span> <span class="pre">Data\pip\pip.ini</span></code></span></p></li>
+</ul>
+</dd>
+<dt data-translated="true"><span class="original-text">User</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">ユーザー</span></dt><dd><p data-translated="true"><span class="original-text"><code class="file docutils literal notranslate"><span class="pre">%APPDATA%\pip\pip.ini</span></code></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><code class="file docutils literal notranslate"><span class="pre">%APPDATA%\pip\pip.ini</span></code></span></p>
+<p data-translated="true"><span class="original-text">The legacy “per-user” configuration file is also loaded, if it exists: <code class="file docutils literal notranslate"><span class="pre">%HOME%\pip\pip.ini</span></code></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">レガシーの「ユーザーごとの」設定ファイルも存在する場合は読み込まれます: <code class="file docutils literal notranslate"><span class="pre">%HOME%\pip\pip.ini</span></code></span></p>
+</dd>
+<dt data-translated="true"><span class="original-text">Site</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">サイト</span></dt><dd><p data-translated="true"><span class="original-text"><code class="file docutils literal notranslate"><span class="pre">%VIRTUAL_ENV%\pip.ini</span></code></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><code class="file docutils literal notranslate"><span class="pre">%VIRTUAL_ENV%\pip.ini</span></code></span></p>
+</dd>
+</dl>
+</div>
+</div>
+</section>
+<section id="pip-config-file">
+<h3 data-translated="true"><span class="original-text"><code class="docutils literal notranslate"><span class="pre">PIP_CONFIG_FILE</span></code><a class="headerlink" href="#pip-config-file" title="Link to this heading">¶</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><code class="docutils literal notranslate"><span class="pre">PIP_CONFIG_FILE</span></code><a class="headerlink" href="#pip-config-file" title="この見出しへのリンク">¶</a></span></h3>
+<p data-translated="true"><span class="original-text">Additionally, the environment variable <code class="docutils literal notranslate"><span class="pre">PIP_CONFIG_FILE</span></code> can be used to specify
+a configuration file that’s loaded last, and whose values override the values
+set in the aforementioned files. Setting this to <a class="reference external" href="https://docs.python.org/3/library/os.html#os.devnull#os.devnull" title="(in Python v3.14)"><code class="xref any docutils literal notranslate"><span class="pre">os.devnull</span></code></a>
+disables the loading of <em>all</em> configuration files. Note that if a file exists
+at the location that this is set to, the user config file will not be loaded.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">さらに、環境変数 <code class="docutils literal notranslate"><span class="pre">PIP_CONFIG_FILE</span></code> を使用して、最後に読み込まれる設定ファイルを指定でき、その値は前述のファイルに設定された値を上書きします。これを <a class="reference external" href="https://docs.python.org/3/library/os.html#os.devnull#os.devnull" title="(Python v3.14で)"><code class="xref any docutils literal notranslate"><span class="pre">os.devnull</span></code></a> に設定すると、<em>すべての</em> 設定ファイルの読み込みが無効になります。設定した場所にファイルが存在する場合、ユーザー設定ファイルは読み込まれないことに注意してください。</span></p>
+</section>
+<section id="loading-order">
+<span id="config-precedence"></span><h3 data-translated="true"><span class="original-text">Loading order<a class="headerlink" href="#loading-order" title="Link to this heading">¶</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">読み込み順序<a class="headerlink" href="#loading-order" title="この見出しへのリンク">¶</a></span></h3>
+<p data-translated="true"><span class="original-text">When multiple configuration files are found, pip combines them in the following
+order:</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">複数の設定ファイルが見つかった場合、pipは次の順序でそれらを組み合わせます：</span></p>
+<ul class="simple">
+<li><p data-translated="true"><span class="original-text">Global</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">グローバル</span></p></li>
+<li><p data-translated="true"><span class="original-text">User</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">ユーザー</span></p></li>
+<li><p data-translated="true"><span class="original-text">Site</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">サイト</span></p></li>
+<li><p data-translated="true"><span class="original-text"><code class="docutils literal notranslate"><span class="pre">PIP_CONFIG_FILE</span></code>, if given.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><code class="docutils literal notranslate"><span class="pre">PIP_CONFIG_FILE</span></code> が指定されている場合。</span></p></li>
+</ul>
+<p data-translated="true"><span class="original-text">Each file read overrides any values read from previous files, so if the
+global timeout is specified in both the global file and the per-user file
+then the latter value will be used.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">各ファイルの読み込みは、前のファイルから読み込まれた値を上書きするため、グローバルファイルとユーザーファイルの両方にグローバルタイムアウトが指定されている場合、後者の値が使用されます。</span></p>
+</section>
+<section id="naming">
+<h3 data-translated="true"><span class="original-text">Naming<a class="headerlink" href="#naming" title="Link to this heading">¶</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">命名<a class="headerlink" href="#naming" title="この見出しへのリンク">¶</a></span></h3>
+<p data-translated="true"><span class="original-text">The names of the settings are derived from the long command line option.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">設定の名前は、長いコマンドラインオプションに由来しています。</span></p>
+<p data-translated="true"><span class="original-text">As an example, if you want to use a different package index (<code class="docutils literal notranslate"><span class="pre">--index-url</span></code>) and
+set the HTTP timeout (<code class="docutils literal notranslate"><span class="pre">--timeout</span></code>) to 60 seconds, your config file would
+look like this:</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">例えば、異なるパッケージインデックス (<code class="docutils literal notranslate"><span class="pre">--index-url</span></code>) を使用し、HTTPタイムアウト (<code class="docutils literal notranslate"><span class="pre">--timeout</span></code>) を60秒に設定したい場合、あなたの設定ファイルは次のようになります:</span></p>
+<div class="highlight-ini notranslate"><div class="highlight"><pre id="codecell0"><span></span><span class="k">[global]</span>
+<span class="na">timeout</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">60</span>
+<span class="na">index-url</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">https://download.zope.org/ppix</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell0">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+</section>
+<section id="per-command-section">
+<h3 data-translated="true"><span class="original-text">Per-command section<a class="headerlink" href="#per-command-section" title="Link to this heading">¶</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">コマンドごとのセクション<a class="headerlink" href="#per-command-section" title="Link to this heading">¶</a></span></h3>
+<p data-translated="true"><span class="original-text">Each subcommand can be configured optionally in its own section. This overrides
+the global setting with the same name.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">各サブコマンドは、オプションで独自のセクションで設定できます。これは、同じ名前のグローバル設定を上書きします。</span></p>
+<p data-translated="true"><span class="original-text">As an example, if you want to decrease the <code class="docutils literal notranslate"><span class="pre">timeout</span></code> to <code class="docutils literal notranslate"><span class="pre">10</span></code> seconds when
+running the <a class="reference internal" href="../../cli/pip_freeze/index.html#pip-freeze"><span class="std std-ref">pip freeze</span></a>, and use <code class="docutils literal notranslate"><span class="pre">60</span></code> seconds for all other commands:</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">例えば、<code class="docutils literal notranslate"><span class="pre">pip freeze</span></code>を実行する際に<code class="docutils literal notranslate"><span class="pre">timeout</span></code>を<code class="docutils literal notranslate"><span class="pre">10</span></code>秒に減少させ、他のすべてのコマンドには<code class="docutils literal notranslate"><span class="pre">60</span></code>秒を使用したい場合:</span></p>
+<div class="highlight-ini notranslate"><div class="highlight"><pre id="codecell1"><span></span><span class="k">[global]</span>
+<span class="na">timeout</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">60</span>
+
+<span class="k">[freeze]</span>
+<span class="na">timeout</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">10</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell1">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+</section>
+<section id="boolean-options">
+<h3 data-translated="true"><span class="original-text">Boolean options<a class="headerlink" href="#boolean-options" title="Link to this heading">¶</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">ブールオプション<a class="headerlink" href="#boolean-options" title="Link to this heading">¶</a></span></h3>
+<p data-translated="true"><span class="original-text">Boolean options like <code class="docutils literal notranslate"><span class="pre">--ignore-installed</span></code> or <code class="docutils literal notranslate"><span class="pre">--no-dependencies</span></code> can be set
+like this:</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><code class="docutils literal notranslate"><span class="pre">--ignore-installed</span></code>や<code class="docutils literal notranslate"><span class="pre">--no-dependencies</span></code>のようなブールオプションは、次のように設定できます:</span></p>
+<div class="highlight-ini notranslate"><div class="highlight"><pre id="codecell2"><span></span><span class="k">[install]</span>
+<span class="na">ignore-installed</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">true</span>
+<span class="na">no-dependencies</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">yes</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell2">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+<p data-translated="true"><span class="original-text">To enable the boolean options <code class="docutils literal notranslate"><span class="pre">--no-compile</span></code>, <code class="docutils literal notranslate"><span class="pre">--no-warn-script-location</span></code> and
+<code class="docutils literal notranslate"><span class="pre">--no-cache-dir</span></code>, falsy values have to be used:</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">ブールオプション<code class="docutils literal notranslate"><span class="pre">--no-compile</span></code>、<code class="docutils literal notranslate"><span class="pre">--no-warn-script-location</span></code>、および<code class="docutils literal notranslate"><span class="pre">--no-cache-dir</span></code>を有効にするには、偽の値を使用する必要があります:</span></p>
+<div class="highlight-ini notranslate"><div class="highlight"><pre id="codecell3"><span></span><span class="k">[global]</span>
+<span class="na">no-cache-dir</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">false</span>
+
+<span class="k">[install]</span>
+<span class="na">no-compile</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">no</span>
+<span class="na">no-warn-script-location</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">false</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell3">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+</section>
+<section id="repeatable-options">
+<h3 data-translated="true"><span class="original-text">Repeatable options<a class="headerlink" href="#repeatable-options" title="Link to this heading">¶</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">繰り返し可能なオプション<a class="headerlink" href="#repeatable-options" title="Link to this heading">¶</a></span></h3>
+<p data-translated="true"><span class="original-text">For options which can be repeated like <code class="docutils literal notranslate"><span class="pre">--verbose</span></code> and <code class="docutils literal notranslate"><span class="pre">--quiet</span></code>, a
+non-negative integer can be used to represent the level to be specified:</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><code class="docutils literal notranslate"><span class="pre">--verbose</span></code>や<code class="docutils literal notranslate"><span class="pre">--quiet</span></code>のように繰り返し可能なオプションには、指定するレベルを表すために非負整数を使用できます:</span></p>
+<div class="highlight-ini notranslate"><div class="highlight"><pre id="codecell4"><span></span><span class="k">[global]</span>
+<span class="na">quiet</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">0</span>
+<span class="na">verbose</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">2</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell4">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+<p data-translated="true"><span class="original-text">It is possible to append values to a section within a configuration file. This
+is applicable to appending options like <code class="docutils literal notranslate"><span class="pre">--find-links</span></code> or <code class="docutils literal notranslate"><span class="pre">--trusted-host</span></code>,
+which can be written on multiple lines:</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">設定ファイル内のセクションに値を追加することが可能です。これは、<code class="docutils literal notranslate"><span class="pre">--find-links</span></code> や <code class="docutils literal notranslate"><span class="pre">--trusted-host</span></code> のようなオプションを複数行にわたって追加することに適用されます。</span></p>
+<div class="highlight-ini notranslate"><div class="highlight"><pre id="codecell5"><span></span><span class="k">[global]</span>
+<span class="na">find-links</span><span class="w"> </span><span class="o">=</span>
+<span class="w">    </span><span class="na">http</span><span class="o">:</span><span class="s">//download.example.com</span>
+
+<span class="k">[install]</span>
+<span class="na">find-links</span><span class="w"> </span><span class="o">=</span>
+<span class="w">    </span><span class="na">http</span><span class="o">:</span><span class="s">//mirror1.example.com</span>
+<span class="w">    </span><span class="na">http</span><span class="o">:</span><span class="s">//mirror2.example.com</span>
+
+<span class="na">trusted-host</span><span class="w"> </span><span class="o">=</span>
+<span class="w">    </span><span class="na">mirror1.example.com</span>
+<span class="w">    </span><span class="na">mirror2.example.com</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell5">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+<p data-translated="true"><span class="original-text">This enables users to add additional values in the order of entry for such
+command line arguments.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">これにより、ユーザーはそのようなコマンドライン引数の入力順に追加の値を追加できます。</span></p>
+</section>
+</section>
+<section id="environment-variables">
+<h2 data-translated="true"><span class="original-text">Environment Variables<a class="headerlink" href="#environment-variables" title="Link to this heading">¶</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">環境変数<a class="headerlink" href="#environment-variables" title="Link to this heading">¶</a></span></h2>
+<p data-translated="true"><span class="original-text">pip’s command line options can be set with environment variables using the
+format <code class="docutils literal notranslate"><span class="pre">PIP_&lt;UPPER_LONG_NAME&gt;</span></code> . Dashes (<code class="docutils literal notranslate"><span class="pre">-</span></code>) have to be replaced with
+underscores (<code class="docutils literal notranslate"><span class="pre">_</span></code>).</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">pipのコマンドラインオプションは、<code class="docutils literal notranslate"><span class="pre">PIP_&lt;UPPER_LONG_NAME&gt;</span></code> という形式を使用して環境変数で設定できます。ダッシュ (<code class="docutils literal notranslate"><span class="pre">-</span></code>) はアンダースコア (<code class="docutils literal notranslate"><span class="pre">_</span></code>) に置き換える必要があります。</span></p>
+<ul>
+<li><p data-translated="true"><span class="original-text"><code class="docutils literal notranslate"><span class="pre">PIP_TIMEOUT=60</span></code> is the same as <code class="docutils literal notranslate"><span class="pre">--timeout=60</span></code></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><code class="docutils literal notranslate"><span class="pre">PIP_TIMEOUT=60</span></code> は <code class="docutils literal notranslate"><span class="pre">--timeout=60</span></code> と同じです。</span></p></li>
+<li><div class="highlight-default notranslate"><div class="highlight"><pre id="codecell6"><span></span><span class="n">PIP_FIND_LINKS</span><span class="o">=</span><span class="s2">"http://mirror1.example.com http://mirror2.example.com"</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell6">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+<p data-translated="true"><span class="original-text">is the same as</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">は同じです。</span></p>
+<div class="highlight-default notranslate"><div class="highlight"><pre id="codecell7"><span></span><span class="o">--</span><span class="n">find</span><span class="o">-</span><span class="n">links</span><span class="o">=</span><span class="n">http</span><span class="p">:</span><span class="o">//</span><span class="n">mirror1</span><span class="o">.</span><span class="n">example</span><span class="o">.</span><span class="n">com</span> <span class="o">--</span><span class="n">find</span><span class="o">-</span><span class="n">links</span><span class="o">=</span><span class="n">http</span><span class="p">:</span><span class="o">//</span><span class="n">mirror2</span><span class="o">.</span><span class="n">example</span><span class="o">.</span><span class="n">com</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell7">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+</li>
+</ul>
+<p data-translated="true"><span class="original-text">Repeatable options that do not take a value (such as <code class="docutils literal notranslate"><span class="pre">--verbose</span></code>) can be
+specified using the number of repetitions:</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">値を取らない繰り返し可能なオプション（例えば <code class="docutils literal notranslate"><span class="pre">--verbose</span></code>）は、繰り返しの回数を使用して指定できます。</span></p>
+<ul class="simple">
+<li><p data-translated="true"><span class="original-text"><code class="docutils literal notranslate"><span class="pre">PIP_VERBOSE=3</span></code> is the same as <code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">-vvv</span></code></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><code class="docutils literal notranslate"><span class="pre">PIP_VERBOSE=3</span></code> は <code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">-vvv</span></code> と同じです。</span></p></li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title" data-translated="true"><span class="original-text">Note</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">注意</span></p>
+<p data-translated="true"><span class="original-text">Environment variables set to an empty string (like with <code class="docutils literal notranslate"><span class="pre">export</span> <span class="pre">X=</span></code> on Unix) will <strong>not</strong> be treated as false.
+Use <code class="docutils literal notranslate"><span class="pre">no</span></code>, <code class="docutils literal notranslate"><span class="pre">false</span></code> or <code class="docutils literal notranslate"><span class="pre">0</span></code> instead.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">空の文字列に設定された環境変数（Unixでの <code class="docutils literal notranslate"><span class="pre">export</span> <span class="pre">X=</span></code> のようなもの）は、<strong>偽</strong>として扱われません。代わりに <code class="docutils literal notranslate"><span class="pre">no</span></code>、<code class="docutils literal notranslate"><span class="pre">false</span></code> または <code class="docutils literal notranslate"><span class="pre">0</span></code> を使用してください。</span></p>
+</div>
+</section>
+<section id="precedence-override-order">
+<h2 data-translated="true"><span class="original-text">Precedence / Override order<a class="headerlink" href="#precedence-override-order" title="Link to this heading">¶</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">優先順位 / 上書き順序<a class="headerlink" href="#precedence-override-order" title="Link to this heading">¶</a></span></h2>
+<p data-translated="true"><span class="original-text">Command line options override environment variables, which override the
+values in a configuration file. Within the configuration file, values in
+command-specific sections override values in the global section.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">コマンドラインオプションは環境変数を上書きし、環境変数は設定ファイル内の値を上書きします。設定ファイル内では、コマンド固有のセクションの値がグローバルセクションの値を上書きします。</span></p>
+<p data-translated="true"><span class="original-text">Examples:</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">例:</span></p>
+<ul class="simple">
+<li><p data-translated="true"><span class="original-text"><code class="docutils literal notranslate"><span class="pre">--host=foo</span></code> overrides <code class="docutils literal notranslate"><span class="pre">PIP_HOST=foo</span></code></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><code class="docutils literal notranslate"><span class="pre">--host=foo</span></code> は <code class="docutils literal notranslate"><span class="pre">PIP_HOST=foo</span></code> を上書きします。</span></p></li>
+<li><p data-translated="true"><span class="original-text"><code class="docutils literal notranslate"><span class="pre">PIP_HOST=foo</span></code> overrides a config file with <code class="docutils literal notranslate"><span class="pre">[global]</span> <span class="pre">host</span> <span class="pre">=</span> <span class="pre">foo</span></code></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><code class="docutils literal notranslate"><span class="pre">PIP_HOST=foo</span></code> は <code class="docutils literal notranslate"><span class="pre">[global]</span> <span class="pre">host</span> <span class="pre">=</span> <span class="pre">foo</span></code> の設定ファイルを上書きします。</span></p></li>
+<li><p data-translated="true"><span class="original-text">A command specific section in the config file <code class="docutils literal notranslate"><span class="pre">[&lt;command&gt;]</span> <span class="pre">host</span> <span class="pre">=</span> <span class="pre">bar</span></code>
+overrides the option with same name in the <code class="docutils literal notranslate"><span class="pre">[global]</span></code> config file section.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">設定ファイルのコマンド固有のセクション <code class="docutils literal notranslate"><span class="pre">[&lt;command&gt;]</span> <span class="pre">host</span> <span class="pre">=</span> <span class="pre">bar</span></code> は、<code class="docutils literal notranslate"><span class="pre">[global]</span></code> 設定ファイルセクション内の同名のオプションを上書きします。</span></p></li>
+</ul>
+</section>
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          <a class="next-page" href="../dependency-resolution/index.html">
+              <div class="page-info">
+                <div class="context">
+                  <span>Next</span>
+                </div>
+                <div class="title">Dependency Resolution</div>
+              </div>
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+            </a>
+          <a class="prev-page" href="../caching/index.html">
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+              <div class="page-info">
+                <div class="context">
+                  <span>Previous</span>
+                </div>
+                
+                <div class="title">Caching</div>
+                
+              </div>
+            </a>
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">
+                <a href="../../copyright/index.html">Copyright</a> © The pip developers
+            </div>
+            Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
+            
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">Configuration</a><ul>
+<li><a class="reference internal" href="#configuration-files">Configuration Files</a><ul>
+<li data-translated="true"><span class="original-text"><a class="reference internal" href="#location">Location</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="#location">場所</a></span></li>
+<li data-translated="true"><span class="original-text"><a class="reference internal" href="#pip-config-file"><code class="docutils literal notranslate"><span class="pre">PIP_CONFIG_FILE</span></code></a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="#pip-config-file"><code class="docutils literal notranslate"><span class="pre">PIP_CONFIG_FILE</span></code></a></span></li>
+<li data-translated="true"><span class="original-text"><a class="reference internal" href="#loading-order">Loading order</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="#loading-order">読み込み順序</a></span></li>
+<li data-translated="true"><span class="original-text"><a class="reference internal" href="#naming">Naming</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="#naming">命名</a></span></li>
+<li data-translated="true"><span class="original-text"><a class="reference internal" href="#per-command-section">Per-command section</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="#per-command-section">コマンドごとのセクション</a></span></li>
+<li data-translated="true"><span class="original-text"><a class="reference internal" href="#boolean-options">Boolean options</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="#boolean-options">ブールオプション</a></span></li>
+<li data-translated="true"><span class="original-text"><a class="reference internal" href="#repeatable-options">Repeatable options</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="#repeatable-options">繰り返し可能なオプション</a></span></li>
+</ul>
+</li>
+<li data-translated="true"><span class="original-text"><a class="reference internal" href="#environment-variables">Environment Variables</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="#environment-variables">環境変数</a></span></li>
+<li data-translated="true"><span class="original-text"><a class="reference internal" href="#precedence-override-order">Precedence / Override order</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="#precedence-override-order">優先順位 / オーバーライド順序</a></span></li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div><script src="../../_static/documentation_options.js%253Fv=9365a088"></script>
+    <script src="../../_static/doctools.js%253Fv=9a2dae69"></script>
+    <script src="../../_static/sphinx_highlight.js%253Fv=dc90522c"></script>
+    <script src="../../_static/scripts/furo.js%253Fv=46bd48cc"></script>
+    <script src="../../_static/clipboard.min.js%253Fv=a7894cd8"></script>
+    <script src="../../_static/copybutton.js%253Fv=80126f2a"></script>
+    <script src="../../_static/tabs.js%253Fv=3ee01567"></script>
+    
+<button id="ai-toggle-btn">原文を表示</button><script>
+                document.getElementById('ai-toggle-btn').onclick = function() {
+                    const body = document.body;
+                    const btn = document.getElementById('ai-toggle-btn');
+                    const currentMode = body.getAttribute('data-view-mode');
+                    if (currentMode === 'translation-only') {
+                        body.removeAttribute('data-view-mode');
+                        btn.textContent = '原文を非表示';
+                    } else {
+                        body.setAttribute('data-view-mode', 'translation-only');
+                        btn.textContent = '原文を表示';
+                    }
+                };
+            </script></body></html>

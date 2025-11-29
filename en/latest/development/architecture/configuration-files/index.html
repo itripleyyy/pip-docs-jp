@@ -1,0 +1,600 @@
+<!DOCTYPE html><html class="" lang="en" data-content_root="../../../" data-readthedocs-tool="sphinx" data-readthedocs-tool-theme="furo"><head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="search" title="Search" href="../../../search/index.html"><link rel="copyright" title="Copyright" href="../../../copyright/index.html"><link rel="next" title="Finding and choosing files (index and PackageFinder)" href="../package-finding/index.html"><link rel="prev" title="Repository anatomy &amp; directory structure" href="../anatomy/index.html">
+
+    <!-- Generated with Sphinx 7.4.7 and Furo 2025.09.25 -->
+        <title>Configuration File Handling - pip documentation v26.0.dev0</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css%253Fv=d111a655.css">
+    <link rel="stylesheet" type="text/css" href="../../../_static/styles/furo.css%253Fv=580074bf.css">
+    <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css%253Fv=76b2166b.css">
+    <link rel="stylesheet" type="text/css" href="../../../_static/tabs.css%253Fv=4c969af8.css">
+    <link rel="stylesheet" type="text/css" href="../../../_static/styles/furo-extensions.css%253Fv=8dab3a3b.css">
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #f2f2f2;
+  --color-code-foreground: #1e1e1e;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+      }
+    }
+  }
+</style><script async="" type="text/javascript" src="../../../../../_/static/javascript/readthedocs-addons.js"></script><meta name="readthedocs-project-slug" content="pip"><meta name="readthedocs-version-slug" content="latest"><meta name="readthedocs-resolver-filename" content="/development/architecture/configuration-files/"><meta name="readthedocs-http-status" content="200"><style id="ai-toggle-style">
+                .original-text { transition: opacity 0.3s; }
+                body[data-view-mode="translation-only"] .original-text { display: none !important; }
+                
+                #ai-toggle-btn {
+                    position: fixed;
+                    bottom: 20px;
+                    right: 20px;
+                    z-index: 9999;
+                    background: #007bff;
+                    color: white;
+                    border: none;
+                    border-radius: 50px;
+                    padding: 10px 20px;
+                    font-family: sans-serif;
+                    font-size: 14px;
+                    cursor: pointer;
+                    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+                    transition: transform 0.2s, background 0.2s;
+                }
+                #ai-toggle-btn:hover { transform: scale(1.05); background: #0056b3; }
+                #ai-toggle-btn:active { transform: scale(0.95); }
+            </style></head>
+  <body data-theme="auto" data-view-mode="translation-only">
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"></path>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z"></path>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"></path>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"></line>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"></line>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"></line>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"></line>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"></line>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"></line>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"></line>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"></line>
+      <circle cx="14.5" cy="9.55" r="3.6"></circle>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"></path>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"></line>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"></line>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"></line>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"></line>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"></line>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"></line>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"></line>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"></line>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"></circle>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4"></path>
+      <path d="M13.5 6.5l4 4"></path>
+      <path d="M20 21l2 -2l-2 -2"></path>
+      <path d="M17 17l-2 2l2 2"></path>
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0"></path>
+      <path d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008"></path>
+      <path d="M20 21l2 -2l-2 -2"></path>
+      <path d="M17 17l-2 2l2 2"></path>
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="../../../index.html"><div class="brand">pip documentation v26.0.dev0</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="../../../index.html">
+  
+  <span class="sidebar-brand-text">pip documentation v26.0.dev0</span>
+  
+</a><form class="sidebar-search-container" method="get" action="../../../search/index.html" role="search">
+  <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <ul>
+<li class="toctree-l1" data-translated="true"><span class="original-text"><a class="reference internal" href="../../../getting-started/index.html">Getting Started</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../../getting-started/index.html">はじめに</a></span></li>
+<li class="toctree-l1" data-translated="true"><span class="original-text"><a class="reference internal" href="../../../installation/index.html">Installation</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../../installation/index.html">インストール</a></span></li>
+<li class="toctree-l1" data-translated="true"><span class="original-text"><a class="reference internal" href="../../../user_guide/index.html">User Guide</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../../user_guide/index.html">ユーザーガイド</a></span></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../topics/index.html">Topic Guides</a><input aria-label="Toggle navigation of Topic Guides" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../../topics/authentication/index.html">Authentication</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../../topics/authentication/index.html">認証</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../../topics/caching/index.html">Caching</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../../topics/caching/index.html">キャッシング</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../../topics/configuration/index.html">Configuration</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../../topics/configuration/index.html">設定</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../../topics/dependency-resolution/index.html">Dependency Resolution</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../../topics/dependency-resolution/index.html">依存関係の解決</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../../topics/more-dependency-resolution/index.html">More on Dependency Resolution</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../../topics/more-dependency-resolution/index.html">依存関係の解決についてさらに</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../../topics/https-certificates/index.html">HTTPS Certificates</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../../topics/https-certificates/index.html">HTTPS証明書</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../../topics/local-project-installs/index.html">Local project installs</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../../topics/local-project-installs/index.html">ローカルプロジェクトのインストール</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../../topics/repeatable-installs/index.html">Repeatable Installs</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../../topics/repeatable-installs/index.html">再現可能なインストール</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../../topics/secure-installs/index.html">Secure installs</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../../topics/secure-installs/index.html">セキュアインストール</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../../topics/vcs-support/index.html">VCS Support</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../../topics/vcs-support/index.html">VCSサポート</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../../topics/python-option/index.html">Managing a different Python interpreter</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../../topics/python-option/index.html">異なるPythonインタープリタの管理</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../../topics/workflow/index.html">Pip is not a workflow management tool</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../../topics/workflow/index.html">Pipはワークフロー管理ツールではありません</a></span></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../reference/index.html">Reference</a><input aria-label="Toggle navigation of Reference" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"><label for="toctree-checkbox-2"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../../reference/build-system/index.html">Build System Interface</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../../reference/build-system/index.html">ビルドシステムインターフェース</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../../reference/requirement-specifiers/index.html">Requirement Specifiers</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../../reference/requirement-specifiers/index.html">要件指定子</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../../reference/requirements-file-format/index.html">Requirements File Format</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../../reference/requirements-file-format/index.html">要件ファイルフォーマット</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../../reference/installation-report/index.html">Installation Report</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../../reference/installation-report/index.html">インストールレポート</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../../reference/inspect-report/index.html"><code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">inspect</span></code> JSON output specification</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../../reference/inspect-report/index.html"><code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">inspect</span></code> JSON出力仕様</a></span></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../cli/index.html">Commands</a><input aria-label="Toggle navigation of Commands" class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" role="switch" type="checkbox"><label for="toctree-checkbox-3"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../../cli/pip/index.html">pip</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../../cli/pip/index.html">pip</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../../cli/pip_install/index.html">pip install</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../../cli/pip_install/index.html">pip install</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../../cli/pip_uninstall/index.html">pip uninstall</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../../cli/pip_uninstall/index.html">pip uninstall</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../../cli/pip_inspect/index.html">pip inspect</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../../cli/pip_inspect/index.html">pip inspect</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../../cli/pip_list/index.html">pip list</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../../cli/pip_list/index.html">pip list</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../../cli/pip_show/index.html">pip show</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../../cli/pip_show/index.html">pip show</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../../cli/pip_freeze/index.html">pip freeze</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../../cli/pip_freeze/index.html">pip freeze</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../../cli/pip_check/index.html">pip check</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../../cli/pip_check/index.html">pip check</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../../cli/pip_lock/index.html">pip lock</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../../cli/pip_lock/index.html">pip lock</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../../cli/pip_download/index.html">pip download</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../../cli/pip_download/index.html">pip download</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../../cli/pip_wheel/index.html">pip wheel</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../../cli/pip_wheel/index.html">pip wheel</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../../cli/pip_hash/index.html">pip hash</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../../cli/pip_hash/index.html">pip hash</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../../cli/pip_search/index.html">pip search</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../../cli/pip_search/index.html">pip search</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../../cli/pip_index/index.html">pip index</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../../cli/pip_index/index.html">pip index</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../../cli/pip_cache/index.html">pip cache</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../../cli/pip_cache/index.html">pip cache</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../../cli/pip_config/index.html">pip config</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../../cli/pip_config/index.html">pip config</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../../cli/pip_debug/index.html">pip debug</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../../cli/pip_debug/index.html">pip debug</a></span></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading" data-translated="true"><span class="original-text"><span class="caption-text">Project</span></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><span class="caption-text">プロジェクト</span></span></p>
+<ul class="current">
+<li class="toctree-l1 current has-children"><a class="reference internal" href="../../index.html">Development</a><input aria-label="Toggle navigation of Development" checked="" class="toctree-checkbox" id="toctree-checkbox-4" name="toctree-checkbox-4" role="switch" type="checkbox"><label for="toctree-checkbox-4"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../getting-started/index.html">Getting Started</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../getting-started/index.html">はじめに</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../contributing/index.html">Contributing</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../contributing/index.html">貢献</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../ci/index.html">Continuous Integration</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../ci/index.html">継続的インテグレーション</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../issue-triage/index.html">Issue Triage</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../issue-triage/index.html">イシュートリアージ</a></span></li>
+<li class="toctree-l2 current has-children"><a class="reference internal" href="../index.html">Architecture of pip’s internals</a><input aria-label="Toggle navigation of Architecture of pip’s internals" checked="" class="toctree-checkbox" id="toctree-checkbox-5" name="toctree-checkbox-5" role="switch" type="checkbox"><label for="toctree-checkbox-5"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l3" data-translated="true"><span class="original-text"><a class="reference internal" href="../overview/index.html">Broad functionality overview</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../overview/index.html">広範な機能の概要</a></span></li>
+<li class="toctree-l3" data-translated="true"><span class="original-text"><a class="reference internal" href="../anatomy/index.html">Repository anatomy &amp; directory structure</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../anatomy/index.html">リポジトリの構造とディレクトリ構造</a></span></li>
+<li class="toctree-l3 current current-page" data-translated="true"><span class="original-text"><a class="current reference internal" href="#">Configuration File Handling</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="current reference internal" href="#">設定ファイルの処理</a></span></li>
+<li class="toctree-l3" data-translated="true"><span class="original-text"><a class="reference internal" href="../package-finding/index.html">Finding and choosing files (<code class="docutils literal notranslate"><span class="pre">index</span></code> and <code class="docutils literal notranslate"><span class="pre">PackageFinder</span></code>)</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../package-finding/index.html">ファイルの検索と選択 (<code class="docutils literal notranslate"><span class="pre">index</span></code> と <code class="docutils literal notranslate"><span class="pre">PackageFinder</span></code>)</a></span></li>
+<li class="toctree-l3" data-translated="true"><span class="original-text"><a class="reference internal" href="../command-line-interface/index.html">Command Line Interface</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../command-line-interface/index.html">コマンドラインインターフェース</a></span></li>
+<li class="toctree-l3" data-translated="true"><span class="original-text"><a class="reference internal" href="../upgrade-options/index.html">Options that control the installation process</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../upgrade-options/index.html">インストールプロセスを制御するオプション</a></span></li>
+</ul>
+</li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../release-process/index.html">Release process</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../release-process/index.html">リリースプロセス</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../vendoring-policy/index.html">Vendoring Policy</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../vendoring-policy/index.html">ベンダリングポリシー</a></span></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../ux-research-design/index.html">UX Research &amp; Design</a><input aria-label="Toggle navigation of UX Research &amp; Design" class="toctree-checkbox" id="toctree-checkbox-6" name="toctree-checkbox-6" role="switch" type="checkbox"><label for="toctree-checkbox-6"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../../ux-research-design/contribute/index.html">How to Contribute</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../../ux-research-design/contribute/index.html">貢献する方法</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../../ux-research-design/guidance/index.html">UX Guidance</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../../ux-research-design/guidance/index.html">UXガイダンス</a></span></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../ux-research-design/research-results/index.html">UX Research Results</a><input aria-label="Toggle navigation of UX Research Results" class="toctree-checkbox" id="toctree-checkbox-7" name="toctree-checkbox-7" role="switch" type="checkbox"><label for="toctree-checkbox-7"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3" data-translated="true"><span class="original-text"><a class="reference internal" href="../../../ux-research-design/research-results/about-our-users/index.html">About pip’s Users</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../../ux-research-design/research-results/about-our-users/index.html">pipのユーザーについて</a></span></li>
+<li class="toctree-l3" data-translated="true"><span class="original-text"><a class="reference internal" href="../../../ux-research-design/research-results/mental-models/index.html">How Users Understand pip</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../../ux-research-design/research-results/mental-models/index.html">ユーザーがpipを理解する方法</a></span></li>
+<li class="toctree-l3" data-translated="true"><span class="original-text"><a class="reference internal" href="../../../ux-research-design/research-results/users-and-security/index.html">How pip users think about security</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../../ux-research-design/research-results/users-and-security/index.html">pipユーザーのセキュリティに関する考え方</a></span></li>
+<li class="toctree-l3" data-translated="true"><span class="original-text"><a class="reference internal" href="../../../ux-research-design/research-results/ci-cd/index.html">How pip is used in interactive environments (i.e. CI, CD)</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../../ux-research-design/research-results/ci-cd/index.html">インタラクティブな環境（CI、CD）でのpipの使用方法</a></span></li>
+<li class="toctree-l3" data-translated="true"><span class="original-text"><a class="reference internal" href="../../../ux-research-design/research-results/personas/index.html">pip Personas</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../../ux-research-design/research-results/personas/index.html">pipペルソナ</a></span></li>
+<li class="toctree-l3" data-translated="true"><span class="original-text"><a class="reference internal" href="../../../ux-research-design/research-results/prioritizing-features/index.html">Prioritizing pip Features</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../../ux-research-design/research-results/prioritizing-features/index.html">pip機能の優先順位付け</a></span></li>
+<li class="toctree-l3" data-translated="true"><span class="original-text"><a class="reference internal" href="../../../ux-research-design/research-results/override-conflicting-dependencies/index.html">Providing an override to install packages with conflicting dependencies</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../../ux-research-design/research-results/override-conflicting-dependencies/index.html">依存関係の競合を解決するためのオーバーライドの提供</a></span></li>
+<li class="toctree-l3" data-translated="true"><span class="original-text"><a class="reference internal" href="../../../ux-research-design/research-results/pip-force-reinstall/index.html">pip --force-reinstall</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../../ux-research-design/research-results/pip-force-reinstall/index.html">pip --force-reinstall</a></span></li>
+<li class="toctree-l3" data-translated="true"><span class="original-text"><a class="reference internal" href="../../../ux-research-design/research-results/pip-search/index.html">pip search</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../../ux-research-design/research-results/pip-search/index.html">pip search</a></span></li>
+<li class="toctree-l3" data-translated="true"><span class="original-text"><a class="reference internal" href="../../../ux-research-design/research-results/pip-upgrade-conflict/index.html">pip Upgrade Conflict</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../../ux-research-design/research-results/pip-upgrade-conflict/index.html">pipアップグレードの競合</a></span></li>
+<li class="toctree-l3" data-translated="true"><span class="original-text"><a class="reference internal" href="../../../ux-research-design/research-results/improving-pips-documentation/index.html">Improving pip’s Documentation</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../../ux-research-design/research-results/improving-pips-documentation/index.html">pipのドキュメントの改善</a></span></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1" data-translated="true"><span class="original-text"><a class="reference internal" href="../../../news/index.html">Changelog</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../../news/index.html">変更履歴</a></span></li>
+<li class="toctree-l1" data-translated="true"><span class="original-text"><a class="reference external" href="https://github.com/pypa/.github/blob/main/CODE_OF_CONDUCT.md">Code of Conduct</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference external" href="https://github.com/pypa/.github/blob/main/CODE_OF_CONDUCT.md">行動規範</a></span></li>
+<li class="toctree-l1" data-translated="true"><span class="original-text"><a class="reference external" href="https://github.com/pypa/pip">GitHub</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference external" href="https://github.com/pypa/pip">GitHub</a></span></li>
+</ul>
+
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          <div class="view-this-page">
+  <a class="muted-link" href="../../../_sources/development/architecture/configuration-files.rst.txt" title="View this page">
+    <svg><use href="#svg-eye"></use></svg>
+    <span class="visually-hidden">View this page</span>
+  </a>
+</div>
+<div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <section id="configuration-file-handling">
+<h1 data-translated="true"><span class="original-text">Configuration File Handling<a class="headerlink" href="#configuration-file-handling" title="Link to this heading">¶</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">設定ファイルの処理<a class="headerlink" href="#configuration-file-handling" title="この見出しへのリンク">¶</a></span></h1>
+<p data-translated="true"><span class="original-text">The <code class="docutils literal notranslate"><span class="pre">pip._internal.configuration</span></code> module is responsible for handling
+(eg. loading from and saving values to) configuration files that are used by
+pip. The module’s functionality is largely exposed through and coordinated by
+the module’s <code class="docutils literal notranslate"><span class="pre">Configuration</span></code> class.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">この <code class="docutils literal notranslate"><span class="pre">pip._internal.configuration</span></code> モジュールは、pipによって使用される設定ファイルの処理（例えば、値の読み込みや保存）を担当しています。このモジュールの機能は主に、モジュールの <code class="docutils literal notranslate"><span class="pre">Configuration</span></code> クラスを通じて公開され、調整されています。</span></p>
+<div class="admonition note">
+<p class="admonition-title" data-translated="true"><span class="original-text">Note</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">注意</span></p>
+<p data-translated="true"><span class="original-text">This section of the documentation is currently being written. pip
+developers welcome your help to complete this documentation. If you’re
+interested in helping out, please let us know in the
+<a class="reference external" href="https://github.com/pypa/pip/issues/6831">tracking issue</a>.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">このドキュメントのセクションは現在執筆中です。pipの開発者は、このドキュメントを完成させるためのあなたの助けを歓迎します。もし手伝っていただける場合は、<a class="reference external" href="https://github.com/pypa/pip/issues/6831">トラッキングイシュー</a>でお知らせください。</span></p>
+</div>
+<section id="overview">
+<span id="configuration-overview"></span><h2 data-translated="true"><span class="original-text">Overview<a class="headerlink" href="#overview" title="Link to this heading">¶</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">概要<a class="headerlink" href="#overview" title="この見出しへのリンク">¶</a></span></h2>
+<p data-translated="true"><span class="original-text">pip stores configuration files in standard OS-appropriate locations, which are
+determined by <code class="docutils literal notranslate"><span class="pre">appdirs</span></code>. These files are in the INI format and are processed
+with <code class="docutils literal notranslate"><span class="pre">RawConfigParser</span></code>.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">pipは、設定ファイルを標準のOSに適した場所に保存します。これらの場所は <code class="docutils literal notranslate"><span class="pre">appdirs</span></code> によって決定されます。これらのファイルはINI形式であり、<code class="docutils literal notranslate"><span class="pre">RawConfigParser</span></code> を使用して処理されます。</span></p>
+<p data-translated="true"><span class="original-text">pip uses configuration files in two operations:</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">pipは2つの操作で設定ファイルを使用します：</span></p>
+<ul class="simple">
+<li><p data-translated="true"><span class="original-text">During processing of command line options.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">コマンドラインオプションの処理中。</span></p>
+<ul>
+<li><p data-translated="true"><span class="original-text">Reading from <em>all</em> configuration sources</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><em>すべての</em> 設定ソースからの読み込み</span></p></li>
+</ul>
+</li>
+<li><p data-translated="true"><span class="original-text">As part of <code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">config</span></code> command.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">config</span></code> コマンドの一部として。</span></p>
+<ul>
+<li><p data-translated="true"><span class="original-text">Reading from <em>all</em> configuration sources</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><em>すべての</em> 設定ソースからの読み込み</span></p></li>
+<li><p data-translated="true"><span class="original-text">Manipulating a single configuration file</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">単一の設定ファイルの操作</span></p></li>
+</ul>
+</li>
+</ul>
+<p data-translated="true"><span class="original-text">Both of these operations utilize functionality provided the <code class="docutils literal notranslate"><span class="pre">Configuration</span></code>
+object, which encapsulates all the logic for handling configuration files and
+provides APIs for the same.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">これらの操作は、<code class="docutils literal notranslate"><span class="pre">Configuration</span></code>オブジェクトが提供する機能を利用しており、これは設定ファイルを扱うためのすべてのロジックをカプセル化し、同様のAPIを提供します。</span></p>
+<p data-translated="true"><span class="original-text">The remainder of this section documents the <code class="docutils literal notranslate"><span class="pre">Configuration</span></code> class, and
+discusses potential future refactoring ideas.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">このセクションの残りでは、<code class="docutils literal notranslate"><span class="pre">Configuration</span></code>クラスについて文書化し、将来のリファクタリングのアイデアについて議論します。</span></p>
+</section>
+<section id="configuration-class">
+<span id="id1"></span><h2 data-translated="true"><span class="original-text"><code class="docutils literal notranslate"><span class="pre">Configuration</span></code> class<a class="headerlink" href="#configuration-class" title="Link to this heading">¶</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><code class="docutils literal notranslate"><span class="pre">Configuration</span></code>クラス<a class="headerlink" href="#configuration-class" title="Link to this heading">¶</a></span></h2>
+<p data-translated="true"><span class="original-text"><code class="docutils literal notranslate"><span class="pre">Configuration</span></code> loads configuration values from sources in the local
+environment: a combination of configuration files and environment variables.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><code class="docutils literal notranslate"><span class="pre">Configuration</span></code>は、ローカル環境のソースから設定値を読み込みます：設定ファイルと環境変数の組み合わせです。</span></p>
+<p data-translated="true"><span class="original-text">It can be used in two “modes”, for reading all the values from the local
+environment and for manipulating a single configuration file. It differentiates
+between these two modes using the <code class="docutils literal notranslate"><span class="pre">load_only</span></code> attribute, which can be None or
+represent the <a class="reference internal" href="#config-kinds"><span class="std std-ref">kind</span></a> of the configuration file to be
+manipulated.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">これは、ローカル環境からすべての値を読み取るためと、単一の設定ファイルを操作するための2つの「モード」で使用できます。<code class="docutils literal notranslate"><span class="pre">load_only</span></code>属性を使用してこれら2つのモードを区別します。この属性はNoneであるか、操作する設定ファイルの<a class="reference internal" href="#config-kinds"><span class="std std-ref">kind</span></a>を表します。</span></p>
+<p data-translated="true"><span class="original-text">The <code class="docutils literal notranslate"><span class="pre">isolated</span></code> attribute determines which sources are used when loading the
+configuration. If <code class="docutils literal notranslate"><span class="pre">isolated</span></code> is <code class="docutils literal notranslate"><span class="pre">True</span></code>, user-specific configuration files
+and environment variables are not used.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><code class="docutils literal notranslate"><span class="pre">isolated</span></code>属性は、設定を読み込む際に使用されるソースを決定します。<code class="docutils literal notranslate"><span class="pre">isolated</span></code>が<code class="docutils literal notranslate"><span class="pre">True</span></code>の場合、ユーザー固有の設定ファイルと環境変数は使用されません。</span></p>
+<section id="reading-from-local-environment">
+<h3 data-translated="true"><span class="original-text">Reading from local environment<a class="headerlink" href="#reading-from-local-environment" title="Link to this heading">¶</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">ローカル環境からの読み取り<a class="headerlink" href="#reading-from-local-environment" title="Link to this heading">¶</a></span></h3>
+<p data-translated="true"><span class="original-text"><code class="docutils literal notranslate"><span class="pre">Configuration</span></code> can be used to read from all configuration sources in the
+local environment and access the values, as per the precedence logic described
+in the <a class="reference internal" href="../../../topics/configuration/index.html#config-precedence"><span class="std std-ref">Config Precedence</span></a> section.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><code class="docutils literal notranslate"><span class="pre">Configuration</span></code>は、ローカル環境のすべての設定ソースから読み取り、<a class="reference internal" href="../../../topics/configuration/index.html#config-precedence"><span class="std std-ref">Config Precedence</span></a>セクションで説明されている優先順位ロジックに従って値にアクセスするために使用できます。</span></p>
+<p data-translated="true"><span class="original-text">For this use case, the <code class="docutils literal notranslate"><span class="pre">Configuration.load_only</span></code> attribute would be <code class="docutils literal notranslate"><span class="pre">None</span></code>,
+and the methods used would be:</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">このユースケースでは、<code class="docutils literal notranslate"><span class="pre">Configuration.load_only</span></code>属性は<code class="docutils literal notranslate"><span class="pre">None</span></code>であり、使用されるメソッドは次のとおりです：</span></p>
+<dl class="py class">
+<dt class="sig sig-object py" id="Configuration" data-translated="true"><span class="original-text">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">Configuration</span></span><a class="headerlink" href="#Configuration" title="Link to this definition">¶</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">Configuration</span></span><a class="headerlink" href="#Configuration" title="Link to this definition">¶</a></span></dt>
+<dd><dl class="py method">
+<dt class="sig sig-object py" id="Configuration.load" data-translated="true"><span class="original-text">
+<span class="sig-name descname"><span class="pre">load</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#Configuration.load" title="Link to this definition">¶</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><span class="sig-name descname"><span class="pre">load</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#Configuration.load" title="Link to this definition">¶</a></span></dt>
+<dd><p data-translated="true"><span class="original-text">Handles all the interactions with the environment, to load all the
+configuration data into objects in memory.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">環境とのすべてのインタラクションを処理し、すべての設定データをメモリ内のオブジェクトにロードします。</span></p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="Configuration.items" data-translated="true"><span class="original-text">
+<span class="sig-name descname"><span class="pre">items</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#Configuration.items" title="Link to this definition">¶</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><span class="sig-name descname"><span class="pre">items</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#Configuration.items" title="Link to this definition">¶</a></span></dt>
+<dd><p data-translated="true"><span class="original-text">Provides key-value pairs (like <code class="docutils literal notranslate"><span class="pre">dict.items()</span></code>) from the loaded-in-memory
+information, handling all of the override ordering logic.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">メモリにロードされた情報からのキーと値のペア（<code class="docutils literal notranslate"><span class="pre">dict.items()</span></code>のような）を提供し、すべてのオーバーライド順序ロジックを処理します。</span></p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="Configuration.get_value" data-translated="true"><span class="original-text">
+<span class="sig-name descname"><span class="pre">get_value</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">key</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#Configuration.get_value" title="Link to this definition">¶</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><span class="sig-name descname"><span class="pre">get_value</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">key</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#Configuration.get_value" title="Link to this definition">¶</a></span></dt>
+<dd><p data-translated="true"><span class="original-text">Provides the value of the given key from the loaded configuration.
+The loaded configuration may have <code class="docutils literal notranslate"><span class="pre">load_only</span></code> be None or non-None.
+This uses the same underlying mechanism as <code class="docutils literal notranslate"><span class="pre">Configuration.items()</span></code> and
+does follow the precedence logic described in <a class="reference internal" href="../../../topics/configuration/index.html#config-precedence"><span class="std std-ref">Config Precedence</span></a>.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">ロードされた設定から指定されたキーの値を提供します。ロードされた設定は<code class="docutils literal notranslate"><span class="pre">load_only</span></code>がNoneまたは非Noneである可能性があります。これは<code class="docutils literal notranslate"><span class="pre">Configuration.items()</span></code>と同じ基盤メカニズムを使用し、<a class="reference internal" href="../../../topics/configuration/index.html#config-precedence"><span class="std std-ref">設定の優先順位</span></a>で説明されている優先順位ロジックに従います。</span></p>
+</dd></dl>
+
+</dd></dl>
+
+<p data-translated="true"><span class="original-text">At the time of writing, the parts of the codebase that use <code class="docutils literal notranslate"><span class="pre">Configuration</span></code>
+in this manner are: <code class="docutils literal notranslate"><span class="pre">ConfigOptionParser</span></code>, to transparently include
+configuration handling as part of the command line processing logic,
+and <code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">config</span> <span class="pre">get</span></code>, for printing the entire configuration when no
+<a class="reference internal" href="#config-kinds"><span class="std std-ref">kind</span></a> is specified via the CLI.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">執筆時点で、この方法で<code class="docutils literal notranslate"><span class="pre">Configuration</span></code>を使用するコードベースの部分は、<code class="docutils literal notranslate"><span class="pre">ConfigOptionParser</span></code>で、コマンドライン処理ロジックの一部として設定処理を透過的に含めるために、<code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">config</span> <span class="pre">get</span></code>で、CLIを介して指定されていない場合に全設定を印刷するために使用されます。</span></p>
+</section>
+<section id="manipulating-a-single-configuration-file">
+<h3 data-translated="true"><span class="original-text">Manipulating a single configuration file<a class="headerlink" href="#manipulating-a-single-configuration-file" title="Link to this heading">¶</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">単一の設定ファイルの操作<a class="headerlink" href="#manipulating-a-single-configuration-file" title="Link to this heading">¶</a></span></h3>
+<p data-translated="true"><span class="original-text"><code class="docutils literal notranslate"><span class="pre">Configuration</span></code> can be used to manipulate a single configuration file,
+such as to add, change or remove certain key-value pairs.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><code class="docutils literal notranslate"><span class="pre">Configuration</span></code>は、特定のキーと値のペアを追加、変更、または削除するために単一の設定ファイルを操作するために使用できます。</span></p>
+<p data-translated="true"><span class="original-text">For this use case, the <code class="docutils literal notranslate"><span class="pre">load_only</span></code> attribute would be non-None, and would
+represent the <a class="reference internal" href="#config-kinds"><span class="std std-ref">kind</span></a> of the configuration file to be
+manipulated. In addition to the methods discussed in the previous section,
+the methods used would be:</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">このユースケースでは、<code class="docutils literal notranslate"><span class="pre">load_only</span></code>属性は非Noneであり、操作される設定ファイルの<a class="reference internal" href="#config-kinds"><span class="std std-ref">種類</span></a>を表します。前のセクションで説明したメソッドに加えて、使用されるメソッドは次のとおりです：</span></p>
+<dl class="py class">
+<dt class="sig sig-object py" data-translated="true"><span class="original-text">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">Configuration</span></span></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">Configuration</span></span></span></dt>
+<dd><dl class="py method">
+<dt class="sig sig-object py" id="Configuration.get_file_to_edit" data-translated="true"><span class="original-text">
+<span class="sig-name descname"><span class="pre">get_file_to_edit</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#Configuration.get_file_to_edit" title="Link to this definition">¶</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><span class="sig-name descname"><span class="pre">get_file_to_edit</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#Configuration.get_file_to_edit" title="Link to this definition">¶</a></span></dt>
+<dd><p data-translated="true"><span class="original-text">Provides the “highest priority” file, for the <a class="reference internal" href="#config-kinds"><span class="std std-ref">kind</span></a> of
+configuration file specified by <code class="docutils literal notranslate"><span class="pre">load_only</span></code>. This requires <code class="docutils literal notranslate"><span class="pre">load_only</span></code>
+to be non-None.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">指定された<a class="reference internal" href="#config-kinds"><span class="std std-ref">kind</span></a>の設定ファイルの「最優先」ファイルを提供します。これは<code class="docutils literal notranslate"><span class="pre">load_only</span></code>がNoneでないことを要求します。</span></p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="Configuration.set_value" data-translated="true"><span class="original-text">
+<span class="sig-name descname"><span class="pre">set_value</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">key</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">value</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#Configuration.set_value" title="Link to this definition">¶</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><span class="sig-name descname"><span class="pre">set_value</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">key</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">value</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#Configuration.set_value" title="Link to this definition">¶</a></span></dt>
+<dd><p data-translated="true"><span class="original-text">Provides a way to add/change a single key-value pair, in the file specified
+by <code class="docutils literal notranslate"><span class="pre">Configuration.get_file_to_edit()</span></code>.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">指定されたファイル内で単一のキーと値のペアを追加または変更する方法を提供します。<code class="docutils literal notranslate"><span class="pre">Configuration.get_file_to_edit()</span></code>によって。</span></p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="Configuration.unset_value" data-translated="true"><span class="original-text">
+<span class="sig-name descname"><span class="pre">unset_value</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">key</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#Configuration.unset_value" title="Link to this definition">¶</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><span class="sig-name descname"><span class="pre">unset_value</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">key</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#Configuration.unset_value" title="Link to this definition">¶</a></span></dt>
+<dd><p data-translated="true"><span class="original-text">Provides a way to remove a single key-value pair, in the file specified
+by <code class="docutils literal notranslate"><span class="pre">Configuration.get_file_to_edit()</span></code>.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">指定されたファイル内で単一のキーと値のペアを削除する方法を提供します。<code class="docutils literal notranslate"><span class="pre">Configuration.get_file_to_edit()</span></code>によって。</span></p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="Configuration.save" data-translated="true"><span class="original-text">
+<span class="sig-name descname"><span class="pre">save</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#Configuration.save" title="Link to this definition">¶</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><span class="sig-name descname"><span class="pre">save</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#Configuration.save" title="Link to this definition">¶</a></span></dt>
+<dd><p data-translated="true"><span class="original-text">Saves the in-memory state of to the original files, saving any modifications
+made to the <code class="docutils literal notranslate"><span class="pre">Configuration</span></code> object back into the local environment.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">メモリ内の状態を元のファイルに保存し、<code class="docutils literal notranslate"><span class="pre">Configuration</span></code>オブジェクトに加えられた変更をローカル環境に戻します。</span></p>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+</section>
+<section id="kinds">
+<span id="config-kinds"></span><h2 data-translated="true"><span class="original-text">kinds<a class="headerlink" href="#kinds" title="Link to this heading">¶</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">kinds<a class="headerlink" href="#kinds" title="Link to this heading">¶</a></span></h2>
+<p data-translated="true"><span class="original-text">This is an enumeration that provides values to represent a “source” for
+configuration. This includes environment variables and various types of
+configuration files (global, site-specific, user_specific, specified via
+<code class="docutils literal notranslate"><span class="pre">PIP_CONFIG_FILE</span></code>).</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">これは、構成の「ソース」を表す値を提供する列挙型です。これには、環境変数やさまざまな種類の構成ファイル（グローバル、サイト固有、ユーザー固有、<code class="docutils literal notranslate"><span class="pre">PIP_CONFIG_FILE</span></code>を介して指定）を含みます。</span></p>
+</section>
+<section id="future-refactoring-ideas">
+<h2 data-translated="true"><span class="original-text">Future Refactoring Ideas<a class="headerlink" href="#future-refactoring-ideas" title="Link to this heading">¶</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">将来のリファクタリングアイデア<a class="headerlink" href="#future-refactoring-ideas" title="この見出しへのリンク">¶</a></span></h2>
+<ul class="simple">
+<li><dl class="simple">
+<dt data-translated="true"><span class="original-text">Break up the <code class="docutils literal notranslate"><span class="pre">Configuration</span></code> class into 2 smaller classes, by use case</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><code class="docutils literal notranslate"><span class="pre">Configuration</span></code>クラスを、ユースケースに基づいて2つの小さなクラスに分割します。</span></dt><dd><ul>
+<li><p data-translated="true"><span class="original-text"><code class="docutils literal notranslate"><span class="pre">Command</span></code> use-case (read only) -- <code class="docutils literal notranslate"><span class="pre">ConfigurationReader</span></code></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><code class="docutils literal notranslate"><span class="pre">Command</span></code>ユースケース（読み取り専用） -- <code class="docutils literal notranslate"><span class="pre">ConfigurationReader</span></code></span></p></li>
+<li><p data-translated="true"><span class="original-text"><code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">config</span></code> use-case (read / write) -- <code class="docutils literal notranslate"><span class="pre">ConfigurationModifier</span></code> (inherit from <code class="docutils literal notranslate"><span class="pre">ConfigurationReader</span></code>)</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">config</span></code>ユースケース（読み取り/書き込み） -- <code class="docutils literal notranslate"><span class="pre">ConfigurationModifier</span></code>（<code class="docutils literal notranslate"><span class="pre">ConfigurationReader</span></code>から継承）</span></p></li>
+</ul>
+</dd>
+</dl>
+</li>
+<li><p data-translated="true"><span class="original-text">Eagerly populate <code class="docutils literal notranslate"><span class="pre">Configuration._dictionary</span></code> on load.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">ロード時に<code class="docutils literal notranslate"><span class="pre">Configuration._dictionary</span></code>を積極的にポピュレートします。</span></p></li>
+</ul>
+</section>
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          <a class="next-page" href="../package-finding/index.html">
+              <div class="page-info">
+                <div class="context">
+                  <span>Next</span>
+                </div>
+                <div class="title">Finding and choosing files (<code class="docutils literal notranslate"><span class="pre">index</span></code> and <code class="docutils literal notranslate"><span class="pre">PackageFinder</span></code>)</div>
+              </div>
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+            </a>
+          <a class="prev-page" href="../anatomy/index.html">
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+              <div class="page-info">
+                <div class="context">
+                  <span>Previous</span>
+                </div>
+                
+                <div class="title">Repository anatomy &amp; directory structure</div>
+                
+              </div>
+            </a>
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">
+                <a href="../../../copyright/index.html">Copyright</a> © The pip developers
+            </div>
+            Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
+            
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">Configuration File Handling</a><ul>
+<li data-translated="true"><span class="original-text"><a class="reference internal" href="#overview">Overview</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="#overview">概要</a></span></li>
+<li><a class="reference internal" href="#configuration-class"><code class="docutils literal notranslate"><span class="pre">Configuration</span></code> class</a><ul>
+<li><a class="reference internal" href="#reading-from-local-environment">Reading from local environment</a><ul>
+<li><a class="reference internal" href="#Configuration"><code class="docutils literal notranslate"><span class="pre">Configuration</span></code></a><ul>
+<li data-translated="true"><span class="original-text"><a class="reference internal" href="#Configuration.load"><code class="docutils literal notranslate"><span class="pre">Configuration.load()</span></code></a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="#Configuration.load"><code class="docutils literal notranslate"><span class="pre">Configuration.load()</span></code></a></span></li>
+<li data-translated="true"><span class="original-text"><a class="reference internal" href="#Configuration.items"><code class="docutils literal notranslate"><span class="pre">Configuration.items()</span></code></a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="#Configuration.items"><code class="docutils literal notranslate"><span class="pre">Configuration.items()</span></code></a></span></li>
+<li data-translated="true"><span class="original-text"><a class="reference internal" href="#Configuration.get_value"><code class="docutils literal notranslate"><span class="pre">Configuration.get_value()</span></code></a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="#Configuration.get_value"><code class="docutils literal notranslate"><span class="pre">Configuration.get_value()</span></code></a></span></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a class="reference internal" href="#manipulating-a-single-configuration-file">Manipulating a single configuration file</a><ul>
+<li data-translated="true"><span class="original-text"><a class="reference internal" href="#Configuration.get_file_to_edit"><code class="docutils literal notranslate"><span class="pre">Configuration.get_file_to_edit()</span></code></a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="#Configuration.get_file_to_edit"><code class="docutils literal notranslate"><span class="pre">Configuration.get_file_to_edit()</span></code></a></span></li>
+<li data-translated="true"><span class="original-text"><a class="reference internal" href="#Configuration.set_value"><code class="docutils literal notranslate"><span class="pre">Configuration.set_value()</span></code></a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="#Configuration.set_value"><code class="docutils literal notranslate"><span class="pre">Configuration.set_value()</span></code></a></span></li>
+<li data-translated="true"><span class="original-text"><a class="reference internal" href="#Configuration.unset_value"><code class="docutils literal notranslate"><span class="pre">Configuration.unset_value()</span></code></a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="#Configuration.unset_value"><code class="docutils literal notranslate"><span class="pre">Configuration.unset_value()</span></code></a></span></li>
+<li data-translated="true"><span class="original-text"><a class="reference internal" href="#Configuration.save"><code class="docutils literal notranslate"><span class="pre">Configuration.save()</span></code></a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="#Configuration.save"><code class="docutils literal notranslate"><span class="pre">Configuration.save()</span></code></a></span></li>
+</ul>
+</li>
+</ul>
+</li>
+<li data-translated="true"><span class="original-text"><a class="reference internal" href="#kinds">kinds</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="#kinds">種類</a></span></li>
+<li data-translated="true"><span class="original-text"><a class="reference internal" href="#future-refactoring-ideas">Future Refactoring Ideas</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="#future-refactoring-ideas">将来のリファクタリングアイデア</a></span></li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div><script src="../../../_static/documentation_options.js%253Fv=1d8822be"></script>
+    <script src="../../../_static/doctools.js%253Fv=9a2dae69"></script>
+    <script src="../../../_static/sphinx_highlight.js%253Fv=dc90522c"></script>
+    <script src="../../../_static/scripts/furo.js%253Fv=46bd48cc"></script>
+    <script src="../../../_static/clipboard.min.js%253Fv=a7894cd8"></script>
+    <script src="../../../_static/copybutton.js%253Fv=80126f2a"></script>
+    <script src="../../../_static/tabs.js%253Fv=3ee01567"></script>
+    
+<button id="ai-toggle-btn">原文を表示</button><script>
+                document.getElementById('ai-toggle-btn').onclick = function() {
+                    const body = document.body;
+                    const btn = document.getElementById('ai-toggle-btn');
+                    const currentMode = body.getAttribute('data-view-mode');
+                    if (currentMode === 'translation-only') {
+                        body.removeAttribute('data-view-mode');
+                        btn.textContent = '原文を非表示';
+                    } else {
+                        body.setAttribute('data-view-mode', 'translation-only');
+                        btn.textContent = '原文を表示';
+                    }
+                };
+            </script></body></html>

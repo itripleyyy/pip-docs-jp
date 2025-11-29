@@ -1,0 +1,1127 @@
+<!DOCTYPE html><html class="" lang="en" data-content_root="../../" data-readthedocs-tool="sphinx" data-readthedocs-tool-theme="furo"><head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="search" title="Search" href="../../search/index.html"><link rel="copyright" title="Copyright" href="../../copyright/index.html"><link rel="next" title="More on Dependency Resolution" href="../more-dependency-resolution/index.html"><link rel="prev" title="Configuration" href="../configuration/index.html">
+
+    <!-- Generated with Sphinx 7.4.7 and Furo 2025.09.25 -->
+        <title>Dependency Resolution - pip documentation v26.0.dev0</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css%253Fv=d111a655.css">
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/furo.css%253Fv=580074bf.css">
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css%253Fv=76b2166b.css">
+    <link rel="stylesheet" type="text/css" href="../../_static/tabs.css%253Fv=4c969af8.css">
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/furo-extensions.css%253Fv=8dab3a3b.css">
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #f2f2f2;
+  --color-code-foreground: #1e1e1e;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+      }
+    }
+  }
+</style><script async="" type="text/javascript" src="../../../../_/static/javascript/readthedocs-addons.js"></script><meta name="readthedocs-project-slug" content="pip"><meta name="readthedocs-version-slug" content="latest"><meta name="readthedocs-resolver-filename" content="/topics/dependency-resolution/"><meta name="readthedocs-http-status" content="200"><style id="ai-toggle-style">
+                .original-text { transition: opacity 0.3s; }
+                body[data-view-mode="translation-only"] .original-text { display: none !important; }
+                
+                #ai-toggle-btn {
+                    position: fixed;
+                    bottom: 20px;
+                    right: 20px;
+                    z-index: 9999;
+                    background: #007bff;
+                    color: white;
+                    border: none;
+                    border-radius: 50px;
+                    padding: 10px 20px;
+                    font-family: sans-serif;
+                    font-size: 14px;
+                    cursor: pointer;
+                    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+                    transition: transform 0.2s, background 0.2s;
+                }
+                #ai-toggle-btn:hover { transform: scale(1.05); background: #0056b3; }
+                #ai-toggle-btn:active { transform: scale(0.95); }
+            </style></head>
+  <body data-theme="auto" data-view-mode="translation-only">
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"></path>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z"></path>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"></path>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"></line>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"></line>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"></line>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"></line>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"></line>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"></line>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"></line>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"></line>
+      <circle cx="14.5" cy="9.55" r="3.6"></circle>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"></path>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"></line>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"></line>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"></line>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"></line>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"></line>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"></line>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"></line>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"></line>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"></circle>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4"></path>
+      <path d="M13.5 6.5l4 4"></path>
+      <path d="M20 21l2 -2l-2 -2"></path>
+      <path d="M17 17l-2 2l2 2"></path>
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0"></path>
+      <path d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008"></path>
+      <path d="M20 21l2 -2l-2 -2"></path>
+      <path d="M17 17l-2 2l2 2"></path>
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="../../index.html"><div class="brand">pip documentation v26.0.dev0</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="../../index.html">
+  
+  <span class="sidebar-brand-text">pip documentation v26.0.dev0</span>
+  
+</a><form class="sidebar-search-container" method="get" action="../../search/index.html" role="search">
+  <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <ul class="current">
+<li class="toctree-l1" data-translated="true"><span class="original-text"><a class="reference internal" href="../../getting-started/index.html">Getting Started</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../getting-started/index.html">はじめに</a></span></li>
+<li class="toctree-l1" data-translated="true"><span class="original-text"><a class="reference internal" href="../../installation/index.html">Installation</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../installation/index.html">インストール</a></span></li>
+<li class="toctree-l1" data-translated="true"><span class="original-text"><a class="reference internal" href="../../user_guide/index.html">User Guide</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../user_guide/index.html">ユーザーガイド</a></span></li>
+<li class="toctree-l1 current has-children"><a class="reference internal" href="../index.html">Topic Guides</a><input aria-label="Toggle navigation of Topic Guides" checked="" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../authentication/index.html">Authentication</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../authentication/index.html">認証</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../caching/index.html">Caching</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../caching/index.html">キャッシング</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../configuration/index.html">Configuration</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../configuration/index.html">設定</a></span></li>
+<li class="toctree-l2 current current-page" data-translated="true"><span class="original-text"><a class="current reference internal" href="#">Dependency Resolution</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="current reference internal" href="#">依存関係の解決</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../more-dependency-resolution/index.html">More on Dependency Resolution</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../more-dependency-resolution/index.html">依存関係の解決についての詳細</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../https-certificates/index.html">HTTPS Certificates</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../https-certificates/index.html">HTTPS証明書</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../local-project-installs/index.html">Local project installs</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../local-project-installs/index.html">ローカルプロジェクトのインストール</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../repeatable-installs/index.html">Repeatable Installs</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../repeatable-installs/index.html">再現可能なインストール</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../secure-installs/index.html">Secure installs</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../secure-installs/index.html">安全なインストール</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../vcs-support/index.html">VCS Support</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../vcs-support/index.html">VCSサポート</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../python-option/index.html">Managing a different Python interpreter</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../python-option/index.html">異なるPythonインタプリタの管理</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../workflow/index.html">Pip is not a workflow management tool</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../workflow/index.html">Pipはワークフロー管理ツールではありません</a></span></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../reference/index.html">Reference</a><input aria-label="Toggle navigation of Reference" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"><label for="toctree-checkbox-2"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../reference/build-system/index.html">Build System Interface</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../reference/build-system/index.html">ビルドシステムインターフェース</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../reference/requirement-specifiers/index.html">Requirement Specifiers</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../reference/requirement-specifiers/index.html">要件指定子</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../reference/requirements-file-format/index.html">Requirements File Format</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../reference/requirements-file-format/index.html">要件ファイルフォーマット</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../reference/installation-report/index.html">Installation Report</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../reference/installation-report/index.html">インストールレポート</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../reference/inspect-report/index.html"><code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">inspect</span></code> JSON output specification</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../reference/inspect-report/index.html"><code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">inspect</span></code> JSON出力仕様</a></span></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../cli/index.html">Commands</a><input aria-label="Toggle navigation of Commands" class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" role="switch" type="checkbox"><label for="toctree-checkbox-3"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../cli/pip/index.html">pip</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../cli/pip/index.html">pip</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../cli/pip_install/index.html">pip install</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../cli/pip_install/index.html">pip install</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../cli/pip_uninstall/index.html">pip uninstall</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../cli/pip_uninstall/index.html">pip uninstall</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../cli/pip_inspect/index.html">pip inspect</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../cli/pip_inspect/index.html">pip inspect</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../cli/pip_list/index.html">pip list</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../cli/pip_list/index.html">pip list</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../cli/pip_show/index.html">pip show</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../cli/pip_show/index.html">pip show</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../cli/pip_freeze/index.html">pip freeze</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../cli/pip_freeze/index.html">pip freeze</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../cli/pip_check/index.html">pip check</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../cli/pip_check/index.html">pip check</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../cli/pip_lock/index.html">pip lock</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../cli/pip_lock/index.html">pip lock</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../cli/pip_download/index.html">pip download</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../cli/pip_download/index.html">pip download</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../cli/pip_wheel/index.html">pip wheel</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../cli/pip_wheel/index.html">pip wheel</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../cli/pip_hash/index.html">pip hash</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../cli/pip_hash/index.html">pip hash</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../cli/pip_search/index.html">pip search</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../cli/pip_search/index.html">pip search</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../cli/pip_index/index.html">pip index</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../cli/pip_index/index.html">pip index</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../cli/pip_cache/index.html">pip cache</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../cli/pip_cache/index.html">pip cache</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../cli/pip_config/index.html">pip config</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../cli/pip_config/index.html">pip config</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../cli/pip_debug/index.html">pip debug</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../cli/pip_debug/index.html">pip debug</a></span></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading" data-translated="true"><span class="original-text"><span class="caption-text">Project</span></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><span class="caption-text">プロジェクト</span></span></p>
+<ul>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../development/index.html">Development</a><input aria-label="Toggle navigation of Development" class="toctree-checkbox" id="toctree-checkbox-4" name="toctree-checkbox-4" role="switch" type="checkbox"><label for="toctree-checkbox-4"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../development/getting-started/index.html">Getting Started</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../development/getting-started/index.html">はじめに</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../development/contributing/index.html">Contributing</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../development/contributing/index.html">貢献</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../development/ci/index.html">Continuous Integration</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../development/ci/index.html">継続的インテグレーション</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../development/issue-triage/index.html">Issue Triage</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../development/issue-triage/index.html">課題トリアージ</a></span></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../development/architecture/index.html">Architecture of pip’s internals</a><input aria-label="Toggle navigation of Architecture of pip’s internals" class="toctree-checkbox" id="toctree-checkbox-5" name="toctree-checkbox-5" role="switch" type="checkbox"><label for="toctree-checkbox-5"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3" data-translated="true"><span class="original-text"><a class="reference internal" href="../../development/architecture/overview/index.html">Broad functionality overview</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../development/architecture/overview/index.html">広範な機能の概要</a></span></li>
+<li class="toctree-l3" data-translated="true"><span class="original-text"><a class="reference internal" href="../../development/architecture/anatomy/index.html">Repository anatomy &amp; directory structure</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../development/architecture/anatomy/index.html">リポジトリの構造とディレクトリ構造</a></span></li>
+<li class="toctree-l3" data-translated="true"><span class="original-text"><a class="reference internal" href="../../development/architecture/configuration-files/index.html">Configuration File Handling</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../development/architecture/configuration-files/index.html">設定ファイルの取り扱い</a></span></li>
+<li class="toctree-l3" data-translated="true"><span class="original-text"><a class="reference internal" href="../../development/architecture/package-finding/index.html">Finding and choosing files (<code class="docutils literal notranslate"><span class="pre">index</span></code> and <code class="docutils literal notranslate"><span class="pre">PackageFinder</span></code>)</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../development/architecture/package-finding/index.html">ファイルの検索と選択 (<code class="docutils literal notranslate"><span class="pre">index</span></code> と <code class="docutils literal notranslate"><span class="pre">PackageFinder</span></code>)</a></span></li>
+<li class="toctree-l3" data-translated="true"><span class="original-text"><a class="reference internal" href="../../development/architecture/command-line-interface/index.html">Command Line Interface</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../development/architecture/command-line-interface/index.html">コマンドラインインターフェース</a></span></li>
+<li class="toctree-l3" data-translated="true"><span class="original-text"><a class="reference internal" href="../../development/architecture/upgrade-options/index.html">Options that control the installation process</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../development/architecture/upgrade-options/index.html">インストールプロセスを制御するオプション</a></span></li>
+</ul>
+</li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../development/release-process/index.html">Release process</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../development/release-process/index.html">リリースプロセス</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../development/vendoring-policy/index.html">Vendoring Policy</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../development/vendoring-policy/index.html">ベンダリングポリシー</a></span></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../ux-research-design/index.html">UX Research &amp; Design</a><input aria-label="Toggle navigation of UX Research &amp; Design" class="toctree-checkbox" id="toctree-checkbox-6" name="toctree-checkbox-6" role="switch" type="checkbox"><label for="toctree-checkbox-6"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../ux-research-design/contribute/index.html">How to Contribute</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../ux-research-design/contribute/index.html">貢献する方法</a></span></li>
+<li class="toctree-l2" data-translated="true"><span class="original-text"><a class="reference internal" href="../../ux-research-design/guidance/index.html">UX Guidance</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../ux-research-design/guidance/index.html">UX ガイダンス</a></span></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../ux-research-design/research-results/index.html">UX Research Results</a><input aria-label="Toggle navigation of UX Research Results" class="toctree-checkbox" id="toctree-checkbox-7" name="toctree-checkbox-7" role="switch" type="checkbox"><label for="toctree-checkbox-7"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3" data-translated="true"><span class="original-text"><a class="reference internal" href="../../ux-research-design/research-results/about-our-users/index.html">About pip’s Users</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../ux-research-design/research-results/about-our-users/index.html">pipのユーザーについて</a></span></li>
+<li class="toctree-l3" data-translated="true"><span class="original-text"><a class="reference internal" href="../../ux-research-design/research-results/mental-models/index.html">How Users Understand pip</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../ux-research-design/research-results/mental-models/index.html">ユーザーがpipを理解する方法</a></span></li>
+<li class="toctree-l3" data-translated="true"><span class="original-text"><a class="reference internal" href="../../ux-research-design/research-results/users-and-security/index.html">How pip users think about security</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../ux-research-design/research-results/users-and-security/index.html">pipユーザーのセキュリティに対する考え方</a></span></li>
+<li class="toctree-l3" data-translated="true"><span class="original-text"><a class="reference internal" href="../../ux-research-design/research-results/ci-cd/index.html">How pip is used in interactive environments (i.e. CI, CD)</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../ux-research-design/research-results/ci-cd/index.html">インタラクティブな環境（CI、CD）でのpipの使用方法</a></span></li>
+<li class="toctree-l3" data-translated="true"><span class="original-text"><a class="reference internal" href="../../ux-research-design/research-results/personas/index.html">pip Personas</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../ux-research-design/research-results/personas/index.html">pip ペルソナ</a></span></li>
+<li class="toctree-l3" data-translated="true"><span class="original-text"><a class="reference internal" href="../../ux-research-design/research-results/prioritizing-features/index.html">Prioritizing pip Features</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../ux-research-design/research-results/prioritizing-features/index.html">pip 機能の優先順位付け</a></span></li>
+<li class="toctree-l3" data-translated="true"><span class="original-text"><a class="reference internal" href="../../ux-research-design/research-results/override-conflicting-dependencies/index.html">Providing an override to install packages with conflicting dependencies</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../ux-research-design/research-results/override-conflicting-dependencies/index.html">依存関係の競合を解決するためのオーバーライドの提供</a></span></li>
+<li class="toctree-l3" data-translated="true"><span class="original-text"><a class="reference internal" href="../../ux-research-design/research-results/pip-force-reinstall/index.html">pip --force-reinstall</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../ux-research-design/research-results/pip-force-reinstall/index.html">pip --force-reinstall</a></span></li>
+<li class="toctree-l3" data-translated="true"><span class="original-text"><a class="reference internal" href="../../ux-research-design/research-results/pip-search/index.html">pip search</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../ux-research-design/research-results/pip-search/index.html">pip search</a></span></li>
+<li class="toctree-l3" data-translated="true"><span class="original-text"><a class="reference internal" href="../../ux-research-design/research-results/pip-upgrade-conflict/index.html">pip Upgrade Conflict</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../ux-research-design/research-results/pip-upgrade-conflict/index.html">pipアップグレードの競合</a></span></li>
+<li class="toctree-l3" data-translated="true"><span class="original-text"><a class="reference internal" href="../../ux-research-design/research-results/improving-pips-documentation/index.html">Improving pip’s Documentation</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../ux-research-design/research-results/improving-pips-documentation/index.html">pipのドキュメントの改善</a></span></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1" data-translated="true"><span class="original-text"><a class="reference internal" href="../../news/index.html">Changelog</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="../../news/index.html">変更履歴</a></span></li>
+<li class="toctree-l1" data-translated="true"><span class="original-text"><a class="reference external" href="https://github.com/pypa/.github/blob/main/CODE_OF_CONDUCT.md">Code of Conduct</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference external" href="https://github.com/pypa/.github/blob/main/CODE_OF_CONDUCT.md">行動規範</a></span></li>
+<li class="toctree-l1" data-translated="true"><span class="original-text"><a class="reference external" href="https://github.com/pypa/pip">GitHub</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference external" href="https://github.com/pypa/pip">GitHub</a></span></li>
+</ul>
+
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          <div class="view-this-page">
+  <a class="muted-link" href="../../_sources/topics/dependency-resolution.md.txt" title="View this page">
+    <svg><use href="#svg-eye"></use></svg>
+    <span class="visually-hidden">View this page</span>
+  </a>
+</div>
+<div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <section id="dependency-resolution">
+<h1 data-translated="true"><span class="original-text">Dependency Resolution<a class="headerlink" href="#dependency-resolution" title="Link to this heading">¶</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">依存関係の解決<a class="headerlink" href="#dependency-resolution" title="この見出しへのリンク">¶</a></span></h1>
+<p data-translated="true"><span class="original-text">pip is capable of determining and installing the dependencies of packages. The
+process of determining which version of a dependency to install is known as
+dependency resolution. This behaviour can be disabled by passing
+<a class="reference internal" href="../../cli/pip_download/index.html#cmdoption-no-deps"><code class="xref any std std-option docutils literal notranslate"><span class="pre">--no-deps</span></code></a> to <a class="reference internal" href="../../cli/pip_install/index.html#pip-install"><span class="std std-ref">pip install</span></a>.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">pipはパッケージの依存関係を特定し、インストールすることができます。依存関係のどのバージョンをインストールするかを決定するプロセスは、依存関係の解決として知られています。この動作は、<a class="reference internal" href="../../cli/pip_download/index.html#cmdoption-no-deps"><code class="xref any std std-option docutils literal notranslate"><span class="pre">--no-deps</span></code></a>を<a class="reference internal" href="../../cli/pip_install/index.html#pip-install"><span class="std std-ref">pip install</span></a>に渡すことで無効にできます。</span></p>
+<section id="how-it-works">
+<h2 data-translated="true"><span class="original-text">How it works<a class="headerlink" href="#how-it-works" title="Link to this heading">¶</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">動作の仕組み<a class="headerlink" href="#how-it-works" title="この見出しへのリンク">¶</a></span></h2>
+<p data-translated="true"><span class="original-text">When a user does a <code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span></code> (e.g. <code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">tea</span></code>), pip needs to work
+out the package’s dependencies (e.g. <code class="docutils literal notranslate"><span class="pre">spoon</span></code>, <code class="docutils literal notranslate"><span class="pre">hot-water</span></code>, <code class="docutils literal notranslate"><span class="pre">tea-leaves</span></code> etc.)
+and what the versions of each of those dependencies it should install.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">ユーザーが<code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span></code>（例：<code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">tea</span></code>）を実行すると、pipはパッケージの依存関係（例：<code class="docutils literal notranslate"><span class="pre">spoon</span></code>、<code class="docutils literal notranslate"><span class="pre">hot-water</span></code>、<code class="docutils literal notranslate"><span class="pre">tea-leaves</span></code>など）を特定し、それらの依存関係の各バージョンをインストールする必要があります。</span></p>
+<p data-translated="true"><span class="original-text">At the start of a <code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span></code> run, pip does not have all the dependency
+information of the requested packages. It needs to work out the dependencies
+of the requested packages, the dependencies of those dependencies, and so on.
+Over the course of the dependency resolution process, pip will need to download
+distribution files of the packages which are used to get the dependencies of a
+package.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span></code>の実行開始時、pipは要求されたパッケージのすべての依存関係情報を持っていません。要求されたパッケージの依存関係、その依存関係の依存関係、などを特定する必要があります。依存関係の解決プロセスの過程で、pipはパッケージの依存関係を取得するために使用される配布ファイルをダウンロードする必要があります。</span></p>
+</section>
+<section id="backtracking">
+<h2 data-translated="true"><span class="original-text">Backtracking<a class="headerlink" href="#backtracking" title="Link to this heading">¶</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">バックトラッキング<a class="headerlink" href="#backtracking" title="この見出しへのリンク">¶</a></span></h2>
+<div class="versionchanged">
+<p data-translated="true"><span class="original-text"><span class="versionmodified changed">Changed in version 20.3: </span>pip’s dependency resolver is now capable of backtracking.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><span class="versionmodified changed">バージョン20.3で変更されました: </span>pipの依存関係解決器は現在、バックトラッキングが可能です。</span></p>
+</div>
+<p data-translated="true"><span class="original-text">During dependency resolution, pip needs to make assumptions about the package
+versions it needs to install and, later, check these assumptions were not
+incorrect. When pip finds that an assumption it made earlier is incorrect, it
+has to backtrack, which means also discarding some of the work that has already
+been done, and going back to choose another path.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">依存関係の解決中、pipはインストールする必要があるパッケージのバージョンについて仮定を立て、その後、これらの仮定が正しくなかったかを確認する必要があります。pipが以前に立てた仮定が間違っていることを発見した場合、バックトラックしなければならず、これはすでに行った作業の一部を破棄し、別の道を選ぶことを意味します。</span></p>
+<p data-translated="true"><span class="original-text">This can look like pip downloading multiple versions of the same package,
+since pip explicitly presents each download to the user. The backtracking of
+choices made during this step is not unexpected behaviour or a bug. It is part
+of how dependency resolution for Python packages works.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">これは、pipが同じパッケージの複数のバージョンをダウンロードしているように見えることがあります。なぜなら、pipは各ダウンロードをユーザーに明示的に提示するからです。このステップでの選択のバックトラッキングは、予期しない動作やバグではありません。これはPythonパッケージの依存関係の解決の一部です。</span></p>
+<div class="admonition-example admonition">
+<p class="admonition-title" data-translated="true"><span class="original-text">Example</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">例</span></p>
+<p data-translated="true"><span class="original-text">The user requests <code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">tea</span></code>. The package <code class="docutils literal notranslate"><span class="pre">tea</span></code> declares a dependency on
+<code class="docutils literal notranslate"><span class="pre">hot-water</span></code>, <code class="docutils literal notranslate"><span class="pre">spoon</span></code>, <code class="docutils literal notranslate"><span class="pre">cup</span></code>, amongst others.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">ユーザーは <code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">tea</span></code> を要求します。パッケージ <code class="docutils literal notranslate"><span class="pre">tea</span></code> は、<code class="docutils literal notranslate"><span class="pre">hot-water</span></code>、<code class="docutils literal notranslate"><span class="pre">spoon</span></code>、<code class="docutils literal notranslate"><span class="pre">cup</span></code> などの依存関係を宣言します。</span></p>
+<p data-translated="true"><span class="original-text">pip starts by picking the most recent version of <code class="docutils literal notranslate"><span class="pre">tea</span></code> and gets the list of
+dependencies of that version of <code class="docutils literal notranslate"><span class="pre">tea</span></code>. It will then repeat the process for
+those packages, picking the most recent version of <code class="docutils literal notranslate"><span class="pre">spoon</span></code> and then <code class="docutils literal notranslate"><span class="pre">cup</span></code>. Now,
+pip notices that the version of <code class="docutils literal notranslate"><span class="pre">cup</span></code> it has chosen is not compatible with the
+version of <code class="docutils literal notranslate"><span class="pre">spoon</span></code> it has chosen. Thus, pip will “go back” (backtrack) and try
+to use another version of <code class="docutils literal notranslate"><span class="pre">cup</span></code>. If it is successful, it will continue onto the
+next package (like <code class="docutils literal notranslate"><span class="pre">sugar</span></code>). Otherwise, it will continue to backtrack on <code class="docutils literal notranslate"><span class="pre">cup</span></code>
+until it finds a version of <code class="docutils literal notranslate"><span class="pre">cup</span></code> that is compatible with all the other
+packages.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">pip は最も新しいバージョンの <code class="docutils literal notranslate"><span class="pre">tea</span></code> を選択し、そのバージョンの <code class="docutils literal notranslate"><span class="pre">tea</span></code> の依存関係のリストを取得します。その後、<code class="docutils literal notranslate"><span class="pre">spoon</span></code> の最も新しいバージョンを選び、次に <code class="docutils literal notranslate"><span class="pre">cup</span></code> の最も新しいバージョンを選びます。今、pip は選択した <code class="docutils literal notranslate"><span class="pre">cup</span></code> のバージョンが選択した <code class="docutils literal notranslate"><span class="pre">spoon</span></code> のバージョンと互換性がないことに気付きます。したがって、pip は「戻る」（バックトラック）し、別のバージョンの <code class="docutils literal notranslate"><span class="pre">cup</span></code> を使用しようとします。成功すれば、次のパッケージ（<code class="docutils literal notranslate"><span class="pre">sugar</span></code> など）に進みます。そうでなければ、すべての他のパッケージと互換性のある <code class="docutils literal notranslate"><span class="pre">cup</span></code> のバージョンを見つけるまで <code class="docutils literal notranslate"><span class="pre">cup</span></code> でバックトラックを続けます。</span></p>
+<p data-translated="true"><span class="original-text">This can look like:</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">これは次のように見えることがあります：</span></p>
+<div class="highlight-console notranslate"><div class="highlight"><pre id="codecell0"><span></span><span class="gp">$ </span>pip<span class="w"> </span>install<span class="w"> </span>tea
+<span class="go">Collecting tea</span>
+<span class="go">  Downloading tea-1.9.8-py2.py3-none-any.whl (346 kB)</span>
+<span class="go">     |████████████████████████████████| 346 kB 10.4 MB/s</span>
+<span class="go">Collecting spoon==2.27.0</span>
+<span class="go">  Downloading spoon-2.27.0-py2.py3-none-any.whl (312 kB)</span>
+<span class="go">     |████████████████████████████████| 312 kB 19.2 MB/s</span>
+<span class="go">Collecting cup&gt;=1.6.0</span>
+<span class="go">  Downloading cup-3.22.0-py2.py3-none-any.whl (397 kB)</span>
+<span class="go">     |████████████████████████████████| 397 kB 28.2 MB/s</span>
+<span class="go">INFO: pip is looking at multiple versions of this package to determine</span>
+<span class="go">which version is compatible with other requirements.</span>
+<span class="go">This could take a while.</span>
+<span class="go">  Downloading cup-3.21.0-py2.py3-none-any.whl (395 kB)</span>
+<span class="go">     |████████████████████████████████| 395 kB 27.0 MB/s</span>
+<span class="go">  Downloading cup-3.20.0-py2.py3-none-any.whl (394 kB)</span>
+<span class="go">     |████████████████████████████████| 394 kB 24.4 MB/s</span>
+<span class="go">  Downloading cup-3.19.1-py2.py3-none-any.whl (394 kB)</span>
+<span class="go">     |████████████████████████████████| 394 kB 21.3 MB/s</span>
+<span class="go">  Downloading cup-3.19.0-py2.py3-none-any.whl (394 kB)</span>
+<span class="go">     |████████████████████████████████| 394 kB 26.2 MB/s</span>
+<span class="go">  Downloading cup-3.18.0-py2.py3-none-any.whl (393 kB)</span>
+<span class="go">     |████████████████████████████████| 393 kB 22.1 MB/s</span>
+<span class="go">  Downloading cup-3.17.0-py2.py3-none-any.whl (382 kB)</span>
+<span class="go">     |████████████████████████████████| 382 kB 23.8 MB/s</span>
+<span class="go">  Downloading cup-3.16.0-py2.py3-none-any.whl (376 kB)</span>
+<span class="go">     |████████████████████████████████| 376 kB 27.5 MB/s</span>
+<span class="go">  Downloading cup-3.15.1-py2.py3-none-any.whl (385 kB)</span>
+<span class="go">     |████████████████████████████████| 385 kB 30.4 MB/s</span>
+<span class="go">INFO: pip is looking at multiple versions of this package to determine</span>
+<span class="go">which version is compatible with other requirements.</span>
+<span class="go">This could take a while.</span>
+<span class="go">  Downloading cup-3.15.0-py2.py3-none-any.whl (378 kB)</span>
+<span class="go">     |████████████████████████████████| 378 kB 21.4 MB/s</span>
+<span class="go">  Downloading cup-3.14.0-py2.py3-none-any.whl (372 kB)</span>
+<span class="go">     |████████████████████████████████| 372 kB 21.1 MB/s</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell0">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+<p data-translated="true"><span class="original-text">These multiple <code class="docutils literal notranslate"><span class="pre">Downloading</span> <span class="pre">cup-{version}</span></code> lines show that pip is backtracking
+choices it is making during dependency resolution.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">これらの複数の <code class="docutils literal notranslate"><span class="pre">Downloading</span> <span class="pre">cup-{version}</span></code> 行は、pip が依存関係の解決中に行っている選択をバックトラックしていることを示しています。</span></p>
+</div>
+<p data-translated="true"><span class="original-text">If pip starts backtracking during dependency resolution, it does not know how
+many choices it will reconsider, and how much computation would be needed.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">pip が依存関係の解決中にバックトラックを開始すると、どれだけの選択肢を再考するか、どれだけの計算が必要になるかはわかりません。</span></p>
+<p data-translated="true"><span class="original-text">For the user, this means it can take a long time to complete when pip starts
+backtracking. In the case where a package has a lot of versions, arriving at a
+good candidate can take a lot of time. The amount of time depends on the
+package size, the number of versions pip must try, and various other factors.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">ユーザーにとって、pip がバックトラックを開始すると、完了するまでに長い時間がかかる可能性があります。パッケージに多くのバージョンがある場合、良い候補に到達するまでに多くの時間がかかることがあります。所要時間は、パッケージのサイズ、pip が試さなければならないバージョンの数、その他のさまざまな要因によって異なります。</span></p>
+<p data-translated="true"><span class="original-text">Backtracking reduces the risk that installing a new package will accidentally
+break an existing installed package, and so reduces the risk that your
+environment gets messed up. To do this, pip has to do more work, to find out
+which version of a package is a good candidate to install.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">バックトラックは、新しいパッケージをインストールすることで既存のインストール済みパッケージが誤って壊れるリスクを減少させ、環境が混乱するリスクを減少させます。これを行うために、pip はどのバージョンのパッケージがインストールするのに良い候補であるかを見つけるために、より多くの作業をしなければなりません。</span></p>
+</section>
+<section id="possible-ways-to-reduce-backtracking">
+<h2 data-translated="true"><span class="original-text">Possible ways to reduce backtracking<a class="headerlink" href="#possible-ways-to-reduce-backtracking" title="Link to this heading">¶</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">バックトラックを減らすための可能な方法<a class="headerlink" href="#possible-ways-to-reduce-backtracking" title="Link to this heading">¶</a></span></h2>
+<p data-translated="true"><span class="original-text">There is no one-size-fits-all answer to situations where pip is backtracking
+excessively during dependency resolution. There are ways to reduce the
+degree to which pip might backtrack though. Nearly all of these approaches
+require some amount of trial and error.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">pip が依存関係の解決中に過度にバックトラックしている状況に対する一律の答えはありませんが、pip がバックトラックする程度を減らす方法はいくつかあります。これらのアプローチのほとんどは、ある程度の試行錯誤を必要とします。</span></p>
+<section id="allow-pip-to-complete-its-backtracking">
+<h3 data-translated="true"><span class="original-text">Allow pip to complete its backtracking<a class="headerlink" href="#allow-pip-to-complete-its-backtracking" title="Link to this heading">¶</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">pip にバックトラックを完了させることを許可する<a class="headerlink" href="#allow-pip-to-complete-its-backtracking" title="Link to this heading">¶</a></span></h3>
+<p data-translated="true"><span class="original-text">In most cases, pip will complete the backtracking process successfully.
+This could take a very long time to complete, so this may not be your
+preferred option.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">ほとんどの場合、pipはバックトラッキングプロセスを正常に完了します。
+これには非常に長い時間がかかる可能性があるため、これはあなたの
+好ましい選択肢ではないかもしれません。</span></p>
+<p data-translated="true"><span class="original-text">However, it is a possible that pip will not be able to find a set of
+compatible versions. For this, pip will try every possible combination that
+it needs to and determine that there is no compatible set.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">しかし、pipが互換性のあるバージョンのセットを見つけられない可能性もあります。
+その場合、pipは必要なすべての可能な組み合わせを試みて、
+互換性のあるセットがないことを判断します。</span></p>
+<p data-translated="true"><span class="original-text">If you’d prefer not to wait, you can interrupt pip (Ctrl+c) and try the
+strategies listed below.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">待ちたくない場合は、pipを中断することができます（Ctrl+c）
+以下に示す戦略を試してください。</span></p>
+</section>
+<section id="reduce-the-number-of-versions-pip-is-trying-to-use">
+<h3 data-translated="true"><span class="original-text">Reduce the number of versions pip is trying to use<a class="headerlink" href="#reduce-the-number-of-versions-pip-is-trying-to-use" title="Link to this heading">¶</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">pipが使用しようとしているバージョンの数を減らす<a class="headerlink" href="#reduce-the-number-of-versions-pip-is-trying-to-use" title="Link to this heading">¶</a></span></h3>
+<p data-translated="true"><span class="original-text">It is usually a good idea to add constraints the package(s) that pip is backtracking on (e.g. in the above example - <code class="docutils literal notranslate"><span class="pre">cup</span></code>).</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">通常、pipがバックトラッキングしているパッケージに制約を追加することは良い考えです（例：上記の例では - <code class="docutils literal notranslate"><span class="pre">cup</span></code>）。</span></p>
+<p data-translated="true"><span class="original-text">You could try something like:</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">次のようなことを試すことができます：</span></p>
+<p></p><div class="tab-set docutils">
+<input checked="True" class="tab-input" id="tab-set--0-input--1" name="tab-set--0" type="radio"><label class="tab-label" for="tab-set--0-input--1">Linux</label><div class="tab-content docutils">
+<div class="highlight-console notranslate"><div class="highlight"><pre id="codecell1"><span></span><span class="gp">$ </span>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>tea<span class="w"> </span><span class="s2">"cup &gt;= 3.13"</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell1">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--0-input--2" name="tab-set--0" type="radio"><label class="tab-label" for="tab-set--0-input--2">MacOS</label><div class="tab-content docutils">
+<div class="highlight-console notranslate"><div class="highlight"><pre id="codecell2"><span></span><span class="gp">$ </span>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>tea<span class="w"> </span><span class="s2">"cup &gt;= 3.13"</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell2">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--0-input--3" name="tab-set--0" type="radio"><label class="tab-label" for="tab-set--0-input--3">Windows</label><div class="tab-content docutils">
+<div class="highlight-doscon notranslate"><div class="highlight"><pre id="codecell3"><span></span><span class="gp">C:&gt;</span> py -m pip install tea <span class="s2">"cup &gt;= 3.13"</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell3">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+</div>
+</div>
+<p></p>
+<p data-translated="true"><span class="original-text">This will reduce the number of versions of <code class="docutils literal notranslate"><span class="pre">cup</span></code> it tries, and
+possibly reduce the time pip takes to install.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">これにより、<code class="docutils literal notranslate"><span class="pre">cup</span></code>のバージョン数が減り、
+pipがインストールにかかる時間が短縮される可能性があります。</span></p>
+<p data-translated="true"><span class="original-text">There is a possibility that the addition constraint is incorrect. When this
+happens, the reduced search space makes it easier for pip to more quickly
+determine what caused the conflict and present that to the user. It could also
+result in pip backtracking on a different package due to some other conflict.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">追加した制約が不正確である可能性があります。この場合、
+検索空間が減少することで、pipはより迅速に
+競合の原因を特定し、それをユーザーに提示することが容易になります。また、
+pipが他の競合のために異なるパッケージでバックトラッキングする結果になることもあります。</span></p>
+</section>
+<section id="use-constraint-files-or-lockfiles">
+<h3 data-translated="true"><span class="original-text">Use constraint files or lockfiles<a class="headerlink" href="#use-constraint-files-or-lockfiles" title="Link to this heading">¶</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">制約ファイルまたはロックファイルを使用する<a class="headerlink" href="#use-constraint-files-or-lockfiles" title="Link to this heading">¶</a></span></h3>
+<p data-translated="true"><span class="original-text">This option is a progression of the previous section. It requires users to know
+how to inspect:</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">このオプションは前のセクションの進展です。ユーザーは
+どのように検査するかを知っている必要があります：</span></p>
+<ul class="simple">
+<li><p data-translated="true"><span class="original-text">the packages they’re trying to install</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">インストールしようとしているパッケージ</span></p></li>
+<li><p data-translated="true"><span class="original-text">the package release frequency and compatibility policies</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">パッケージのリリース頻度と互換性ポリシー</span></p></li>
+<li><p data-translated="true"><span class="original-text">their release notes and changelogs from past versions</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">過去のバージョンからのリリースノートと変更履歴</span></p></li>
+</ul>
+<p data-translated="true"><span class="original-text">During deployment, you can create a lockfile stating the exact package and
+version number for each dependency of that package. You can create this
+with <a class="reference external" href="https://github.com/jazzband/pip-tools/">pip-tools</a>.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">デプロイ中に、各依存関係の正確なパッケージとバージョン番号を示すロックファイルを作成できます。これは<a class="reference external" href="https://github.com/jazzband/pip-tools/">pip-tools</a>を使用して作成できます。</span></p>
+<p data-translated="true"><span class="original-text">This means the “work” is done once during development process, and thus
+will avoid performing dependency resolution during deployment.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">これは、「作業」が開発プロセス中に一度行われることを意味し、したがってデプロイ中の依存関係の解決を回避します。</span></p>
+</section>
+</section>
+<section id="dealing-with-dependency-conflicts">
+<span id="fixing-conflicting-dependencies"></span><h2 data-translated="true"><span class="original-text">Dealing with dependency conflicts<a class="headerlink" href="#dealing-with-dependency-conflicts" title="Link to this heading">¶</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">依存関係の競合への対処<a class="headerlink" href="#dealing-with-dependency-conflicts" title="Link to this heading">¶</a></span></h2>
+<p data-translated="true"><span class="original-text">This section uses hypothetical packages (<code class="docutils literal notranslate"><span class="pre">package_coffee</span></code>, <code class="docutils literal notranslate"><span class="pre">package_tea</span></code>, and
+<code class="docutils literal notranslate"><span class="pre">package_water</span></code>) to explain how pip resolves conflicts.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">このセクションでは、仮想パッケージ（<code class="docutils literal notranslate"><span class="pre">package_coffee</span></code>、<code class="docutils literal notranslate"><span class="pre">package_tea</span></code>、および<code class="docutils literal notranslate"><span class="pre">package_water</span></code>）を使用して、pipが競合を解決する方法を説明します。</span></p>
+<p data-translated="true"><span class="original-text">This section provides practical suggestions to pip users who encounter
+a <code class="docutils literal notranslate"><span class="pre">ResolutionImpossible</span></code> error, where pip cannot install their specified
+packages due to conflicting dependencies.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">このセクションでは、依存関係の競合により指定されたパッケージをpipがインストールできない場合に、<code class="docutils literal notranslate"><span class="pre">ResolutionImpossible</span></code>エラーに遭遇したpipユーザーへの実用的な提案を提供します。</span></p>
+<section id="understanding-your-error-message">
+<h3 data-translated="true"><span class="original-text">Understanding your error message<a class="headerlink" href="#understanding-your-error-message" title="Link to this heading">¶</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">エラーメッセージの理解<a class="headerlink" href="#understanding-your-error-message" title="Link to this heading">¶</a></span></h3>
+<p data-translated="true"><span class="original-text">When you get a <code class="docutils literal notranslate"><span class="pre">ResolutionImpossible</span></code> error, you might see something
+like this:</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><code class="docutils literal notranslate"><span class="pre">ResolutionImpossible</span></code>エラーが発生した場合、次のようなメッセージが表示されることがあります:</span></p>
+<p></p><div class="tab-set docutils">
+<input checked="True" class="tab-input" id="tab-set--1-input--1" name="tab-set--1" type="radio"><label class="tab-label" for="tab-set--1-input--1">Linux</label><div class="tab-content docutils">
+<div class="highlight-console notranslate"><div class="highlight"><pre id="codecell4"><span></span><span class="gp">$ </span>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span><span class="nv">package_coffee</span><span class="o">==</span><span class="m">0</span>.44.1<span class="w"> </span><span class="nv">package_tea</span><span class="o">==</span><span class="m">4</span>.3.0
+<span class="go">[regular pip output]</span>
+<span class="go">ERROR: Cannot install package_coffee==0.44.1 and package_tea==4.3.0 because these package versions have conflicting dependencies.</span>
+
+<span class="go">The conflict is caused by:</span>
+<span class="go">    package_coffee 0.44.1 depends on package_water&lt;3.0.0,&gt;=2.4.2</span>
+<span class="go">    package_tea 4.3.0 depends on package_water==2.3.1</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell4">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--1-input--2" name="tab-set--1" type="radio"><label class="tab-label" for="tab-set--1-input--2">MacOS</label><div class="tab-content docutils">
+<div class="highlight-console notranslate"><div class="highlight"><pre id="codecell5"><span></span><span class="gp">$ </span>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span><span class="nv">package_coffee</span><span class="o">==</span><span class="m">0</span>.44.1<span class="w"> </span><span class="nv">package_tea</span><span class="o">==</span><span class="m">4</span>.3.0
+<span class="go">[regular pip output]</span>
+<span class="go">ERROR: Cannot install package_coffee==0.44.1 and package_tea==4.3.0 because these package versions have conflicting dependencies.</span>
+
+<span class="go">The conflict is caused by:</span>
+<span class="go">    package_coffee 0.44.1 depends on package_water&lt;3.0.0,&gt;=2.4.2</span>
+<span class="go">    package_tea 4.3.0 depends on package_water==2.3.1</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell5">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--1-input--3" name="tab-set--1" type="radio"><label class="tab-label" for="tab-set--1-input--3">Windows</label><div class="tab-content docutils">
+<div class="highlight-doscon notranslate"><div class="highlight"><pre id="codecell6"><span></span><span class="gp">C:&gt;</span> py -m pip install package_coffee==0.44.1 package_tea==4.3.0
+<span class="go">[regular pip output]</span>
+<span class="go">ERROR: Cannot install package_coffee==0.44.1 and package_tea==4.3.0 because these package versions have conflicting dependencies.</span>
+
+<span class="go">The conflict is caused by:</span>
+<span class="gp">    package_coffee 0.44.1 depends on package_water&lt;3.0.0,&gt;</span>=2.4.2
+<span class="go">    package_tea 4.3.0 depends on package_water==2.3.1</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell6">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+</div>
+</div>
+<p></p>
+<p data-translated="true"><span class="original-text">In this example, pip cannot install the packages you have requested,
+because they each depend on different versions of the same package
+(<code class="docutils literal notranslate"><span class="pre">package_water</span></code>):</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">この例では、pipは要求されたパッケージをインストールできません。
+なぜなら、それぞれが同じパッケージ
+(<code class="docutils literal notranslate"><span class="pre">package_water</span></code>)の異なるバージョンに依存しているからです。</span></p>
+<ul class="simple">
+<li><p data-translated="true"><span class="original-text"><code class="docutils literal notranslate"><span class="pre">package_coffee</span></code> version <code class="docutils literal notranslate"><span class="pre">0.44.1</span></code> depends on a version of
+<code class="docutils literal notranslate"><span class="pre">package_water</span></code> that is less than <code class="docutils literal notranslate"><span class="pre">3.0.0</span></code> but greater than or equal to
+<code class="docutils literal notranslate"><span class="pre">2.4.2</span></code></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><code class="docutils literal notranslate"><span class="pre">package_coffee</span></code> バージョン <code class="docutils literal notranslate"><span class="pre">0.44.1</span></code> は、
+<code class="docutils literal notranslate"><span class="pre">package_water</span></code> のバージョンが <code class="docutils literal notranslate"><span class="pre">3.0.0</span></code> 未満で、かつ <code class="docutils literal notranslate"><span class="pre">2.4.2</span></code> 以上であることに依存しています。</span></p></li>
+<li><p data-translated="true"><span class="original-text"><code class="docutils literal notranslate"><span class="pre">package_tea</span></code> version <code class="docutils literal notranslate"><span class="pre">4.3.0</span></code> depends on version <code class="docutils literal notranslate"><span class="pre">2.3.1</span></code> of
+<code class="docutils literal notranslate"><span class="pre">package_water</span></code></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><code class="docutils literal notranslate"><span class="pre">package_tea</span></code> バージョン <code class="docutils literal notranslate"><span class="pre">4.3.0</span></code> は、
+<code class="docutils literal notranslate"><span class="pre">package_water</span></code> のバージョン <code class="docutils literal notranslate"><span class="pre">2.3.1</span></code> に依存しています。</span></p></li>
+</ul>
+<p data-translated="true"><span class="original-text">Note: <code class="docutils literal notranslate"><span class="pre">package_coffee</span></code>, <code class="docutils literal notranslate"><span class="pre">package_tea</span></code>, and <code class="docutils literal notranslate"><span class="pre">package_water</span></code> are hypothetical
+packages used only to illustrate dependency conflicts. They are not real
+projects you can install.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">注意: <code class="docutils literal notranslate"><span class="pre">package_coffee</span></code>、<code class="docutils literal notranslate"><span class="pre">package_tea</span></code>、および <code class="docutils literal notranslate"><span class="pre">package_water</span></code> は、依存関係の競合を示すためだけに使用される仮想のパッケージです。これらは実際にインストールできるプロジェクトではありません。</span></p>
+<p data-translated="true"><span class="original-text">Sometimes these messages are straightforward to read, because they use
+commonly understood comparison operators to specify the required version
+(e.g. <code class="docutils literal notranslate"><span class="pre">&lt;</span></code> or <code class="docutils literal notranslate"><span class="pre">&gt;</span></code>).</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">時には、これらのメッセージは簡単に読めます。なぜなら、必要なバージョンを指定するために一般的に理解されている比較演算子を使用しているからです（例: <code class="docutils literal notranslate"><span class="pre">&lt;</span></code> または <code class="docutils literal notranslate"><span class="pre">&gt;</span></code>）。</span></p>
+<p data-translated="true"><span class="original-text">However, Python packaging also supports some more complex ways for
+specifying package versions (e.g. <code class="docutils literal notranslate"><span class="pre">~=</span></code> or <code class="docutils literal notranslate"><span class="pre">*</span></code>):</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">しかし、Pythonのパッケージングは、パッケージのバージョンを指定するためのより複雑な方法もサポートしています（例: <code class="docutils literal notranslate"><span class="pre">~=</span></code> または <code class="docutils literal notranslate"><span class="pre">*</span></code>）：</span></p>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p data-translated="true"><span class="original-text">Operator</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">演算子</span></p></th>
+<th class="head"><p data-translated="true"><span class="original-text">Description</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">説明</span></p></th>
+<th class="head"><p data-translated="true"><span class="original-text">Example</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">例</span></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">&gt;</span></code></p></td>
+<td><p data-translated="true"><span class="original-text">Any version greater than the specified version.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">指定されたバージョンよりも大きい任意のバージョン。</span></p></td>
+<td><p data-translated="true"><span class="original-text"><code class="docutils literal notranslate"><span class="pre">&gt;3.1</span></code>: any version greater than <code class="docutils literal notranslate"><span class="pre">3.1</span></code>.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><code class="docutils literal notranslate"><span class="pre">&gt;3.1</span></code>: <code class="docutils literal notranslate"><span class="pre">3.1</span></code> よりも大きい任意のバージョン。</span></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">&lt;</span></code></p></td>
+<td><p data-translated="true"><span class="original-text">Any version less than the specified version.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">指定されたバージョンよりも小さい任意のバージョン。</span></p></td>
+<td><p data-translated="true"><span class="original-text"><code class="docutils literal notranslate"><span class="pre">&lt;3.1</span></code>: any version less than <code class="docutils literal notranslate"><span class="pre">3.1</span></code>.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><code class="docutils literal notranslate"><span class="pre">&lt;3.1</span></code>: <code class="docutils literal notranslate"><span class="pre">3.1</span></code> よりも小さい任意のバージョン。</span></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">&lt;=</span></code></p></td>
+<td><p data-translated="true"><span class="original-text">Any version less than or equal to the specified version.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">指定されたバージョン以下の任意のバージョン。</span></p></td>
+<td><p data-translated="true"><span class="original-text"><code class="docutils literal notranslate"><span class="pre">&lt;=3.1</span></code>: any version less than or equal to <code class="docutils literal notranslate"><span class="pre">3.1</span></code>.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><code class="docutils literal notranslate"><span class="pre">&lt;=3.1</span></code>: <code class="docutils literal notranslate"><span class="pre">3.1</span></code>以下の任意のバージョン。</span></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">&gt;=</span></code></p></td>
+<td><p data-translated="true"><span class="original-text">Any version greater than or equal to the specified version.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">指定されたバージョン以上の任意のバージョン。</span></p></td>
+<td><p data-translated="true"><span class="original-text"><code class="docutils literal notranslate"><span class="pre">&gt;=3.1</span></code>: any version greater than or equal to <code class="docutils literal notranslate"><span class="pre">3.1</span></code>.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><code class="docutils literal notranslate"><span class="pre">&gt;=3.1</span></code>: <code class="docutils literal notranslate"><span class="pre">3.1</span></code>以上の任意のバージョン。</span></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">==</span></code></p></td>
+<td><p data-translated="true"><span class="original-text">Exactly the specified version.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">指定されたバージョンと正確に一致するバージョン。</span></p></td>
+<td><p data-translated="true"><span class="original-text"><code class="docutils literal notranslate"><span class="pre">==3.1</span></code>: only version <code class="docutils literal notranslate"><span class="pre">3.1</span></code>.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><code class="docutils literal notranslate"><span class="pre">==3.1</span></code>: バージョン <code class="docutils literal notranslate"><span class="pre">3.1</span></code> のみ。</span></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">!=</span></code></p></td>
+<td><p data-translated="true"><span class="original-text">Any version not equal to the specified version.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">指定されたバージョンと等しくない任意のバージョン。</span></p></td>
+<td><p data-translated="true"><span class="original-text"><code class="docutils literal notranslate"><span class="pre">!=3.1</span></code>: any version other than <code class="docutils literal notranslate"><span class="pre">3.1</span></code>.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><code class="docutils literal notranslate"><span class="pre">!=3.1</span></code>: <code class="docutils literal notranslate"><span class="pre">3.1</span></code> 以外の任意のバージョン。</span></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">~=</span></code></p></td>
+<td><p data-translated="true"><span class="original-text">Any compatible<sup>1</sup> version.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">互換性のある<sup>1</sup>任意のバージョン。</span></p></td>
+<td><p data-translated="true"><span class="original-text"><code class="docutils literal notranslate"><span class="pre">~=3.1</span></code>: any version compatible<sup>1</sup> with <code class="docutils literal notranslate"><span class="pre">3.1</span></code>.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><code class="docutils literal notranslate"><span class="pre">~=3.1</span></code>: <code class="docutils literal notranslate"><span class="pre">3.1</span></code>と互換性のある<sup>1</sup>任意のバージョン。</span></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">*</span></code></p></td>
+<td><p data-translated="true"><span class="original-text">Can be used at the end of a version number to represent <em>all</em>.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">バージョン番号の末尾に使用できるのは <em>すべて</em> を表します。</span></p></td>
+<td><p data-translated="true"><span class="original-text"><code class="docutils literal notranslate"><span class="pre">==3.1.*</span></code>: any version that starts with <code class="docutils literal notranslate"><span class="pre">3.1</span></code>.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><code class="docutils literal notranslate"><span class="pre">==3.1.*</span></code>: <code class="docutils literal notranslate"><span class="pre">3.1</span></code> で始まる任意のバージョン。</span></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p data-translated="true"><span class="original-text"><sup>1</sup> Compatible versions are higher versions that only differ in the final segment.
+<code class="docutils literal notranslate"><span class="pre">~=3.1.2</span></code> is equivalent to <code class="docutils literal notranslate"><span class="pre">&gt;=3.1.2,</span> <span class="pre">==3.1.*</span></code>. <code class="docutils literal notranslate"><span class="pre">~=3.1</span></code> is equivalent to <code class="docutils literal notranslate"><span class="pre">&gt;=3.1,</span> <span class="pre">==3.*</span></code>.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><sup>1</sup> 互換性のあるバージョンは、最終セグメントのみが異なる高いバージョンです。
+<code class="docutils literal notranslate"><span class="pre">~=3.1.2</span></code> は <code class="docutils literal notranslate"><span class="pre">&gt;=3.1.2,</span> <span class="pre">==3.1.*</span></code> と同等です。 <code class="docutils literal notranslate"><span class="pre">~=3.1</span></code> は <code class="docutils literal notranslate"><span class="pre">&gt;=3.1,</span> <span class="pre">==3.*</span></code> と同等です。</span></p>
+<p data-translated="true"><span class="original-text">The detailed specification of supported comparison operators can be
+found in <span class="target" id="index-0"></span><a class="pep reference external" href="https://peps.python.org/pep-0440/"><strong>PEP 440</strong></a>.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">サポートされている比較演算子の詳細な仕様は、<span class="target" id="index-0"></span><a class="pep reference external" href="https://peps.python.org/pep-0440/"><strong>PEP 440</strong></a> で見つけることができます。</span></p>
+</section>
+<section id="possible-solutions">
+<h3 data-translated="true"><span class="original-text">Possible solutions<a class="headerlink" href="#possible-solutions" title="Link to this heading">¶</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">考えられる解決策<a class="headerlink" href="#possible-solutions" title="Link to this heading">¶</a></span></h3>
+<p data-translated="true"><span class="original-text">The solution to your error will depend on your individual use case. Here
+are some things to try:</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">エラーの解決策は、あなたの個々の使用ケースに依存します。ここに試すべきいくつかのことがあります：</span></p>
+<section id="audit-your-top-level-requirements">
+<h4 data-translated="true"><span class="original-text">Audit your top level requirements<a class="headerlink" href="#audit-your-top-level-requirements" title="Link to this heading">¶</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">トップレベルの要件を監査する<a class="headerlink" href="#audit-your-top-level-requirements" title="Link to this heading">¶</a></span></h4>
+<p data-translated="true"><span class="original-text">As a first step, it is useful to audit your project and remove any
+unnecessary or out of date requirements (e.g. from your <code class="docutils literal notranslate"><span class="pre">setup.py</span></code> or
+<code class="docutils literal notranslate"><span class="pre">requirements.txt</span></code> files). Removing these can significantly reduce the
+complexity of your dependency tree, thereby reducing opportunities for
+conflicts to occur.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">最初のステップとして、プロジェクトを監査し、不要または古くなった要件（例：<code class="docutils literal notranslate"><span class="pre">setup.py</span></code> や <code class="docutils literal notranslate"><span class="pre">requirements.txt</span></code> ファイルから）を削除することが有用です。これらを削除することで、依存関係ツリーの複雑さを大幅に減少させ、競合が発生する機会を減らすことができます。</span></p>
+</section>
+<section id="loosen-your-top-level-requirements">
+<h4 data-translated="true"><span class="original-text">Loosen your top level requirements<a class="headerlink" href="#loosen-your-top-level-requirements" title="Link to this heading">¶</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">トップレベルの要件を緩める<a class="headerlink" href="#loosen-your-top-level-requirements" title="Link to this heading">¶</a></span></h4>
+<p data-translated="true"><span class="original-text">Sometimes the packages that you have asked pip to install are
+incompatible because you have been too strict when you specified the
+package version.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">時には、pip にインストールを依頼したパッケージが互換性がないのは、パッケージのバージョンを指定する際に厳しすぎたためです。</span></p>
+<p data-translated="true"><span class="original-text">In our first example both <code class="docutils literal notranslate"><span class="pre">package_coffee</span></code> and <code class="docutils literal notranslate"><span class="pre">package_tea</span></code> have been
+<em>pinned</em> to use specific versions
+(<code class="docutils literal notranslate"><span class="pre">package_coffee==0.44.1</span> <span class="pre">package_tea==4.3.0</span></code>).</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">最初の例では、<code class="docutils literal notranslate"><span class="pre">package_coffee</span></code> と <code class="docutils literal notranslate"><span class="pre">package_tea</span></code> の両方が特定のバージョンに<em>固定</em>されています（<code class="docutils literal notranslate"><span class="pre">package_coffee==0.44.1</span> <span class="pre">package_tea==4.3.0</span></code>）。</span></p>
+<p data-translated="true"><span class="original-text">To find a version of both <code class="docutils literal notranslate"><span class="pre">package_coffee</span></code> and <code class="docutils literal notranslate"><span class="pre">package_tea</span></code> that depend on
+the same version of <code class="docutils literal notranslate"><span class="pre">package_water</span></code>, you might consider:</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><code class="docutils literal notranslate"><span class="pre">package_coffee</span></code> と <code class="docutils literal notranslate"><span class="pre">package_tea</span></code> の両方が同じバージョンの <code class="docutils literal notranslate"><span class="pre">package_water</span></code> に依存するバージョンを見つけるには、次のように考慮することができます：</span></p>
+<ul class="simple">
+<li><p data-translated="true"><span class="original-text">Loosening the range of packages that you are prepared to install
+(e.g. <code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">"package_coffee&gt;0.44"</span> <span class="pre">"package_tea&gt;4.0.0"</span></code>)</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">インストールするパッケージの範囲を緩めること（例：<code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">"package_coffee&gt;0.44"</span> <span class="pre">"package_tea&gt;4.0.0"</span></code>）</span></p></li>
+<li><p data-translated="true"><span class="original-text">Asking pip to install <em>any</em> version of <code class="docutils literal notranslate"><span class="pre">package_coffee</span></code> and <code class="docutils literal notranslate"><span class="pre">package_tea</span></code>
+by removing the version specifiers altogether (e.g.
+<code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">package_coffee</span> <span class="pre">package_tea</span></code>)</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><em>任意の</em>バージョンの <code class="docutils literal notranslate"><span class="pre">package_coffee</span></code> と <code class="docutils literal notranslate"><span class="pre">package_tea</span></code> をインストールするように pip に依頼すること（バージョン指定を完全に削除すること、例：<code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">package_coffee</span> <span class="pre">package_tea</span></code>）</span></p></li>
+</ul>
+<p data-translated="true"><span class="original-text">In the second case, pip will automatically find a version of both
+<code class="docutils literal notranslate"><span class="pre">package_coffee</span></code> and <code class="docutils literal notranslate"><span class="pre">package_tea</span></code> that depend on the same version of
+<code class="docutils literal notranslate"><span class="pre">package_water</span></code>, for example:</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">2 番目のケースでは、pip は自動的に <code class="docutils literal notranslate"><span class="pre">package_coffee</span></code> と <code class="docutils literal notranslate"><span class="pre">package_tea</span></code> の両方が同じバージョンの <code class="docutils literal notranslate"><span class="pre">package_water</span></code> に依存するバージョンを見つけます。例えば：</span></p>
+<ul class="simple">
+<li><p data-translated="true"><span class="original-text"><code class="docutils literal notranslate"><span class="pre">package_coffee</span> <span class="pre">0.44.1</span></code>, which depends on <code class="docutils literal notranslate"><span class="pre">package_water</span> <span class="pre">2.6.1</span></code></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><code class="docutils literal notranslate"><span class="pre">package_coffee</span> <span class="pre">0.44.1</span></code> は <code class="docutils literal notranslate"><span class="pre">package_water</span> <span class="pre">2.6.1</span></code> に依存しています。</span></p></li>
+<li><p data-translated="true"><span class="original-text"><code class="docutils literal notranslate"><span class="pre">package_tea</span> <span class="pre">4.4.3</span></code>, which also depends on <code class="docutils literal notranslate"><span class="pre">package_water</span> <span class="pre">2.6.1</span></code></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><code class="docutils literal notranslate"><span class="pre">package_tea</span> <span class="pre">4.4.3</span></code> もまた <code class="docutils literal notranslate"><span class="pre">package_water</span> <span class="pre">2.6.1</span></code> に依存しています。</span></p></li>
+</ul>
+<p data-translated="true"><span class="original-text">If you want to prioritize one package over another, you can add version
+specifiers to <em>only</em> the more important package:</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">一方のパッケージを優先したい場合は、<em>より重要な</em>パッケージにのみバージョン指定を追加できます：</span></p>
+<p></p><div class="tab-set docutils">
+<input checked="True" class="tab-input" id="tab-set--2-input--1" name="tab-set--2" type="radio"><label class="tab-label" for="tab-set--2-input--1">Linux</label><div class="tab-content docutils">
+<div class="highlight-console notranslate"><div class="highlight"><pre id="codecell7"><span></span><span class="gp">$ </span>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span><span class="nv">package_coffee</span><span class="o">==</span><span class="m">0</span>.44.1<span class="w"> </span>package_tea
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell7">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--2-input--2" name="tab-set--2" type="radio"><label class="tab-label" for="tab-set--2-input--2">MacOS</label><div class="tab-content docutils">
+<div class="highlight-console notranslate"><div class="highlight"><pre id="codecell8"><span></span><span class="gp">$ </span>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span><span class="nv">package_coffee</span><span class="o">==</span><span class="m">0</span>.44.1<span class="w"> </span>package_tea
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell8">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--2-input--3" name="tab-set--2" type="radio"><label class="tab-label" for="tab-set--2-input--3">Windows</label><div class="tab-content docutils">
+<div class="highlight-doscon notranslate"><div class="highlight"><pre id="codecell9"><span></span><span class="gp">C:&gt;</span> py -m pip install package_coffee==0.44.1 package_tea
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell9">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+</div>
+</div>
+<p></p>
+<p data-translated="true"><span class="original-text">This will result in:</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">これにより、次のようになります：</span></p>
+<ul class="simple">
+<li><p data-translated="true"><span class="original-text"><code class="docutils literal notranslate"><span class="pre">package_coffee</span> <span class="pre">0.44.1</span></code>, which depends on <code class="docutils literal notranslate"><span class="pre">package_water</span> <span class="pre">2.6.1</span></code></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><code class="docutils literal notranslate"><span class="pre">package_coffee</span> <span class="pre">0.44.1</span></code> は <code class="docutils literal notranslate"><span class="pre">package_water</span> <span class="pre">2.6.1</span></code> に依存しています。</span></p></li>
+<li><p data-translated="true"><span class="original-text"><code class="docutils literal notranslate"><span class="pre">package_tea</span> <span class="pre">4.4.3</span></code> which <em>also</em> depends on <code class="docutils literal notranslate"><span class="pre">package_water</span> <span class="pre">2.6.1</span></code></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><code class="docutils literal notranslate"><span class="pre">package_tea</span> <span class="pre">4.4.3</span></code> は <em>また</em> <code class="docutils literal notranslate"><span class="pre">package_water</span> <span class="pre">2.6.1</span></code> に依存しています。</span></p></li>
+</ul>
+<p data-translated="true"><span class="original-text">Now that you have resolved the issue, you can repin the compatible
+package versions as required.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">問題を解決したので、必要に応じて互換性のあるパッケージバージョンを再ピン留めできます。</span></p>
+</section>
+<section id="loosen-the-requirements-of-your-dependencies">
+<h4 data-translated="true"><span class="original-text">Loosen the requirements of your dependencies<a class="headerlink" href="#loosen-the-requirements-of-your-dependencies" title="Link to this heading">¶</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">依存関係の要件を緩める<a class="headerlink" href="#loosen-the-requirements-of-your-dependencies" title="Link to this heading">¶</a></span></h4>
+<p data-translated="true"><span class="original-text">Assuming that you cannot resolve the conflict by loosening the version
+of the package you require (as above), you can try to fix the issue on
+your <em>dependency</em> by:</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">必要なパッケージのバージョンを緩めることで競合を解決できないと仮定した場合、<em>依存関係</em>の問題を次のように修正することができます：</span></p>
+<ul class="simple">
+<li><p data-translated="true"><span class="original-text">Requesting that the package maintainers loosen <em>their</em> dependencies</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><em>彼らの</em> 依存関係を緩めるようにパッケージのメンテナに依頼する</span></p></li>
+<li><p data-translated="true"><span class="original-text">Forking the package and loosening the dependencies yourself</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">パッケージをフォークして、自分で依存関係を緩める</span></p></li>
+</ul>
+<div class="admonition warning">
+<p class="admonition-title" data-translated="true"><span class="original-text">Warning</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">警告</span></p>
+<p data-translated="true"><span class="original-text">If you choose to fork the package yourself, you are <em>opting out</em> of
+any support provided by the package maintainers. Proceed at your own risk!</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">自分でパッケージをフォークすることを選択した場合、パッケージのメンテナによって提供されるサポートを<em>放棄する</em>ことになります。自己責任で進めてください！</span></p>
+</div>
+</section>
+<section id="all-requirements-are-appropriate-but-a-solution-does-not-exist">
+<h4 data-translated="true"><span class="original-text">All requirements are appropriate, but a solution does not exist<a class="headerlink" href="#all-requirements-are-appropriate-but-a-solution-does-not-exist" title="Link to this heading">¶</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">すべての要件は適切ですが、解決策は存在しません<a class="headerlink" href="#all-requirements-are-appropriate-but-a-solution-does-not-exist" title="Link to this heading">¶</a></span></h4>
+<p data-translated="true"><span class="original-text">Sometimes it’s simply impossible to find a combination of package
+versions that do not conflict. Welcome to <a class="reference external" href="https://en.wikipedia.org/wiki/Dependency_hell">dependency hell</a>.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">時には、競合しないパッケージバージョンの組み合わせを見つけることが単純に不可能です。<a class="reference external" href="https://en.wikipedia.org/wiki/Dependency_hell">依存関係地獄</a>へようこそ。</span></p>
+<p data-translated="true"><span class="original-text">In this situation, you could consider:</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">この状況では、次のことを考慮することができます：</span></p>
+<ul class="simple">
+<li><p data-translated="true"><span class="original-text">Using an alternative package, if that is acceptable for your project.
+See <a class="reference external" href="https://python.libhunt.com/">Awesome Python</a> for similar packages.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">プロジェクトに許可される場合は、代替パッケージを使用してください。
+同様のパッケージについては<a class="reference external" href="https://python.libhunt.com/">Awesome Python</a>を参照してください。</span></p></li>
+<li><p data-translated="true"><span class="original-text">Refactoring your project to reduce the number of dependencies (for
+example, by breaking up a monolithic code base into smaller pieces).</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">依存関係の数を減らすためにプロジェクトをリファクタリングすること（例えば、モノリシックなコードベースを小さな部分に分割すること）。</span></p></li>
+</ul>
+</section>
+</section>
+</section>
+<section id="handling-resolution-too-deep-errors">
+<h2 data-translated="true"><span class="original-text">Handling Resolution Too Deep Errors<a class="headerlink" href="#handling-resolution-too-deep-errors" title="Link to this heading">¶</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">解決が深すぎるエラーの処理<a class="headerlink" href="#handling-resolution-too-deep-errors" title="Link to this heading">¶</a></span></h2>
+<p data-translated="true"><span class="original-text">Sometimes pip’s dependency resolver may exceed its search depth and terminate
+with a <code class="docutils literal notranslate"><span class="pre">ResolutionTooDeepError</span></code> exception. This typically occurs when the
+dependency graph is extremely complex or when there are too many package
+versions to evaluate.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">時々、pipの依存関係解決者は検索の深さを超えて終了し、<code class="docutils literal notranslate"><span class="pre">ResolutionTooDeepError</span></code>例外を発生させることがあります。これは通常、依存関係グラフが非常に複雑であるか、評価するパッケージのバージョンが多すぎる場合に発生します。</span></p>
+<p data-translated="true"><span class="original-text">To address this error, consider the following strategies:</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">このエラーに対処するために、次の戦略を考慮してください：</span></p>
+<section id="specify-reasonable-lower-bounds">
+<h3 data-translated="true"><span class="original-text">Specify Reasonable Lower Bounds<a class="headerlink" href="#specify-reasonable-lower-bounds" title="Link to this heading">¶</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">妥当な下限を指定する<a class="headerlink" href="#specify-reasonable-lower-bounds" title="Link to this heading">¶</a></span></h3>
+<p data-translated="true"><span class="original-text">By setting a higher lower bound for your dependencies, you narrow the search
+space. This excludes older versions that might trigger excessive backtracking.
+For example:</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">依存関係の下限を高く設定することで、検索空間を狭めます。これにより、過剰なバックトラッキングを引き起こす可能性のある古いバージョンが除外されます。例えば：</span></p>
+<p></p><div class="tab-set docutils">
+<input checked="True" class="tab-input" id="tab-set--3-input--1" name="tab-set--3" type="radio"><label class="tab-label" for="tab-set--3-input--1">Linux</label><div class="tab-content docutils">
+<div class="highlight-console notranslate"><div class="highlight"><pre id="codecell10"><span></span><span class="gp">$ </span>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"package_coffee&gt;=0.44.0"</span><span class="w"> </span><span class="s2">"package_tea&gt;=4.0.0"</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell10">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--3-input--2" name="tab-set--3" type="radio"><label class="tab-label" for="tab-set--3-input--2">MacOS</label><div class="tab-content docutils">
+<div class="highlight-console notranslate"><div class="highlight"><pre id="codecell11"><span></span><span class="gp">$ </span>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"package_coffee&gt;=0.44.0"</span><span class="w"> </span><span class="s2">"package_tea&gt;=4.0.0"</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell11">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--3-input--3" name="tab-set--3" type="radio"><label class="tab-label" for="tab-set--3-input--3">Windows</label><div class="tab-content docutils">
+<div class="highlight-doscon notranslate"><div class="highlight"><pre id="codecell12"><span></span><span class="gp">C:&gt;</span> py -m pip install <span class="s2">"package_coffee&gt;=0.44.0"</span> <span class="s2">"package_tea&gt;=4.0.0"</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell12">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+</div>
+</div>
+<p></p>
+</section>
+<section id="use-the-upgrade-flag">
+<h3 data-translated="true"><span class="original-text">Use the <code class="docutils literal notranslate"><span class="pre">--upgrade</span></code> Flag<a class="headerlink" href="#use-the-upgrade-flag" title="Link to this heading">¶</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><code class="docutils literal notranslate"><span class="pre">--upgrade</span></code>フラグを使用する<a class="headerlink" href="#use-the-upgrade-flag" title="Link to this heading">¶</a></span></h3>
+<p data-translated="true"><span class="original-text">The <code class="docutils literal notranslate"><span class="pre">--upgrade</span></code> flag directs pip to ignore already installed versions and
+search for the latest versions that meet your requirements. This can help
+avoid unnecessary resolution paths:</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><code class="docutils literal notranslate"><span class="pre">--upgrade</span></code>フラグは、pipに既にインストールされているバージョンを無視させ、要件を満たす最新バージョンを検索させます。これにより、不必要な解決パスを回避するのに役立ちます：</span></p>
+<p></p><div class="tab-set docutils">
+<input checked="True" class="tab-input" id="tab-set--4-input--1" name="tab-set--4" type="radio"><label class="tab-label" for="tab-set--4-input--1">Linux</label><div class="tab-content docutils">
+<div class="highlight-console notranslate"><div class="highlight"><pre id="codecell13"><span></span><span class="gp">$ </span>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>--upgrade<span class="w"> </span>package_coffee<span class="w"> </span>package_tea
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell13">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--4-input--2" name="tab-set--4" type="radio"><label class="tab-label" for="tab-set--4-input--2">MacOS</label><div class="tab-content docutils">
+<div class="highlight-console notranslate"><div class="highlight"><pre id="codecell14"><span></span><span class="gp">$ </span>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>--upgrade<span class="w"> </span>package_coffee<span class="w"> </span>package_tea
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell14">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--4-input--3" name="tab-set--4" type="radio"><label class="tab-label" for="tab-set--4-input--3">Windows</label><div class="tab-content docutils">
+<div class="highlight-doscon notranslate"><div class="highlight"><pre id="codecell15"><span></span><span class="gp">C:&gt;</span> py -m pip install --upgrade package_coffee package_tea
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell15">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+</div>
+</div>
+<p></p>
+</section>
+<section id="utilize-constraint-files">
+<h3 data-translated="true"><span class="original-text">Utilize Constraint Files<a class="headerlink" href="#utilize-constraint-files" title="Link to this heading">¶</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">制約ファイルを利用する<a class="headerlink" href="#utilize-constraint-files" title="Link to this heading">¶</a></span></h3>
+<p data-translated="true"><span class="original-text">If you need to impose additional version restrictions on transitive
+dependencies (dependencies of dependencies), consider using a constraint
+file. A constraint file specifies version limits for packages that are
+indirectly required. For example:</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">依存関係（依存関係の依存関係）に追加のバージョン制限を課す必要がある場合は、制約ファイルの使用を検討してください。制約ファイルは、間接的に必要とされるパッケージのバージョン制限を指定します。例えば：</span></p>
+<div class="highlight-default notranslate"><div class="highlight"><pre id="codecell16"><span></span><span class="c1"># constraints.txt</span>
+<span class="n">indirect_dependency</span><span class="o">&gt;=</span><span class="mf">2.0.0</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell16">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+<p data-translated="true"><span class="original-text">Then install your packages with:</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">次に、パッケージをインストールします：</span></p>
+<p></p><div class="tab-set docutils">
+<input checked="True" class="tab-input" id="tab-set--5-input--1" name="tab-set--5" type="radio"><label class="tab-label" for="tab-set--5-input--1">Linux</label><div class="tab-content docutils">
+<div class="highlight-console notranslate"><div class="highlight"><pre id="codecell17"><span></span><span class="gp">$ </span>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>--constraint<span class="w"> </span>constraints.txt<span class="w"> </span>package_coffee<span class="w"> </span>package_tea
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell17">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--5-input--2" name="tab-set--5" type="radio"><label class="tab-label" for="tab-set--5-input--2">MacOS</label><div class="tab-content docutils">
+<div class="highlight-console notranslate"><div class="highlight"><pre id="codecell18"><span></span><span class="gp">$ </span>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>--constraint<span class="w"> </span>constraints.txt<span class="w"> </span>package_coffee<span class="w"> </span>package_tea
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell18">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--5-input--3" name="tab-set--5" type="radio"><label class="tab-label" for="tab-set--5-input--3">Windows</label><div class="tab-content docutils">
+<div class="highlight-doscon notranslate"><div class="highlight"><pre id="codecell19"><span></span><span class="gp">C:&gt;</span> py -m pip install --constraint constraints.txt package_coffee package_tea
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell19">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+</div>
+</div>
+<p></p>
+</section>
+<section id="use-upper-bounds-sparingly">
+<h3 data-translated="true"><span class="original-text">Use Upper Bounds Sparingly<a class="headerlink" href="#use-upper-bounds-sparingly" title="Link to this heading">¶</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">上限を慎重に使用する<a class="headerlink" href="#use-upper-bounds-sparingly" title="Link to this heading">¶</a></span></h3>
+<p data-translated="true"><span class="original-text">Although upper bounds are generally discouraged because they can complicate
+dependency management, they may be necessary when certain versions are known
+to cause conflicts. Use them cautiously—for example:</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">上限は一般的に依存関係管理を複雑にするため推奨されませんが、特定のバージョンが競合を引き起こすことが知られている場合には必要になることがあります。慎重に使用してください—例えば：</span></p>
+<p></p><div class="tab-set docutils">
+<input checked="True" class="tab-input" id="tab-set--6-input--1" name="tab-set--6" type="radio"><label class="tab-label" for="tab-set--6-input--1">Linux</label><div class="tab-content docutils">
+<div class="highlight-console notranslate"><div class="highlight"><pre id="codecell20"><span></span><span class="gp">$ </span>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"package_coffee&gt;=0.44.0,&lt;1.0.0"</span><span class="w"> </span><span class="s2">"package_tea&gt;=4.0.0"</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell20">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--6-input--2" name="tab-set--6" type="radio"><label class="tab-label" for="tab-set--6-input--2">MacOS</label><div class="tab-content docutils">
+<div class="highlight-console notranslate"><div class="highlight"><pre id="codecell21"><span></span><span class="gp">$ </span>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"package_coffee&gt;=0.44.0,&lt;1.0.0"</span><span class="w"> </span><span class="s2">"package_tea&gt;=4.0.0"</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell21">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+</div>
+<input class="tab-input" id="tab-set--6-input--3" name="tab-set--6" type="radio"><label class="tab-label" for="tab-set--6-input--3">Windows</label><div class="tab-content docutils">
+<div class="highlight-doscon notranslate"><div class="highlight"><pre id="codecell22"><span></span><span class="gp">C:&gt;</span> py -m pip install <span class="s2">"package_coffee&gt;=0.44.0,&lt;1.0.0"</span> <span class="s2">"package_tea&gt;=4.0.0"</span>
+</pre><button class="copybtn o-tooltip--left" data-tooltip="Copy" data-clipboard-target="#codecell22">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copy" width="44" height="44" viewBox="0 0 24 24" stroke-width="1.5" stroke="#000000" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Copy to clipboard</title>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+  <path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"></path>
+</svg>
+    </button></div>
+</div>
+</div>
+</div>
+<p></p>
+</section>
+<section id="report-resolutiontoodeep-errors">
+<h3 data-translated="true"><span class="original-text">Report ResolutionTooDeep Errors<a class="headerlink" href="#report-resolutiontoodeep-errors" title="Link to this heading">¶</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">ResolutionTooDeepエラーを報告する<a class="headerlink" href="#report-resolutiontoodeep-errors" title="Link to this heading">¶</a></span></h3>
+<p data-translated="true"><span class="original-text">If you encounter a <code class="docutils literal notranslate"><span class="pre">ResolutionTooDeep</span></code> error consider reporting it, to help
+the pip team have real world examples to test against, at the dedicated
+<a class="reference external" href="https://github.com/pypa/pip/issues/13281">pip issue</a>.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">もし<code class="docutils literal notranslate"><span class="pre">ResolutionTooDeep</span></code>エラーに遭遇した場合は、それを報告することを検討してください。pipチームが実際の例をテストするための助けになります。専用の<a class="reference external" href="https://github.com/pypa/pip/issues/13281">pipの問題</a>で報告してください。</span></p>
+</section>
+</section>
+<section id="getting-help">
+<h2 data-translated="true"><span class="original-text">Getting help<a class="headerlink" href="#getting-help" title="Link to this heading">¶</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">ヘルプを得る<a class="headerlink" href="#getting-help" title="Link to this heading">¶</a></span></h2>
+<p data-translated="true"><span class="original-text">If none of the suggestions above work for you, we recommend that you ask
+for help on:</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">上記の提案がうまくいかない場合は、以下でヘルプを求めることをお勧めします：</span></p>
+<ul class="simple">
+<li><p data-translated="true"><span class="original-text"><a class="reference external" href="https://discuss.python.org/c/users/7">Python user Discourse</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference external" href="https://discuss.python.org/c/users/7">PythonユーザーDiscourse</a></span></p></li>
+<li><p data-translated="true"><span class="original-text"><a class="reference external" href="https://www.python.org/community/forums/">Python user forums</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference external" href="https://www.python.org/community/forums/">Pythonユーザーフォーラム</a></span></p></li>
+<li><p data-translated="true"><span class="original-text"><a class="reference external" href="https://pythondev.slack.com/">Python developers Slack channel</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference external" href="https://pythondev.slack.com/">Python開発者のSlackチャンネル</a></span></p></li>
+<li><p data-translated="true"><span class="original-text"><a class="reference external" href="https://www.python.org/community/irc/">Python IRC</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference external" href="https://www.python.org/community/irc/">Python IRC</a></span></p></li>
+<li><p data-translated="true"><span class="original-text"><a class="reference external" href="https://stackoverflow.com/questions/tagged/python">Stack Overflow</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference external" href="https://stackoverflow.com/questions/tagged/python">Stack Overflow</a></span></p></li>
+</ul>
+<p data-translated="true"><span class="original-text">See <a class="reference external" href="https://stackoverflow.com/help/how-to-ask">“How do I ask a good question?”</a> for tips on asking for help.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">ヘルプを求める際のヒントについては、<a class="reference external" href="https://stackoverflow.com/help/how-to-ask">「良い質問をするにはどうすればよいですか？」</a>を参照してください。</span></p>
+<p data-translated="true"><span class="original-text">Unfortunately, <strong>the pip team cannot provide support for individual
+dependency conflict errors</strong>. Please <em>only</em> open a ticket on
+<a class="reference external" href="https://github.com/pypa/pip/issues">pip’s issue tracker</a> if you believe
+that your problem has exposed a bug in pip.</span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;">残念ながら、<strong>pipチームは個別の依存関係の競合エラーに対するサポートを提供できません</strong>。あなたの問題がpipのバグを露呈していると思われる場合のみ、<em>チケットを開いてください</em>。<a class="reference external" href="https://github.com/pypa/pip/issues">pipの問題トラッカー</a>で。</span></p>
+</section>
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          <a class="next-page" href="../more-dependency-resolution/index.html">
+              <div class="page-info">
+                <div class="context">
+                  <span>Next</span>
+                </div>
+                <div class="title">More on Dependency Resolution</div>
+              </div>
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+            </a>
+          <a class="prev-page" href="../configuration/index.html">
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+              <div class="page-info">
+                <div class="context">
+                  <span>Previous</span>
+                </div>
+                
+                <div class="title">Configuration</div>
+                
+              </div>
+            </a>
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">
+                <a href="../../copyright/index.html">Copyright</a> © The pip developers
+            </div>
+            Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
+            
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">Dependency Resolution</a><ul>
+<li data-translated="true"><span class="original-text"><a class="reference internal" href="#how-it-works">How it works</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="#how-it-works">動作の仕組み</a></span></li>
+<li data-translated="true"><span class="original-text"><a class="reference internal" href="#backtracking">Backtracking</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="#backtracking">バックトラッキング</a></span></li>
+<li><a class="reference internal" href="#possible-ways-to-reduce-backtracking">Possible ways to reduce backtracking</a><ul>
+<li data-translated="true"><span class="original-text"><a class="reference internal" href="#allow-pip-to-complete-its-backtracking">Allow pip to complete its backtracking</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="#allow-pip-to-complete-its-backtracking">pipがバックトラッキングを完了することを許可する</a></span></li>
+<li data-translated="true"><span class="original-text"><a class="reference internal" href="#reduce-the-number-of-versions-pip-is-trying-to-use">Reduce the number of versions pip is trying to use</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="#reduce-the-number-of-versions-pip-is-trying-to-use">pipが使用しようとしているバージョンの数を減らす</a></span></li>
+<li data-translated="true"><span class="original-text"><a class="reference internal" href="#use-constraint-files-or-lockfiles">Use constraint files or lockfiles</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="#use-constraint-files-or-lockfiles">制約ファイルまたはロックファイルを使用する</a></span></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#dealing-with-dependency-conflicts">Dealing with dependency conflicts</a><ul>
+<li data-translated="true"><span class="original-text"><a class="reference internal" href="#understanding-your-error-message">Understanding your error message</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="#understanding-your-error-message">エラーメッセージの理解</a></span></li>
+<li><a class="reference internal" href="#possible-solutions">Possible solutions</a><ul>
+<li data-translated="true"><span class="original-text"><a class="reference internal" href="#audit-your-top-level-requirements">Audit your top level requirements</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="#audit-your-top-level-requirements">トップレベル要件の監査</a></span></li>
+<li data-translated="true"><span class="original-text"><a class="reference internal" href="#loosen-your-top-level-requirements">Loosen your top level requirements</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="#loosen-your-top-level-requirements">トップレベル要件の緩和</a></span></li>
+<li data-translated="true"><span class="original-text"><a class="reference internal" href="#loosen-the-requirements-of-your-dependencies">Loosen the requirements of your dependencies</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="#loosen-the-requirements-of-your-dependencies">依存関係の要件の緩和</a></span></li>
+<li data-translated="true"><span class="original-text"><a class="reference internal" href="#all-requirements-are-appropriate-but-a-solution-does-not-exist">All requirements are appropriate, but a solution does not exist</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="#all-requirements-are-appropriate-but-a-solution-does-not-exist">すべての要件は適切ですが、解決策は存在しません</a></span></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a class="reference internal" href="#handling-resolution-too-deep-errors">Handling Resolution Too Deep Errors</a><ul>
+<li data-translated="true"><span class="original-text"><a class="reference internal" href="#specify-reasonable-lower-bounds">Specify Reasonable Lower Bounds</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="#specify-reasonable-lower-bounds">合理的な下限を指定する</a></span></li>
+<li data-translated="true"><span class="original-text"><a class="reference internal" href="#use-the-upgrade-flag">Use the <code class="docutils literal notranslate"><span class="pre">--upgrade</span></code> Flag</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="#use-the-upgrade-flag"><code class="docutils literal notranslate"><span class="pre">--upgrade</span></code> フラグを使用する</a></span></li>
+<li data-translated="true"><span class="original-text"><a class="reference internal" href="#utilize-constraint-files">Utilize Constraint Files</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="#utilize-constraint-files">制約ファイルを利用する</a></span></li>
+<li data-translated="true"><span class="original-text"><a class="reference internal" href="#use-upper-bounds-sparingly">Use Upper Bounds Sparingly</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="#use-upper-bounds-sparingly">上限を控えめに使用する</a></span></li>
+<li data-translated="true"><span class="original-text"><a class="reference internal" href="#report-resolutiontoodeep-errors">Report ResolutionTooDeep Errors</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="#report-resolutiontoodeep-errors">ResolutionTooDeepエラーを報告する</a></span></li>
+</ul>
+</li>
+<li data-translated="true"><span class="original-text"><a class="reference internal" href="#getting-help">Getting help</a></span><span class="ai_translation" style="margin-top: 0.5em; margin-bottom: 1.2em; display: block;"><a class="reference internal" href="#getting-help">ヘルプを得る</a></span></li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div><script src="../../_static/documentation_options.js%253Fv=1d8822be"></script>
+    <script src="../../_static/doctools.js%253Fv=9a2dae69"></script>
+    <script src="../../_static/sphinx_highlight.js%253Fv=dc90522c"></script>
+    <script src="../../_static/scripts/furo.js%253Fv=46bd48cc"></script>
+    <script src="../../_static/clipboard.min.js%253Fv=a7894cd8"></script>
+    <script src="../../_static/copybutton.js%253Fv=80126f2a"></script>
+    <script src="../../_static/tabs.js%253Fv=3ee01567"></script>
+    
+<button id="ai-toggle-btn">原文を表示</button><script>
+                document.getElementById('ai-toggle-btn').onclick = function() {
+                    const body = document.body;
+                    const btn = document.getElementById('ai-toggle-btn');
+                    const currentMode = body.getAttribute('data-view-mode');
+                    if (currentMode === 'translation-only') {
+                        body.removeAttribute('data-view-mode');
+                        btn.textContent = '原文を非表示';
+                    } else {
+                        body.setAttribute('data-view-mode', 'translation-only');
+                        btn.textContent = '原文を表示';
+                    }
+                };
+            </script></body></html>
